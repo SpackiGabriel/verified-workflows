@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  (()=>{let theme=new URLSearchParams(location.search).get('theme');const valid=v=>v==='light'||v==='dark';if(!valid(theme)){try{theme=localStorage.getItem('once-maybe-theme')}catch{}}if(!valid(theme))theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=theme;document.querySelector('meta[name="color-scheme"]').content=theme})();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An interactive investigation of concurrency, ambiguous outcomes, and payment safety.">
   <title>Once, Maybe — Full Investigation</title>
@@ -18,7 +22,9 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="i18n.css">
+  <link rel="stylesheet" href="lab-continuity.css">
   <script type="module" src="app.js"></script>
+  <script type="module" src="theme.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>

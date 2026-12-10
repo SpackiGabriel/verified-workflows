@@ -1,0 +1,30 @@
+/* The lab is the instrument's expanded reading surface, not a different site. */
+:root{color-scheme:light dark;--paper:light-dark(#f5f7f8,#10171b);--ink:light-dark(#17282f,#edf3f5);--muted:light-dark(#405761,#aebfc5);--line:light-dark(#a9bac2,#43565e);--accent:light-dark(#176450,#e0fc86);--green:light-dark(#176044,#a3e1b7);--panel:light-dark(#e4ecef,#233139);--lab-surface:light-dark(#fff,#182329);--lab-danger:light-dark(#aa283b,#ff9c93);--lab-on-accent:light-dark(#fff,#10171b);--lab-control-line:light-dark(#647b85,#81959c);--lab-selection:light-dark(#d9ede4,#334a38)}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+body{background:var(--paper);color:var(--ink)}
+.masthead .brand-mark,.chapter span:first-child,.aside strong{color:var(--accent)}
+.hero-equation>div:last-child strong,.inv.fail,.inv.fail .mark,.metric.fail strong,.comparison-reading.is-violated>strong{color:var(--lab-danger)}
+.hero-equation b{color:var(--muted)}
+.lab,.controls,.lane-name,.event-dot{background:var(--lab-surface)}
+.lab .event-dot{border-color:var(--lab-control-line)}
+.lab .event-dot.current{color:var(--lab-on-accent);background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 3px var(--lab-selection)}
+.lab .controls #play{background:var(--accent);border-color:var(--accent);color:var(--lab-on-accent)}
+.lab .controls button,.lab .selectors select{border-color:var(--lab-control-line)}
+.state-table tr.changed{background:var(--lab-selection)}
+.chronology line{stroke:var(--lab-control-line)}
+.chronology .active-segment{stroke:var(--accent)}
+::selection{background:var(--lab-selection);color:var(--ink)}
+.evidence-summary{padding:clamp(14px,2vw,22px);border:1px solid var(--line);background:var(--lab-surface)}
+.evidence-summary dl{grid-template-columns:minmax(90px,.65fr) minmax(0,1.35fr);gap:10px 16px}
+.summary-terms{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font:12px/1.55 var(--mono)}
+.summary-terms li{overflow-wrap:anywhere;min-width:0}
+.evidence-summary .raw-summary{margin:14px 0 0;padding:0;border:0;border-top:1px solid var(--line)}
+.raw-summary summary{padding:12px 0;min-height:44px;font-weight:650;color:var(--ink);cursor:pointer}
+.raw-summary pre{max-height:clamp(180px,38vh,360px);overflow:auto;overscroll-behavior:contain;margin:0 0 8px;background:var(--panel);color:var(--ink);font-size:12px;white-space:pre}
+.raw-summary a{display:inline-flex;min-height:44px;align-items:center}
+.lab :is(button,select,summary):not(:disabled),.inline-actions button,.text-button{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+@media(hover:hover){.lab .controls button:not(:disabled):hover,.lab .mode button:not([aria-pressed=true]):hover,.inline-actions button:hover,.text-button:hover,.raw-summary summary:hover{background:var(--panel);border-color:var(--accent);color:var(--ink)}.lab .controls #play:not(:disabled):hover{filter:brightness(1.12);transform:translateY(-1px)}.lab .event-dot:not(.current):hover{background:var(--panel);transform:scale(1.12)}}
+.lab button:not(:disabled):active,.inline-actions button:active,.text-button:active{transform:translateY(1px)}
+@media(max-width:560px){.evidence-summary dl{grid-template-columns:minmax(0,1fr);gap:4px}.evidence-summary dd+dt{margin-top:8px}.raw-summary pre{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.lab :is(button,select,summary),.inline-actions button,.text-button{transition:none!important;transform:none!important}}

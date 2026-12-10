@@ -211,9 +211,24 @@ $('experiment-link').addEventListener('click',()=>explore('implementation',scena
 function renderSummary(kind) {
   const target=$(kind+'-summary'), item=data[kind];
   if(!item){target.textContent=t('Generated {kind} evidence unavailable.',{kind:t(kind)});return;}
+  const wasOpen=target.querySelector('.raw-summary')?.open ?? false;
+  const focusedSummary=target.querySelector('.raw-summary > summary')===document.activeElement;
   const dl=el('dl');
   for(const [key,value] of Object.entries(item.summary??{})) {
-    if(key==='checks'||key.endsWith('Sha256')||(typeof value==='object'&&!Array.isArray(value)&&JSON.stringify(value).length>300))continue;
+    // Preserve structured metadata verbatim below, without flooding the reading path.
+    if(key.endsWith('Sha256'))continue;
+    if(value!==null&&typeof value==='object'){
+      // A small scope/invariant list is meaningful in the overview; full check records belong in the disclosure.
+      if(key!=='bound'&&key!=='invariants')continue;
+      const dd=el('dd');
+      const list=el('ul',undefined,'summary-terms');
+      list.lang='en';
+      const terms=Array.isArray(value)?value:Object.entries(value).map(([name,count])=>`${name}: ${count}`);
+      for(const term of terms)list.append(el('li',String(term)));
+      dd.append(list);
+      dl.append(el('dt',t(key.toUpperCase())),dd);
+      continue;
+    }
     const raw=showValue(value);
     const dd=el('dd',t(raw));
     if(typeof value==='object')dd.lang='en';
@@ -236,7 +251,16 @@ function renderSummary(kind) {
     table.append(body);target.append(table);
     target.append(el('p',t('A reachability witness is a separate check of a deliberately negated goal. Its counterexample establishes that the goal is reachable; it does not prove liveness.'),'lab-caption'));
   }
+  const details=el('details',undefined,'raw-summary');
+  details.open=wasOpen;
+  const rawLink=el('a',t(kind==='formal'?'Formal evidence JSON ↗':'Implementation evidence JSON ↗'));
+  rawLink.href='evidence/'+kind+'.json';
+  const raw=el('pre',JSON.stringify(item.summary??{},null,2));
+  raw.lang='en';raw.tabIndex=0;
+  details.append(el('summary',t('Original evidence and code (English)')),raw,rawLink);
+  target.append(details);
   syncLinks(target);
+  if(focusedSummary)details.querySelector('summary').focus({preventScroll:true});
 }
 let loaded=false;
 function renderProvenance() {

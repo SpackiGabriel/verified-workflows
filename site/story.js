@@ -125,12 +125,9 @@ function stop() {
 function updatePlayButton() {
   const replay=cursor===frames.length-1;
   const label=clock?'Pause':replay?'Replay':'Play';
-  $('story-play').replaceChildren(clock?'Ⅱ ':replay?'↻ ':'▶ ',Object.assign(document.createElement('span'),{textContent:t(label)}));
-  if (isBench() && !clock && (cursor===0 || replay)) {
-    const duration=Object.assign(document.createElement('small'),{className:'bench-duration',textContent:'19s'});
-    duration.setAttribute('aria-hidden','true');
-    $('story-play').append(duration);
-  }
+  const button=$('story-play');
+  button.querySelector('.play-glyph path').setAttribute('d',clock?'M3 2H6V14H3ZM10 2H13V14H10Z':replay?'M8 2a6 6 0 1 1-5.66 8h2.17A4 4 0 1 0 8 4H6l2 2H1V0l3 3A6 6 0 0 1 8 2Z':'M4 2 14 8 4 14Z');
+  button.querySelector('span').textContent=t(label);
   $('story-play').setAttribute('aria-label',t(clock?'Pause experiment':replay?'Replay experiment':'Play experiment'));
 }
 function play() {
@@ -185,6 +182,7 @@ try {
   $('story-scrub').max=String(frames.length-1);
   buttons.forEach(button=>button.disabled=false);
   render();
+  updatePlayButton();
   // Explicit play keeps the first frame stable for scanning and respects reduced motion.
 } catch(error) {
   failed=true;

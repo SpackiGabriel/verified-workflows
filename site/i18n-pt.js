@@ -3,6 +3,7 @@ export const copy = Object.fromEntries(
 String.raw
 `An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.|Uma investigação interativa, fundamentada em evidências, sobre pagamentos duplicados, por Gabriel Spacki.
 Main navigation|Navegação principal
+Skip to content|Pular para o conteúdo
 Trace lab|Laboratório de traces
 Evidence|Evidências
 An engineering investigation by|Uma investigação de engenharia por

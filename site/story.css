@@ -118,3 +118,9 @@ h1+p{font-size:16px;margin-top:16px}
 @media(min-width:901px){[data-direction=bench] .quick-proof,[data-direction=ledger] .quick-proof{display:none}}
 @media(max-width:560px){[data-direction=film] .provider strong{font-size:19px}}
 .scene[data-protocol=corrected][data-worker=false] .worker-wire{stroke:var(--line)}
+/* Keyboard bypass stays outside the layout until focused. */
+.skip-link{position:fixed;top:8px;left:8px;z-index:1000;transform:translateY(calc(-100% - 16px));background:var(--panel);color:var(--ink);padding:12px 16px;font-weight:700;border:2px solid var(--accent)}
+.skip-link:focus{transform:none}
+.transport input[type=range]{min-height:24px}
+.stage-foot a,.intro-actions a,.proof-link,.below a,footer a{display:inline-flex;align-items:center;min-height:24px}
+#story-play .play-glyph{width:13px;height:13px;fill:currentColor;vertical-align:-1px;margin-right:4px}

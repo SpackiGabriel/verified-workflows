@@ -10,6 +10,15 @@
   const direction = q.get('direction');
   if (['bench','film','ledger'].includes(direction)) root.dataset.direction = direction;
   if (q.get('benchView') === 'scope') root.dataset.benchView = 'scope';
+  // Reserve the localized heading's actual line count before modules load.
+  // Keep html.lang truthful until the translation has been applied.
+  const validLanguage = value => value === 'en' || value === 'pt-BR';
+  let layoutLang = q.get('lang');
+  if (!validLanguage(layoutLang)) {
+    try { layoutLang = localStorage.getItem('once-maybe.lang'); } catch {}
+  }
+  if (!validLanguage(layoutLang)) layoutLang = /^pt(?:-|$)/i.test(navigator.language || '') ? 'pt-BR' : 'en';
+  root.dataset.layoutLang = layoutLang;
   const valid = value => value === 'light' || value === 'dark';
   let theme = q.get('theme');
   if (!valid(theme)) {
@@ -24,6 +33,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.">
 <title>Once, Maybe — Gabriel Spacki</title>
+<link rel="canonical" href="https://spackigabriel.github.io/verified-workflows/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Once, Maybe — Gabriel Spacki">
+<meta property="og:description" content="An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.">
+<meta property="og:url" content="https://spackigabriel.github.io/verified-workflows/">
+<meta property="og:image" content="https://spackigabriel.github.io/verified-workflows/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One intended payment of $100; two separate observed executions produce $200 and $100.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="story.css">
 <link rel="stylesheet" href="theme.css">
@@ -34,11 +53,12 @@
 <script type="module" src="case-study-context.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="topbar">
 <a class="wordmark" href="index.html">Once, Maybe<span>.</span></a>
 <nav aria-label="Main navigation"><a href="investigation.html#lab">Trace lab</a><a href="evidence/source-index.html">Evidence</a><a class="repo" href="https://github.com/SpackiGabriel/verified-workflows">GitHub <span aria-hidden="true">↗</span></a></nav>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
 <section class="opening" aria-labelledby="headline">
 <div class="intro">
 <div class="byline">By <a href="https://github.com/SpackiGabriel">Gabriel Spacki</a></div>
@@ -96,9 +116,9 @@
 </div>
 <div class="stage-caption"><span id="act-label">Ready to replay</span><p id="event-text">Watch the two executions unfold. No real money moves.</p><p class="bench-beat" id="bench-beat"></p></div>
 <div class="transport">
-<button id="story-play" type="button" disabled aria-label="Play experiment">▶ <span>Play</span><small class="bench-duration" aria-hidden="true">19s</small></button><button id="story-back" type="button" disabled aria-label="Previous event">←</button><button id="story-next" type="button" disabled aria-label="Next event">→</button><label class="progress"><span class="sr-only">Experiment event</span><input type="range" min="0" max="1" value="0" id="story-scrub" disabled></label><span id="event-count">0 / 0</span>
+<button id="story-play" type="button" disabled aria-label="Play experiment"><svg class="play-glyph" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M4 2 14 8 4 14Z"/></svg><span>Play</span></button><button id="story-back" type="button" disabled aria-label="Previous event">←</button><button id="story-next" type="button" disabled aria-label="Next event">→</button><label class="progress"><span class="sr-only">Experiment event</span><input type="range" min="0" max="1" value="0" id="story-scrub" disabled></label><span id="event-count">0 / 0</span>
 </div>
-<div class="stage-foot"><span>Two separate recorded runs · time compressed</span><a href="evidence/implementation.json">Raw trace ↗</a></div>
+<div class="stage-foot"><span>Two separate recorded runs · time compressed <small class="bench-duration">· 19s</small></span><a href="evidence/implementation.json">Raw trace ↗</a></div>
 <p class="sr-only" id="announcement" aria-live="polite"></p>
 <noscript><p>The interactive replay requires JavaScript. The observed before/after results and source are available above.</p></noscript>
 </div>

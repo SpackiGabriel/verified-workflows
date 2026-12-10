@@ -5,14 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An interactive investigation of concurrency, ambiguous outcomes, and payment safety.">
   <title>Once, Maybe — Full Investigation</title>
+  <link rel="canonical" href="https://spackigabriel.github.io/verified-workflows/investigation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Once, Maybe — Full Investigation">
+  <meta property="og:description" content="An interactive investigation of concurrency, ambiguous outcomes, and payment safety.">
+  <meta property="og:url" content="https://spackigabriel.github.io/verified-workflows/investigation.html">
+  <meta property="og:image" content="https://spackigabriel.github.io/verified-workflows/assets/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="One intended payment of $100; two separate observed executions produce $200 and $100.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="i18n.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <header class="masthead"><a href="index.html" class="brand">Once, Maybe<span class="brand-mark" aria-hidden="true">.</span></a><span class="edition">Engineering investigation · Gabriel Spacki</span><a href="#evidence" class="source-link">Evidence ↗</a><a href="https://github.com/SpackiGabriel/verified-workflows">GitHub ↗</a></header>
-  <main id="top">
+  <main id="top" tabindex="-1">
     <div class="hero">
       <div class="eyebrow"><span class="dot"></span> A DISTRIBUTED SYSTEMS INVESTIGATION <span class="rule"></span> 5 MIN READ + LAB</div>
       <h1>The Anatomy of<br>a <em>Double Payment.</em></h1>

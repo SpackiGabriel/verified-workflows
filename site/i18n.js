@@ -71,6 +71,7 @@ function collectStatic() {
 }
 function applyLanguage() {
   root.lang = language;
+  root.dataset.layoutLang = language;
   bindings.forEach(update => update());
   if (picker) {
     picker.value = language;

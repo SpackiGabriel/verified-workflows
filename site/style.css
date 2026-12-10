@@ -72,3 +72,14 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,su
 @media(max-width:760px){.lab .controls{flex-wrap:wrap;gap:6px}.lab .scrub{flex-basis:100%;min-height:32px;margin:0}.lab .mode button{padding-inline:6px;font-size:13px}.lab .step-action{font-size:14px}.lab .invariants{font-size:12px}.lab .trace-metrics{gap:8px}.lab .timeline-wrap{border-radius:0}.lab .lane-name{white-space:normal;min-height:36px;display:flex;align-items:center;justify-content:center}.lab .chronology{top:36px;height:calc(100% - 43px)}.lab .lane:after{top:36px}}
 .lab .metric .micro,.lab .lane-name{overflow-wrap:anywhere;min-width:0;word-break:normal}
 @media(max-width:360px){.lab .metric .micro{font-size:10px;line-height:1.35;letter-spacing:0}.lab .lane-name{font-size:9px;padding-inline:2px}}
+.skip-link{position:fixed;top:8px;left:8px;z-index:1000;transform:translateY(calc(-100% - 16px));background:var(--paper);color:var(--ink);padding:12px 16px;font-weight:700;border:2px solid var(--accent)}
+.skip-link:focus{transform:none}
+.masthead>a,.contents a,.artifact-links a,.references a,footer a{display:inline-flex;align-items:center;min-height:24px}
+.lab .scrub input{min-height:24px}
+details:not(.state-details)>summary{min-height:24px}
+.source-index{max-width:780px;padding:40px 24px;margin:auto}
+.source-index h1{font:700 clamp(32px,5vw,48px)/1.12 var(--sans);letter-spacing:-.04em;margin:16px 0 20px}
+.source-index h2{font:650 24px/1.3 var(--sans);letter-spacing:-.02em;margin:28px 0 12px}
+.source-index>p:first-child a{display:inline-flex;align-items:center;min-height:44px}
+.source-index .references a{overflow-wrap:anywhere}
+.evidence-summary td a{display:inline-flex;align-items:center;min-height:24px}

@@ -4,27 +4,27 @@ import { syncLinks } from './i18n.js';
 const content = {
   en: {
     heading: 'Why I built this',
-    lead: 'A workflow can succeed in every individual service and still fail as a system.',
-    intro: 'At CodeLeap, I worked on automations that had to coordinate decisions and actions across independent systems. The same engineering question kept coming back: how do you make a business operation reliable when its individual steps can run separately?',
+    lead: 'The hard part is what happens between systems.',
+    intro: 'Building business workflows at CodeLeap and in my own product taught me to look beyond a successful API call. Different systems must agree on the outcome of the same operation, even when they work independently.',
     projects: [
-      {kind:'CodeLeap · Energy',name:'SBU',description:'I worked on the automation of the energy sales cycle: background jobs, Salesforce synchronization, pricing calculations and AI-assisted communications. It is a practical example of coordinating deterministic decisions with external actions.',link:'Public case study',url:'https://codeleap.co.uk/portfolio/sales-cycle-automation-energy/'},
-      {kind:'CodeLeap · Events',name:'From signed contract to invoice',description:'I worked on integrating Pipedrive, SmartDocs and Xero. A signed agreement could trigger CRM updates, deal splitting and invoice creation across systems. The challenge was not just connecting APIs, but keeping the business operation coherent across them.',link:'Public case study',url:'https://codeleap.co.uk/portfolio/crm-sales-automation-events/'},
-      {kind:'Personal project · Proptech',name:'Soleira',description:'I brought that interest in reliable workflows to my own product, which helps real estate agencies close the rental accounting cycle, from collection and reconciliation to owner payouts. It gave me another reason to investigate how financial operations should behave under failure.',link:'Product website',url:'https://soleira.app/'}
+      {kind:'CodeLeap / Energy',name:'SBU',flow:['Salesforce','Pricing','Sales automation'],description:'I worked on automating the energy sales cycle: CRM synchronization, background jobs, tariff calculations and AI-assisted communications.',link:'Public case study',url:'https://codeleap.co.uk/portfolio/sales-cycle-automation-energy/'},
+      {kind:'CodeLeap / Events',name:'From signed contract to invoice',flow:['SmartDocs','Pipedrive','Xero'],description:'I worked on a signed-contract workflow that connects CRM updates, deal splitting and invoice creation across three systems.',link:'Public case study',url:'https://codeleap.co.uk/portfolio/crm-sales-automation-events/'},
+      {kind:'Personal project / Proptech',name:'Soleira',flow:['Collection','Reconciliation','Owner payouts'],description:'My product brings the same engineering questions into real estate finance, coordinating rental collection, reconciliation and payouts.',link:'Product website',url:'https://soleira.app/'}
     ],
-    conclusion:'Once, Maybe. is my attempt to make that engineering problem observable. Rather than just describe a pattern, I built an independent, reproducible experiment: model the failure, force it to happen, test a corrected protocol, and show what the evidence actually establishes.',
+    conclusion:'For Once, Maybe., I took that question out of the application and into a controlled experiment. I modeled the failure, reproduced it in PostgreSQL, tested a corrected protocol and made the evidence explorable.',
     note:'The linked CodeLeap case studies describe team deliveries. This independent experiment is fictional, not an incident report, and uses no client or Soleira code or data.',
     more:'Explore the evidence'
   },
   'pt-BR': {
     heading:'Por que fiz isso?',
-    lead:'Um fluxo pode funcionar em cada serviço isoladamente e ainda assim falhar como sistema.',
-    intro:'Na CodeLeap, trabalhei em automações que precisavam coordenar decisões e ações entre sistemas independentes. A mesma questão de engenharia voltava a aparecer: como garantir a confiabilidade de uma operação de negócio quando suas etapas podem acontecer separadamente?',
+    lead:'O difícil é o que acontece entre os sistemas.',
+    intro:'Construir fluxos de negócio na CodeLeap e no meu próprio produto me ensinou a olhar além de uma chamada de API bem-sucedida. Sistemas diferentes precisam concordar sobre o resultado de uma operação, mesmo quando trabalham de forma independente.',
     projects:[
-      {kind:'CodeLeap · Energia',name:'SBU',description:'Trabalhei na automação do ciclo comercial de energia: tarefas em segundo plano, sincronização com Salesforce, cálculo de tarifas e comunicação assistida por IA. Um exemplo prático de como coordenar decisões determinísticas com ações em sistemas externos.',link:'Estudo de caso oficial',url:'https://codeleap.co.uk/portfolio/sales-cycle-automation-energy/'},
-      {kind:'CodeLeap · Eventos',name:'Do contrato assinado à fatura',description:'Trabalhei na integração entre Pipedrive, SmartDocs e Xero. A assinatura de um contrato podia disparar atualizações no CRM, divisão de negócios e emissão de faturas. O desafio não era apenas conectar APIs, mas manter a operação coerente entre elas.',link:'Estudo de caso oficial',url:'https://codeleap.co.uk/portfolio/crm-sales-automation-events/'},
-      {kind:'Projeto próprio · Proptech',name:'Soleira',description:'Levei esse interesse por fluxos confiáveis ao meu próprio produto, que ajuda imobiliárias no fechamento financeiro dos aluguéis, da cobrança e conciliação ao repasse aos proprietários. Mais um motivo para investigar como operações financeiras devem se comportar diante de falhas.',link:'Conhecer o produto',url:'https://soleira.app/'}
+      {kind:'CodeLeap / Energia',name:'SBU',flow:['Salesforce','Tarifas','Automação comercial'],description:'Trabalhei na automação do ciclo comercial de energia: sincronização com CRM, tarefas em segundo plano, cálculo de tarifas e comunicação assistida por IA.',link:'Estudo de caso oficial',url:'https://codeleap.co.uk/portfolio/sales-cycle-automation-energy/'},
+      {kind:'CodeLeap / Eventos',name:'Do contrato assinado à fatura',flow:['SmartDocs','Pipedrive','Xero'],description:'Trabalhei em um fluxo de contratos assinados que conecta atualizações do CRM, divisão de negócios e emissão de faturas entre três sistemas.',link:'Estudo de caso oficial',url:'https://codeleap.co.uk/portfolio/crm-sales-automation-events/'},
+      {kind:'Projeto próprio / Proptech',name:'Soleira',flow:['Cobrança','Conciliação','Repasses'],description:'Meu produto leva as mesmas questões de engenharia ao financeiro imobiliário, coordenando cobranças de aluguel, conciliação e repasses.',link:'Conhecer o produto',url:'https://soleira.app/'}
     ],
-    conclusion:'Once, Maybe. é minha forma de tornar esse problema de engenharia observável. Em vez de apenas descrever um padrão, construí um experimento independente e reproduzível: modelar a falha, provocar sua ocorrência, testar um protocolo corrigido e mostrar o que as evidências realmente sustentam.',
+    conclusion:'No Once, Maybe., levei essa questão para fora da aplicação e para dentro de um experimento controlado. Modelei a falha, reproduzi no PostgreSQL, testei um protocolo corrigido e transformei as evidências em uma experiência explorável.',
     note:'Os estudos de caso da CodeLeap descrevem entregas em equipe. Este experimento independente é fictício, não um relato de incidente, e não utiliza código ou dados de clientes ou do Soleira.',
     more:'Explorar as evidências'
   }
@@ -53,12 +53,21 @@ function mount() {
     heading.id = 'why-built-this-title';
     header.append(heading,element('p','case-context-lead',copy.lead),element('p','case-context-intro',copy.intro));
     const projects = element('ol','case-context-projects');
+    projects.setAttribute('role','list');
     for(const project of copy.projects){
       const item = element('li','case-context-project');
       const link = element('a','case-context-link',project.link+' ↗');
       link.href=project.url;
       link.setAttribute('aria-label',`${project.link}: ${project.name}`);
-      item.append(element('p','case-context-kind',project.kind),element('h3','',project.name),element('p','',project.description),link);
+      const identity=element('div','case-context-identity');
+      identity.append(element('p','case-context-kind',project.kind),element('h3','',project.name));
+      const details=element('div','case-context-details');
+      // These are concept summaries, not a claimed execution order or architecture.
+      const flow=element('div','case-context-flow');
+      flow.setAttribute('aria-hidden','true');
+      for(const label of project.flow)flow.append(element('span','case-context-flow-node',label));
+      details.append(flow,element('p','',project.description));
+      item.append(identity,details,link);
       projects.append(item);
     }
     const ending=element('div','case-context-ending');

@@ -1,0 +1,17 @@
+.case-context{padding:clamp(32px,5vw,68px) 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.case-context-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(24px,5vw,70px);align-items:start}
+.case-context-heading h2{grid-column:1/-1;font-size:15px;font-weight:650;color:var(--muted);letter-spacing:0}
+.case-context-lead{font-size:clamp(24px,3vw,39px);font-weight:740;line-height:1.15;letter-spacing:-.035em;max-width:28ch}
+.case-context-intro{color:var(--muted);max-width:60ch;line-height:1.6}
+.case-context-projects{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,38px)}
+.case-context-project{border-top:2px solid var(--line);padding-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.case-context-kind{color:var(--muted);font-size:13px;font-weight:650}
+.case-context-project h3{font-size:20px;line-height:1.2;letter-spacing:-.025em;margin:0}
+.case-context-project p:not(.case-context-kind){color:var(--muted);font-size:15px;line-height:1.55}
+.case-context-link{font-weight:650;font-size:14px;text-underline-offset:4px;overflow-wrap:anywhere}
+.case-context-project .case-context-link{margin-top:auto;padding-top:5px}
+.case-context-link:hover{color:var(--accent)}
+.case-context-ending{max-width:80ch;display:grid;gap:10px}
+.case-context-conclusion{font-size:16px;line-height:1.6}
+.case-context-note{font-size:13px;line-height:1.5;color:var(--muted)}
+@media(max-width:760px){.case-context-heading,.case-context-projects{grid-template-columns:1fr}.case-context-projects{gap:20px}.case-context-lead{max-width:32ch}.case-context{padding:28px 0}}

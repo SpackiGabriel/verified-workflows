@@ -1,40 +1,78 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-direction="bench">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive investigation of concurrency, ambiguous outcomes, and payment safety.">
-  <title>The Anatomy of a Double Payment — Verified Workflows</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.">
+<title>Once, Maybe — Gabriel Spacki</title>
+<link rel="stylesheet" href="story.css">
+<script type="module" src="story.js"></script>
 </head>
 <body>
-  <header class="masthead"><a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">⊢</span> VERIFIED WORKFLOWS</a><span class="edition">FIELD NOTES / 001</span><a href="#evidence" class="source-link">Evidence ↗</a></header>
-  <main id="top">
-    <div class="hero">
-      <div class="eyebrow"><span class="dot"></span> A DISTRIBUTED SYSTEMS INVESTIGATION <span class="rule"></span> 5 MIN READ + LAB</div>
-      <h1>The Anatomy of<br>a <em>Double Payment.</em></h1>
-      <p class="dek">One intention. One hundred dollars. Two transfers. Follow a failure from the first interleaving to a formally checked protocol, then put the implementation under stress.</p>
-      <div class="hero-equation" aria-label="One intended transfer of 100 dollars can result in two transfers of 100 dollars"><div><span class="micro">INTENDED</span><strong>$100</strong><small>one instruction</small></div><span class="eq-arrow" aria-hidden="true">→</span><div><span class="micro">UNSAFE EXECUTION</span><strong>$100 <b>+</b> $100</strong><small>two external effects</small></div></div>
-      <p class="hero-note">A fictional transfer, investigated with executable specifications and a real PostgreSQL database.</p>
-    </div>
-    <div class="layout">
-      <nav class="contents" aria-label="Chapters"><span class="micro">IN THIS INVESTIGATION</span><ol><li><a href="#bug">The bug</a></li><li><a href="#model">Modeling the system</a></li><li><a href="#counterexample">Finding a counterexample</a></li><li><a href="#protocol">Redesigning the protocol</a></li><li><a href="#implementation">Beyond the model</a></li><li><a href="#evidence">What did we actually prove?</a></li></ol><div class="nav-note">Read the argument. Inspect the execution. Reproduce the result.</div></nav>
-      <article>
-        <section id="bug"><div class="chapter"><span>01</span><span>THE BUG</span></div><h2>Both are right.<br>Together, they are wrong.</h2><p>The API and a background worker can both observe the same pending transfer. Each makes a locally reasonable decision: send $100 to the provider. A read does not reserve the right to act. Between that read and the external request, another participant can make the same decision.</p><div class="aside"><strong>The invariant</strong><span>For every intention, the number of effective external transfers must be at most one.</span></div><p>Choose a scenario and walk through the execution. The lab reads generated evidence; it never fills gaps with invented states.</p></section>
-        <section class="lab" id="lab" aria-labelledby="lab-title"><div class="lab-head"><div><span class="micro">EXECUTION LAB / 01</span><h3 id="lab-title">Inspect the trace</h3></div><span id="origin" class="origin">Loading evidence</span></div>
-          <div class="selectors"><label>Evidence<select id="source"><option value="formal">Formal checker</option><option value="implementation" selected>PostgreSQL experiment</option></select></label><label>Failure scenario<select id="scenario"><option value="race">Concurrent execution</option><option value="lost-response">Lost response</option><option value="crash">Crash before local commit</option></select></label></div>
-          <div class="mode" role="group" aria-label="Protocol"><button id="vulnerable" aria-pressed="true">Vulnerable</button><button id="corrected" aria-pressed="false">Corrected</button><button id="compare" aria-pressed="false">Compare</button></div>
-          <div class="controls"><button id="reset" aria-label="Reset trace" title="Reset">↺</button><button id="prev" aria-label="Previous step">←</button><button id="play" aria-label="Play trace">▶ <span>Play</span></button><button id="next" aria-label="Next step">→</button><label class="scrub"><span id="step-label">0 / 0</span><input id="scrub" type="range" min="0" max="0" value="0" aria-label="Trace step"></label></div>
-          <div id="trace" class="trace" aria-live="off"><p class="empty">Evidence has not been loaded.</p></div><p class="lab-caption" id="outcome"></p><p class="sr-only" id="live-step" aria-live="polite" aria-atomic="true"></p>
-        </section>
-        <section id="model"><div class="chapter"><span>02</span><span>MODELING THE SYSTEM</span></div><h2>Turn an intuition into a property.</h2><p>A model removes HTTP syntax, connection pools, and business rules so that the relevant state and possible transitions remain. It lets us ask a question about all executions in a defined scope, instead of one handpicked schedule.</p><div class="model-figure"><div><span class="micro">STATE</span><code>status · transfers · ledger · key</code><p>What the system currently knows.</p></div><div><span class="micro">TRANSITION</span><code>claim / send / confirm / recover</code><p>One allowed change to that state.</p></div><div><span class="micro">NONDETERMINISM</span><code>choose an enabled action</code><p>Participants may act in different orders.</p></div><div><span class="micro">INVARIANT</span><code>transfers ≤ 1</code><p>Must hold in every reachable state.</p></div></div><p>The checker explores the permitted behavior of the specification. Safety means nothing forbidden happens; liveness means something desirable eventually happens. Here, refusing an unsafe retry may preserve safety while delaying completion.</p><details><summary>Inspect the actual specification</summary><p id="spec-links">The source and reproduction instructions are in the repository's models directory.</p><pre id="spec-preview">Specification preview unavailable.</pre></details></section>
-        <section id="counterexample"><div class="chapter"><span>03</span><span>FINDING A COUNTEREXAMPLE</span></div><h2>A failure is a path, not a prediction.</h2><p>A counterexample is a concrete sequence of allowed transitions that reaches a state violating a property. It is evidence that the model permits bad behavior, not an estimate of how often that behavior occurs in production.</p><div class="inline-actions"><button data-explore="race">Explore concurrency ↗</button><button data-explore="lost-response">Explore lost reply ↗</button><button data-explore="crash">Explore crash ↗</button></div><div id="formal-summary" class="evidence-summary">Formal results are loaded from generated artifacts.</div></section>
-        <section id="protocol"><div class="chapter"><span>04</span><span>REDESIGNING THE PROTOCOL</span></div><h2>Make uncertainty durable.</h2><p>Separate the business intention, the request to the provider, and the evidence of its outcome. A timeout says that a response was not received. It says nothing conclusive about whether money moved.</p><ol class="protocol-list"><li><strong>Record the intention.</strong> Persist the immutable operation and its stable idempotency key together with an outbox entry in one transaction.</li><li><strong>Claim work atomically.</strong> Only a successful claimant can begin a normal execution. The API records work; the worker executes it.</li><li><strong>Send with the same key.</strong> Retries must refer to the same operation and identical parameters, under an explicit provider deduplication contract.</li><li><strong>Preserve unknown outcomes.</strong> Recover through authoritative lookup or an explicitly safe same-key request. Never silently replace an unresolved intention.</li><li><strong>Complete atomically.</strong> Record verified external evidence and a unique local ledger entry in one transaction; repeated confirmations are harmless.</li></ol><div class="aside"><strong>Provider contract</strong><span>Deduplication must be atomic, scoped to the operation, and retained throughout the recovery window. If the guarantee cannot be established, automatic resend must stop.</span></div><button class="text-button" id="compare-link">Compare the protocols in the lab ↑</button></section>
-        <section id="implementation"><div class="chapter"><span>05</span><span>BEYOND THE MODEL</span></div><h2>The database gets a vote.</h2><p>Correctness of an abstract protocol does not establish correctness of SQL transactions, error handling, or the provider adapter. We exercise those boundaries with an actual PostgreSQL database, controlled interleavings, and a fictitious provider that can accept an operation while dropping its reply.</p><p>Property-based tests vary adversarial schedules and check invariants against observed state. A finite number of passing tests is empirical evidence; it cannot replace the model check or a proof that the implementation refines the model.</p><div id="implementation-summary" class="evidence-summary">Implementation results are loaded from generated artifacts.</div><button class="text-button" id="experiment-link">Inspect PostgreSQL execution traces ↑</button></section>
-        <section id="evidence"><div class="chapter"><span>06</span><span>WHAT DID WE ACTUALLY PROVE?</span></div><h2>Read the boundary of the claim.</h2><p>The formal check addresses a specified transition system under its assumptions and exploration limits. The integration experiments address this reference implementation with a controlled provider. Neither establishes an unrestricted production guarantee, nor proves that a real payment network implements the assumed idempotency contract.</p><div class="evidence-summary" id="evidence-summary">Loading evidence provenance.</div><h3>Reproduce the evidence</h3><p>The raw checker traces, normalized visual data, and executable experiments are available below. The interactive view is a presentation of those artifacts.</p><div class="artifact-links"><a href="evidence/formal.json">Formal evidence JSON ↗</a><a href="evidence/implementation.json">Implementation evidence JSON ↗</a><a href="evidence/spec.txt">TLA+ specification ↗</a><a href="evidence/source-index.html">Source and reproduction commands ↗</a></div><h3>Further reading</h3><ul class="references"><li><a href="https://lamport.org/tla/tools.html">Leslie Lamport — TLA+ tools</a></li><li><a href="https://docs.tlapl.us/using%3Atlc%3Astart">TLC — explicit-state model checking</a></li><li><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Amazon Builders' Library — Making retries safe with idempotent APIs</a></li><li><a href="https://www.postgresql.org/docs/17/explicit-locking.html">PostgreSQL — Explicit locking</a></li><li><a href="https://fast-check.dev/docs/introduction/">fast-check — property-based testing</a></li><li><a href="https://doi.org/10.1145/2927299.2940294">Beschastnikh et al. — Debugging Distributed Systems (ShiViz)</a></li><li><a href="https://thesecretlivesofdata.com/raft/">The Secret Lives of Data — Raft</a></li></ul></section>
-      </article>
-    </div>
-  </main><footer><span>VERIFIED WORKFLOWS / 001</span><span>Evidence over intuition.</span><a href="#top">Back to top ↑</a></footer>
+<header class="topbar">
+<a class="wordmark" href="index.html">Once, Maybe<span>.</span></a>
+<nav aria-label="Main navigation"><a href="investigation.html#lab">Trace lab</a><a href="evidence/source-index.html">Evidence</a><a class="repo" href="https://github.com/SpackiGabriel/verified-workflows">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+<section class="opening" aria-labelledby="headline">
+<div class="intro">
+<div class="byline">An engineering investigation by <a href="https://github.com/SpackiGabriel">Gabriel Spacki</a></div>
+<h1 id="headline">One payment.<br>Two transfers.</h1>
+<p>Two processes see the same pending transfer. Both send it. I reproduced the failure in PostgreSQL, modeled it in TLA+, and tested a corrected protocol.</p>
+<div class="result-pair" aria-label="Observed results in the concurrent execution experiment">
+<div class="result bad"><span>Before · two transfers</span><strong>$200</strong></div><span class="versus" aria-hidden="true">→</span><div class="result good"><span>After · one transfer</span><strong>$100</strong></div>
+</div>
+<div class="intro-actions"><button class="primary" id="hero-play" type="button" disabled>Play the 18-second demo <span aria-hidden="true">▶</span></button><a href="investigation.html#lab">Inspect the traces</a></div>
+<p class="quick-proof"><strong>3</strong> failure scenarios / <strong>60</strong> generated schedules / <strong>49</strong> finite model states</p>
+</div>
+<div class="theatre" id="theatre" data-phase="ready">
+<div class="stage-head"><span class="stage-title">The $100 experiment</span><span id="protocol-name" class="protocol-name">Before → after</span></div>
+<div class="scene" id="scene" role="img" aria-label="One intended transfer can produce two external transfers. A separate corrected execution sends it once.">
+<svg class="wiring" viewBox="0 0 560 290" preserveAspectRatio="none" aria-hidden="true">
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="currentColor"/></marker></defs>
+<path class="wire input-wire" d="M116 145 H153 Q170 145 170 128 V72 H225"/>
+<path class="wire input-wire second-wire" d="M116 145 H153 Q170 145 170 162 V218 H225"/>
+<path class="wire api-wire" d="M335 72 H380 Q396 72 396 88 V145 H444"/>
+<path class="wire worker-wire" d="M335 218 H380 Q396 218 396 202 V145 H444"/>
+<path class="wire outbox-wire" d="M280 105 V183"/>
+<circle class="pulse pulse-api" r="5"><animateMotion dur=".8s" repeatCount="1" begin="indefinite" path="M335 72 H380 Q396 72 396 88 V145 H444"/></circle>
+<circle class="pulse pulse-worker" r="5"><animateMotion dur=".8s" repeatCount="1" begin="indefinite" path="M335 218 H380 Q396 218 396 202 V145 H444"/></circle>
+</svg>
+<div class="node intent"><span>Intent</span><strong>$100</strong><small>One instruction</small></div>
+<div class="node api"><span>API</span><strong id="api-state">Pending</strong><small>Confirmation</small></div>
+<div class="outbox-chip" id="outbox-chip">Durable outbox</div>
+<div class="node worker"><span>Worker</span><strong id="worker-state">Pending</strong><small>Background job</small></div>
+<div class="node provider"><span>Provider</span><strong id="paid">$0</strong><small id="paid-count">0 transfers</small></div>
+<div class="receipt" aria-hidden="true"><span class="coin coin-one">$100</span><span class="coin coin-two">$100</span></div>
+<div class="ledger-indicator"><span>Local ledger</span><strong id="ledger-count">0 entries</strong></div>
+<div class="register" aria-hidden="true">
+<div class="register-head"><span>Provider journal</span><strong id="register-total">$0</strong></div>
+<div class="register-row"><span>01</span><span>External transfer</span><strong class="register-entry" id="register-first">—</strong></div>
+<div class="register-row"><span>02</span><span>External transfer</span><strong class="register-entry" id="register-second">—</strong></div>
+<div class="register-local"><span>Local ledger</span><strong id="register-ledger">0 entries</strong></div>
+<div class="register-status" id="register-status">Waiting for execution</div>
+</div>
+</div>
+<div class="stage-caption"><span id="act-label">Ready to replay</span><p id="event-text">Watch the two executions unfold. No real money moves.</p></div>
+<div class="transport">
+<button id="story-play" type="button" disabled aria-label="Play experiment">▶ <span>Play experiment</span></button><button id="story-back" type="button" disabled aria-label="Previous event">←</button><button id="story-next" type="button" disabled aria-label="Next event">→</button><label class="progress"><span class="sr-only">Experiment event</span><input type="range" min="0" max="1" value="0" id="story-scrub" disabled></label><span id="event-count">0 / 0</span>
+</div>
+<div class="stage-foot"><span>Two separate recorded runs · time compressed</span><a href="evidence/implementation.json">Raw trace ↗</a></div>
+<p class="sr-only" id="announcement" aria-live="polite"></p>
+<noscript><p>The interactive replay requires JavaScript. The observed before/after results and source are available above.</p></noscript>
+</div>
+</section>
+<section class="proof" aria-label="Verification results">
+<div><strong>3</strong><span>failure scenarios<br><small>Race, lost response, worker crash</small></span></div>
+<div><strong>60</strong><span>generated schedules<br><small>Property-based tests</small></span></div>
+<div><strong>49</strong><span>reachable states<br><small>Across 3 corrected finite TLC searches</small></span></div>
+<a class="proof-link" href="investigation.html#evidence">Read the results <span aria-hidden="true">↗</span></a>
+</section>
+<section class="below">
+<div><h2>What changed?</h2><p>Persist the intent and outbox together. Claim the work atomically. Reuse the operation key. Recover unknown outcomes before recording completion.</p><a href="investigation.html#protocol">Read the protocol</a></div>
+<div><h2>What does this establish?</h2><p>Finite model safety and observed behavior of a reference implementation with a controlled provider. It does not prove production-wide exactly-once delivery or liveness.</p><a href="investigation.html#evidence">Read the assumptions and limitations</a></div>
+</section>
+</main>
+<footer><span>Once, Maybe · Gabriel Spacki</span><a href="investigation.html">Full investigation</a><a href="evidence/source-index.html">Reproduce the experiments</a></footer>
 </body>
 </html>

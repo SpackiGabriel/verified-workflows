@@ -12,3 +12,34 @@
 .controls{position:sticky;top:0;z-index:5;background:#fdfcf8;margin:0 -5px;padding:10px 5px;border-top:0;border-bottom:1px solid var(--line)}.chronology{position:absolute;pointer-events:none;top:27px;left:0;width:100%;height:calc(100% - 34px);z-index:1;overflow:visible}.chronology line{stroke:#b9beb1;stroke-width:1.2}.chronology .active-segment{stroke:var(--accent);stroke-width:1.8}.chronology .future-segment{opacity:.20}.event-dot{padding:0;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}.event-dot:focus-visible{outline-offset:2px}.event-slot{z-index:2}.lane-name{z-index:2}.state-table td{white-space:pre-wrap}.trace-source+.trace-source{margin-left:10px}.evidence-summary table{margin-top:14px}.evidence-summary table th,.evidence-summary table td{width:auto}
 @media(max-width:760px){.timeline,.runs.comparing .timeline{min-width:0;grid-template-columns:repeat(5,minmax(0,1fr))}.lane-name{font-size:9px}.lab-head h3{font-size:25px}.origin{max-width:40%}.metric strong{font-size:21px}.state-table{font-size:10px}.trace-source+.trace-source{margin-left:0;display:block}.selectors{grid-template-columns:1fr 1.1fr}.selectors select{font-size:12px}.hero .dek{font-size:19px}}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Technical reading surface: the same cool instrument palette as the opening. */
+:root{color-scheme:light;--paper:#f4f7fa;--ink:#15263a;--muted:#425c73;--line:#c7d4df;--accent:#1855b8;--green:#176a4a;--panel:#e8eff5;--serif:var(--sans)}
+.masthead{font:600 14px/1.4 var(--sans);letter-spacing:0}
+.masthead .brand{font-size:22px;font-weight:800;gap:0;white-space:nowrap}
+.masthead .brand-mark{font:inherit}
+.hero{padding-top:36px;padding-bottom:32px}
+h1{font:750 clamp(38px,5vw,66px)/1.08 var(--sans);letter-spacing:-.04em;margin:14px 0 12px}
+h1 em{font-style:normal;font-weight:inherit}
+.dek{font:400 18px/1.6 var(--sans);color:var(--muted)}
+.eyebrow,.chapter,.micro{font:600 12px/1.5 var(--sans);letter-spacing:0}
+h2{font:720 clamp(27px,3.2vw,42px)/1.15 var(--sans);letter-spacing:-.035em}
+h3,.lab-head h3{font:700 24px/1.25 var(--sans)}
+.lab{background:#fff;box-shadow:none;border-color:var(--line);border-radius:6px}
+.controls,.lane-name,.event-dot{background:#fff}
+.timeline{background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--panel) 28px)}
+.lane:after{background:var(--line)}
+.state-table tr.changed{background:#e1ecff}
+.event-dot.current{box-shadow:0 0 0 3px #d4e4ff}
+.event-dot{border-color:var(--line)}
+.inv.fail,.inv.fail .mark,.metric.fail strong{color:#a8293a}
+.chronology line{stroke:#9cabb9}
+.chronology .active-segment{stroke:var(--accent)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline-color:var(--accent)}
+::selection{background:#d4e4ff}
+.hero-equation strong{font:700 clamp(28px,4vw,48px)/1.15 var(--sans);letter-spacing:-.04em}
+.hero-equation>div:last-child strong{color:#a8293a}
+.aside strong,.selectors label,.evidence-summary dt{font:650 12px/1.5 var(--sans)}
+.state-table,.invariants,.trace-source,.run-title span,.origin{font-size:12px}
+.metric .micro,.runs.comparing .metric .micro,.lane-name{font-size:11px}
+@media(max-width:760px){.masthead{flex-wrap:wrap;gap:8px}.masthead .brand{font-size:19px}.hero{padding:28px 20px}.lab{padding:12px}.lane-name{font-size:10px}.state-table{font-size:11px}.metric .micro{font-size:10px}}

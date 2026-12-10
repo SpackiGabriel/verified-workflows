@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import {mkdir} from 'node:fs/promises';
 import {startServer} from './serve.mjs';
 
 // Test the actual integrated site served by the deployment workflow.
@@ -10,6 +11,8 @@ try {
   browser=await chromium.launch({headless:true});
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const errors=[];
+  const out=new URL('../docs/screenshots/',import.meta.url);
+  await mkdir(out,{recursive:true});
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/index.html?direction=bench&theme=dark&lang=en');
   const section=page.locator('#why-built-this');
@@ -40,6 +43,9 @@ try {
     assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
     assert.equal(await section.locator('h2').textContent(),lang==='en'?'Why I built this':'Por que fiz isso?');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${lang}/${theme}/${width} overflow`);
+    assert.equal(await section.locator('.case-context-flow').count(),3);
+    assert.equal(await section.locator('.case-context-flow[aria-hidden=true]').count(),3);
+    if(process.argv.includes('--capture'))await section.screenshot({path:new URL(`juice-context-${lang}-${theme}-${width}.png`,out).pathname});
   }
   assert.deepEqual(errors,[]);
   console.log('Editorial component: EN/PT-BR, public links, preserved URL, focus and mobile overflow passed.');

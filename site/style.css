@@ -43,3 +43,30 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,su
 .state-table,.invariants,.trace-source,.run-title span,.origin{font-size:12px}
 .metric .micro,.runs.comparing .metric .micro,.lane-name{font-size:11px}
 @media(max-width:760px){.masthead{flex-wrap:wrap;gap:8px}.masthead .brand{font-size:19px}.hero{padding:28px 20px}.lab{padding:12px}.lane-name{font-size:10px}.state-table{font-size:11px}.metric .micro{font-size:10px}}
+
+/* Trace instrument: outcome before chronology, explicit reachable controls. */
+.lab .step-action{font-size:15px;line-height:1.5;padding:12px 14px;min-height:68px;border-radius:3px;margin:12px 0 8px}
+.lab .step-action strong{font-size:12px;letter-spacing:0;font-family:var(--sans)}
+.lab .invariants{margin:8px 0 18px;gap:6px 14px;font-family:var(--sans);font-size:12px}
+.lab .timeline-wrap{margin-top:10px;border:1px solid var(--line);border-radius:3px}
+.lab .timeline{border:0}
+.lab .event-dot{width:24px;height:24px;line-height:22px;border-color:#647b85;color:var(--ink);font-weight:600}
+.lab .event-dot.current{color:#fff;background:var(--accent);border-color:var(--accent)}
+.lab .event-dot.future{border-style:dashed;background:var(--paper);color:var(--muted)}
+.lab .event-dot:hover:not(.current){border-color:var(--accent);color:var(--accent)}
+.lab .controls button,.lab .mode button{min-height:44px;min-width:44px}
+.lab .mode button{flex:1;white-space:normal;font-size:14px}
+.lab .mode button[aria-pressed=true]{background:var(--panel)}
+.lab .selectors select{min-height:44px;font-size:14px;border-color:#647b85}
+.lab .controls button{border-color:#647b85}
+.lab .state-details summary{min-height:36px;display:list-item;padding-block:8px;font-size:13px}
+.lab .state-table caption{font-size:11px;letter-spacing:0}
+.comparison-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);margin-top:8px}
+.comparison-reading{display:grid;gap:3px;min-width:0;padding:12px 10px 14px 0}
+.comparison-reading+.comparison-reading{border-left:1px solid var(--line);padding-left:14px}
+.comparison-reading>span{font-weight:650;text-transform:capitalize;font-size:13px}
+.comparison-reading>strong{font-size:clamp(27px,4vw,40px);font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.035em}
+.comparison-reading>small{font-size:11px;color:var(--muted)}
+.comparison-reading.is-violated>strong{color:#a8293a}
+@media(max-width:360px){.masthead,.hero,.layout{padding-inline:14px}.hero-equation{gap:8px}.hero-equation strong{font-size:25px}.lab .origin{max-width:100%!important;overflow-wrap:anywhere}.lab-head{flex-wrap:wrap}.lab .lab-head h3{margin-bottom:4px}.lab .metric strong{font-size:18px}.lab .metric:last-child strong{font-size:12px}.lab .controls button{min-width:44px}.lab .selectors select{max-width:100%;min-width:0}.lab .state-table{font-size:10px}}
+@media(max-width:760px){.lab .controls{flex-wrap:wrap;gap:6px}.lab .scrub{flex-basis:100%;min-height:32px;margin:0}.lab .mode button{padding-inline:6px;font-size:13px}.lab .step-action{font-size:14px}.lab .invariants{font-size:12px}.lab .trace-metrics{gap:8px}.lab .timeline-wrap{border-radius:0}.lab .lane-name{white-space:normal;min-height:36px;display:flex;align-items:center;justify-content:center}.lab .chronology{top:36px;height:calc(100% - 43px)}.lab .lane:after{top:36px}}

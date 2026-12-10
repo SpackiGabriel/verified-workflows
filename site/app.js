@@ -80,7 +80,7 @@ function renderRun(run) {
         dot.setAttribute('aria-label',t('Step {n}: {actor} — {action}',{n:i+1,actor:t(s.actor),action:evidenceText(s.action)}));
         if(i===stepIndex)dot.setAttribute('aria-current','step');
         dot.addEventListener('click',()=>{stop();cursor=i;render();$('scrub').focus({preventScroll:true});});
-        if (i > stepIndex) dot.style.opacity = '.26';
+        if (i > stepIndex) dot.classList.add('future');
         slot.append(dot);
       }
       lane.append(slot);
@@ -125,7 +125,9 @@ function renderRun(run) {
     line.append(mark, el('span',t(name) + (value === false ? t(' — violated') : value === undefined ? t(' — not reported') : '')),el('span',value===true?t(' — holds'):'','sr-only'));
     invs.append(line);
   }
-  root.append(invs);
+  // Lead with the selected event and invariant status, then reveal the chronology and state.
+  root.insertBefore(action,wrap);
+  root.insertBefore(invs,wrap);
   if (stepIndex === run.steps.length - 1) root.append(el('p',evidenceText(run.outcome),'lab-caption'));
   if(run.rawLog){
     const link=el('a',t('Raw TLC output ↗'),'trace-source');
@@ -147,6 +149,18 @@ function render() {
   $('trace').replaceChildren();
   if (!runs.length) $('trace').append(el('p',t('No generated trace is available for this selection. Run the corresponding experiment to produce it.'),'empty'));
   else {
+    if(protocol === 'compare' && runs.length === 2){
+      const comparison=el('div',undefined,'comparison-overview');
+      comparison.setAttribute('role','group');
+      comparison.setAttribute('aria-label',t('Compare'));
+      runs.forEach(run=>{
+        const step=run.steps[Math.min(cursor,run.steps.length-1)];
+        const card=el('div',undefined,'comparison-reading'+(step.invariants.singleEffect===false?' is-violated':''));
+        card.append(el('span',t(run.protocol)),el('strong',usd(100*step.state.transfers)),el('small',t('EXTERNAL EFFECT (USD)')));
+        comparison.append(card);
+      });
+      $('trace').append(comparison);
+    }
     const group = el('div',undefined,'runs' + (protocol === 'compare' ? ' comparing' : ''));
     runs.forEach(run => group.append(renderRun(run)));
     $('trace').append(group);

@@ -6,6 +6,9 @@ Main navigation|Navegação principal
 Trace lab|Laboratório de traces
 Evidence|Evidências
 An engineering investigation by|Uma investigação de engenharia por
+By|Por
+Two processes send the same payment. Reproduced in PostgreSQL, modeled in TLA+, and corrected.|Dois processos enviam o mesmo pagamento. Reproduzido em PostgreSQL, modelado em TLA+ e corrigido.
+Intended: $100 (USD)|Intenção: US$ 100
 One payment.|Um pagamento.
 Two transfers.|Duas transferências.
 Two processes see the same pending transfer. Both send it. I reproduced the failure in PostgreSQL, modeled it in TLA+, and tested a corrected protocol.|Dois processos encontram a mesma transferência pendente. Ambos a enviam. Reproduzi a falha no PostgreSQL, modelei o sistema em TLA+ e testei um protocolo corrigido.
@@ -13,6 +16,30 @@ Observed results in the concurrent execution experiment|Resultados observados no
 Before · two transfers|Antes · duas transferências
 After · one transfer|Depois · uma transferência
 Play the 18-second demo|Ver a demonstração de 18 segundos
+Why I built this|Por que fiz isso?
+Independent executions|Execuções independentes
+Observed: two transfers|Observado: duas transferências
+Corrected execution|Execução corrigida
+Separate run: one transfer|Execução separada: uma transferência
+At most one transfer|No máximo uma transferência
+Invariant violated|Invariante violado
+One intention, no external transfer yet.|Uma intenção, ainda sem transferência externa.
+The API sees a pending payment.|A API encontra um pagamento pendente.
+The worker sees the same pending payment.|O worker encontra o mesmo pagamento pendente.
+The API commits the first transfer.|A API efetiva a primeira transferência.
+The local record catches up.|O registro local é atualizado.
+A second external transfer breaks the invariant.|A segunda transferência externa viola o invariante.
+The ledger cannot undo money already sent.|O registro contábil não desfaz o dinheiro já enviado.
+Two transfers for one intention.|Duas transferências para uma intenção.
+A new, independent execution starts at zero.|Uma nova execução independente começa do zero.
+The API records the intention instead of sending money.|A API registra a intenção em vez de enviar dinheiro.
+The durable outbox is the handoff.|A outbox durável faz a passagem de responsabilidade.
+The worker claims the operation atomically.|O worker reserva a operação atomicamente.
+Only the successful claimant may send.|Apenas o worker que reservou a operação pode enviar.
+The second worker cannot claim the running job.|O segundo worker não consegue reservar a tarefa em execução.
+One provider transfer commits.|Uma transferência é efetivada pelo provedor.
+The local ledger records the confirmed outcome.|O registro local guarda o resultado confirmado.
+One transfer in this observed execution.|Uma transferência nesta execução observada.
 Inspect the traces|Explorar os traces
 failure scenarios /|cenários de falha /
 generated schedules /|escalonamentos gerados /

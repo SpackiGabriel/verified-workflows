@@ -134,7 +134,7 @@ try{
   const button=p.locator('.theme-toggle');
   // Native keyboard activation, and focus is retained.
   await p.keyboard.press('Tab');
-  for(let i=0;i<20&&!(await button.evaluate(el=>el===document.activeElement));i++)await p.keyboard.press('Tab');
+  for(let i=0;i<40&&!(await button.evaluate(el=>el===document.activeElement));i++)await p.keyboard.press('Tab');
   assert.ok(await button.evaluate(el=>el===document.activeElement&&el.matches(':focus-visible')));
   const focus=await button.evaluate(el=>({style:getComputedStyle(el).outlineStyle,width:getComputedStyle(el).outlineWidth}));
   assert.deepEqual(focus,{style:'solid',width:'3px'});

@@ -1,3 +1,4 @@
+import { t, evidenceText, usd } from './i18n.js';
 const $ = id => document.getElementById(id);
 const direction = new URLSearchParams(location.search).get('direction');
 if (['bench','film','ledger'].includes(direction)) document.documentElement.dataset.direction = direction;
@@ -6,7 +7,8 @@ let frames = [], cursor = 0, clock = null, previous = null;
 const buttons = ['hero-play','story-play','story-back','story-next','story-scrub'].map($);
 const scene = $('scene');
 const actors = {API:'.api',Worker:'.worker',Provider:'.provider',Database:'.intent'};
-const dollars = value => '$'+(value*100);
+const dollars = value => usd(value*100);
+let failed = false;
 function pulse(actor) {
   if(motion.matches) return;
   const dot = scene.querySelector('.pulse-'+actor);
@@ -34,16 +36,16 @@ function render(animate = false) {
   scene.dataset.worker = String(index >= (corrected ? 3 : 2));
   scene.dataset.outbox = String(corrected && state.outboxStatus !== null);
   $('paid').textContent = dollars(state.transfers);
-  $('paid-count').textContent = state.transfers+' transfer'+(state.transfers===1?'':'s');
-  $('ledger-count').textContent = state.ledger+' entr'+(state.ledger===1?'y':'ies');
-  $('api-state').textContent = corrected ? (index >= 1 ? 'Records' : 'Pending') : index >= 1 ? 'Executes' : 'Pending';
-  $('worker-state').textContent = corrected ? (index >= 3 ? 'Claims' : 'Waiting') : index >= 2 ? 'Executes' : 'Pending';
-  $('outbox-chip').textContent = state.outboxStatus === 'done' ? 'Outbox complete' : state.outboxStatus === 'running' ? 'Outbox claimed' : 'Durable outbox';
+  $('paid-count').textContent = t(state.transfers===1?'{n} transfer':'{n} transfers',{n:state.transfers});
+  $('ledger-count').textContent = t(state.ledger===1?'{n} entry':'{n} entries',{n:state.ledger});
+  $('api-state').textContent = t(corrected ? (index >= 1 ? 'Records' : 'Pending') : index >= 1 ? 'Executes' : 'Pending');
+  $('worker-state').textContent = t(corrected ? (index >= 3 ? 'Claims' : 'Waiting') : index >= 2 ? 'Executes' : 'Pending');
+  $('outbox-chip').textContent = t(state.outboxStatus === 'done' ? 'Outbox complete' : state.outboxStatus === 'running' ? 'Outbox claimed' : 'Durable outbox');
   $('register-total').textContent=dollars(state.transfers);
-  $('register-first').textContent=state.transfers>=1?'$100':'—';
-  $('register-second').textContent=state.transfers>=2?'$100':'—';
+  $('register-first').textContent=state.transfers>=1?dollars(1):'—';
+  $('register-second').textContent=state.transfers>=2?dollars(1):'—';
   $('register-ledger').textContent=$('ledger-count').textContent;
-  $('register-status').textContent=bad?'Duplicate external effect':corrected&&end?'One external effect observed':state.transfers?'Transfer committed':'Waiting for execution';
+  $('register-status').textContent=t(bad?'Duplicate external effect':corrected&&end?'One external effect observed':state.transfers?'Transfer committed':'Waiting for execution');
   if (animate && transferred && !motion.matches && document.documentElement.dataset.direction==='ledger') {
     const entry=state.transfers===1?$('register-first'):$('register-second');
     entry.animate([{opacity:.25,transform:'translateX(-12px)'},{opacity:1,transform:'translateX(0)'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
@@ -52,14 +54,14 @@ function render(animate = false) {
   if (actors[actor]) scene.querySelector(actors[actor])?.classList.add('hot');
   scene.querySelector('.coin-one').classList.toggle('visible',state.transfers >= 1);
   scene.querySelector('.coin-two').classList.toggle('visible',state.transfers >= 2);
-  $('protocol-name').textContent = corrected ? 'Corrected run' : 'Vulnerable run';
-  $('act-label').textContent = (corrected ? 'After' : 'Before')+' · event '+(index+1)+' of '+total+(bad?' · invariant violated':end&&corrected?' · one transfer observed':'');
-  $('event-text').textContent = step.action;
+  $('protocol-name').textContent = t(corrected ? 'Corrected run' : 'Vulnerable run');
+  $('act-label').textContent = t(corrected ? 'After' : 'Before')+' · '+t('event {n} of {total}',{n:index+1,total})+(bad?t(' · invariant violated'):end&&corrected?t(' · one transfer observed'):'');
+  $('event-text').textContent = evidenceText(step.action);
   $('event-count').textContent = (cursor+1)+' / '+frames.length;
   $('story-scrub').value = String(cursor);
   $('story-back').disabled = cursor===0;
   $('story-next').disabled = cursor===frames.length-1;
-  scene.setAttribute('aria-label', (corrected?'Corrected':'Vulnerable')+' execution. '+step.action+'. '+dollars(state.transfers)+' transferred. '+state.ledger+' ledger entries.');
+  scene.setAttribute('aria-label',t('{protocol} execution. {action}. {amount} transferred. {ledger}.',{protocol:t(corrected?'corrected':'vulnerable'),action:evidenceText(step.action),amount:dollars(state.transfers)+' USD',ledger:t(state.ledger===1?'{n} ledger entry':'{n} ledger entries',{n:state.ledger})}));
   if(!clock) $('announcement').textContent=scene.getAttribute('aria-label');
   previous=frame;
 }
@@ -68,18 +70,19 @@ function stop() {
   updatePlayButton();
 }
 function updatePlayButton() {
-  $('story-play').innerHTML = cursor===frames.length-1 ? '↻ <span>Replay</span>' : '▶ <span>Play</span>';
-  $('story-play').setAttribute('aria-label',cursor===frames.length-1?'Replay experiment':'Play experiment');
+  const replay=cursor===frames.length-1;
+  const label=clock?'Pause':replay?'Replay':'Play';
+  $('story-play').replaceChildren(clock?'Ⅱ ':replay?'↻ ':'▶ ',Object.assign(document.createElement('span'),{textContent:t(label)}));
+  $('story-play').setAttribute('aria-label',t(clock?'Pause experiment':replay?'Replay experiment':'Play experiment'));
 }
 function play() {
   if(clock){stop();return;}
   if(cursor===frames.length-1){cursor=0;previous=null;render();}
-  $('story-play').innerHTML='Ⅱ <span>Pause</span>';
-  $('story-play').setAttribute('aria-label','Pause experiment');
   clock=setInterval(()=>{
     if(cursor<frames.length-1){cursor++;render(true);}
     if(cursor===frames.length-1)stop();
   },1150);
+  updatePlayButton();
 }
 $('story-play').addEventListener('click',play);
 $('hero-play').addEventListener('click',()=>{
@@ -92,6 +95,14 @@ $('story-next').addEventListener('click',()=>{stop();cursor=Math.min(frames.leng
 $('story-scrub').addEventListener('input',()=>{stop();cursor=Number($('story-scrub').value);render();updatePlayButton()});
 motion.addEventListener('change',()=>{if(motion.matches)stop()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function renderFailure() {
+  $('act-label').textContent=t('Replay unavailable');
+  $('event-text').textContent=t('The recorded trace could not be loaded. Open the raw evidence or reproduce the experiment from source.');
+}
+document.addEventListener('site:languagechange',()=>{
+  if(failed)renderFailure();
+  else if(frames.length){render();updatePlayButton();}
+});
 try {
   const response=await fetch('evidence/implementation.json');
   if(!response.ok)throw Error('HTTP '+response.status);
@@ -106,7 +117,7 @@ try {
   render();
   // Explicit play keeps the first frame stable for scanning and respects reduced motion.
 } catch(error) {
-  $('act-label').textContent='Replay unavailable';
-  $('event-text').textContent='The recorded trace could not be loaded. Open the raw evidence or reproduce the experiment from source.';
+  failed=true;
+  renderFailure();
   console.warn('Replay unavailable',error.message);
 }

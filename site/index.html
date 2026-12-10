@@ -6,6 +6,7 @@
 <meta name="description" content="An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.">
 <title>Once, Maybe — Gabriel Spacki</title>
 <link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="i18n.css">
 <script type="module" src="story.js"></script>
 </head>
 <body>
@@ -23,10 +24,10 @@
 <div class="result bad"><span>Before · two transfers</span><strong>$200</strong></div><span class="versus" aria-hidden="true">→</span><div class="result good"><span>After · one transfer</span><strong>$100</strong></div>
 </div>
 <div class="intro-actions"><button class="primary" id="hero-play" type="button" disabled>Play the 18-second demo <span aria-hidden="true">▶</span></button><a href="investigation.html#lab">Inspect the traces</a></div>
-<p class="quick-proof"><strong>3</strong> failure scenarios / <strong>60</strong> generated schedules / <strong>49</strong> finite model states</p>
+<p class="quick-proof"><strong>3</strong> failure scenarios / <strong>60</strong> generated schedules / <strong>49</strong> finite model states <span>·</span> <span>All amounts in USD.</span></p>
 </div>
 <div class="theatre" id="theatre" data-phase="ready">
-<div class="stage-head"><span class="stage-title">The $100 experiment</span><span id="protocol-name" class="protocol-name">Before → after</span></div>
+<div class="stage-head"><span class="stage-title">The $100 experiment (USD)</span><span id="protocol-name" class="protocol-name">Before → after</span></div>
 <div class="scene" id="scene" role="img" aria-label="One intended transfer can produce two external transfers. A separate corrected execution sends it once.">
 <svg class="wiring" viewBox="0 0 560 290" preserveAspectRatio="none" aria-hidden="true">
 <defs><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="currentColor"/></marker></defs>

@@ -1,3 +1,4 @@
+import { t, evidenceText, usd, syncLinks } from './i18n.js';
 const $ = id => document.getElementById(id);
 const el = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -36,21 +37,21 @@ function renderRun(run) {
   const traceLabel = run.traceKind === 'counterexample' ? 'TLC counterexample' :
     run.traceKind === 'reachability-witness' ? 'TLC reachability witness' :
     (run.kind ?? run.source) === 'integration' ? 'PostgreSQL execution' : (run.kind ?? run.source ?? data[source()].kind);
-  root.lastChild.append(el('strong', run.protocol), el('span', traceLabel + ' / ' + (stepIndex + 1) + ' of ' + run.steps.length + (cursor>stepIndex?' · held at end':'')));
+  root.lastChild.append(el('strong', t(run.protocol)), el('span', t(traceLabel) + ' / ' + t('{n} of {total}',{n:stepIndex+1,total:run.steps.length}) + (cursor>stepIndex?t(' · held at end'):'')));
   const metrics = el('div',undefined,'trace-metrics');
   for(const [label,value,failed] of [
-    ['EXTERNAL EFFECT', '$'+(100*now.state.transfers),now.invariants?.singleEffect===false],
+    ['EXTERNAL EFFECT (USD)', usd(100*now.state.transfers),now.invariants?.singleEffect===false],
     ['LEDGER ENTRIES', String(now.state.ledger),now.invariants?.singleLedger===false],
-    ['LOCAL STATUS', String(now.state.status).replaceAll('_',' '),now.invariants?.consistentCompletion===false],
+    ['LOCAL STATUS', t(String(now.state.status).replaceAll('_',' ')),now.invariants?.consistentCompletion===false],
   ]){
     const metric=el('div',undefined,failed?'metric fail':'metric');
-    metric.append(el('span',label,'micro'),el('strong',value));metrics.append(metric);
+    metric.append(el('span',t(label),'micro'),el('strong',value));metrics.append(metric);
   }
   root.append(metrics);
   const wrap = el('div', undefined, 'timeline-wrap');
   const timeline = el('div', undefined, 'timeline');
   timeline.setAttribute('role', 'group');
-  timeline.setAttribute('aria-label', 'Execution order; select an event to inspect it');
+  timeline.setAttribute('aria-label', t('Execution order; select an event to inspect it'));
   const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
   svg.setAttribute('viewBox','0 0 500 '+run.steps.length*28);
   svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
@@ -69,14 +70,14 @@ function renderRun(run) {
   // Show the complete sequence, with the cursor highlighted; future events are pale.
   for (const actor of actors) {
     const lane = el('div', undefined, 'lane');
-    lane.append(el('span', actor, 'lane-name'));
+    lane.append(el('span', t(actor), 'lane-name'));
     run.steps.forEach((s,i) => {
       const slot = el('div', undefined, 'event-slot');
       if (String(s.actor).toLowerCase() === actor.toLowerCase()) {
         const dot = el('button', String(i+1), 'event-dot' + (i === stepIndex ? ' current' : ''));
         dot.type='button';
-        dot.title = s.action;
-        dot.setAttribute('aria-label','Step '+(i+1)+': '+s.actor+' — '+s.action);
+        dot.title = evidenceText(s.action);
+        dot.setAttribute('aria-label',t('Step {n}: {actor} — {action}',{n:i+1,actor:t(s.actor),action:evidenceText(s.action)}));
         if(i===stepIndex)dot.setAttribute('aria-current','step');
         dot.addEventListener('click',()=>{stop();cursor=i;render();$('scrub').focus({preventScroll:true});});
         if (i > stepIndex) dot.style.opacity = '.26';
@@ -88,12 +89,12 @@ function renderRun(run) {
   }
   wrap.append(timeline); root.append(wrap);
   const action = el('div', undefined, 'step-action');
-  action.append(el('strong', 'STEP ' + String(stepIndex+1).padStart(2,'0') + ' / ' + now.actor), el('span', now.action));
+  action.append(el('strong', t('STEP {n} / {actor}',{n:String(stepIndex+1).padStart(2,'0'),actor:t(now.actor)})), el('span', evidenceText(now.action)));
   root.append(action);
   const table = el('table', undefined, 'state-table');
-  table.append(el('caption', 'STATE BEFORE → AFTER'));
+  table.append(el('caption', t('STATE BEFORE → AFTER · ORIGINAL VALUES')));
   const head = el('thead'), header = el('tr');
-  ['Variable','Before','After'].forEach(t => header.append(el('th',t)));
+  ['Variable','Before','After'].forEach(key => header.append(Object.assign(el('th',t(key)),{scope:'col'})));
   head.append(header); table.append(head);
   const body = el('tbody');
   const keys = [...new Set([...Object.keys(before), ...Object.keys(now.state)])];
@@ -102,14 +103,14 @@ function renderRun(run) {
   const extras = keys.filter(key => !important.includes(key));
   function addRow(target,key) {
     const row = el('tr', undefined, same(before[key],now.state[key]) ? '' : 'changed');
-    row.append(el('td',key),el('td',formatState(before[key])),el('td',formatState(now.state[key])));
+    row.append(...[key,formatState(before[key]),formatState(now.state[key])].map(value=>Object.assign(el('td',value),{lang:'en'})));
     target.append(row);
   }
   important.forEach(key=>addRow(body,key));
   table.append(body); root.append(table);
   if(extras.length){
     const details=el('details',undefined,'state-details');
-    details.append(el('summary','Inspect '+extras.length+' additional state variables'));
+    details.append(el('summary',t('Inspect {n} additional state variables',{n:extras.length})));
     const extraTable=el('table',undefined,'state-table');
     const extraHead=head.cloneNode(true), extraBody=el('tbody');
     extras.forEach(key=>addRow(extraBody,key));
@@ -121,18 +122,18 @@ function renderRun(run) {
     const line = el('div',undefined,'inv ' + (value === false ? 'fail' : value === true ? '' : 'unknown'));
     const mark=el('span',value === true ? '✓' : value === false ? '×' : '—','mark');
     mark.setAttribute('aria-hidden','true');
-    line.append(mark, el('span',name + (value === false ? ' — violated' : value === undefined ? ' — not reported' : '')),el('span',value===true?' — holds':'','sr-only'));
+    line.append(mark, el('span',t(name) + (value === false ? t(' — violated') : value === undefined ? t(' — not reported') : '')),el('span',value===true?t(' — holds'):'','sr-only'));
     invs.append(line);
   }
   root.append(invs);
-  if (stepIndex === run.steps.length - 1) root.append(el('p',run.outcome,'lab-caption'));
+  if (stepIndex === run.steps.length - 1) root.append(el('p',evidenceText(run.outcome),'lab-caption'));
   if(run.rawLog){
-    const link=el('a','Raw TLC output ↗','trace-source');
+    const link=el('a',t('Raw TLC output ↗'),'trace-source');
     link.href='evidence/raw/'+run.rawLog.split('/').at(-1);
     root.append(link);
   }
   if(run.safetyCheck){
-    const link=el('a','Separate exhaustive safety check ↗','trace-source');
+    const link=el('a',t('Separate exhaustive safety check ↗'),'trace-source');
     link.href='evidence/raw/'+run.safetyCheck.split('/').at(-1);
     root.append(link);
   }
@@ -142,30 +143,35 @@ function render() {
   const runs = selection().filter(run => Array.isArray(run.steps) && run.steps.length);
   const max = maxCursor(runs);
   cursor = Math.min(cursor,max);
-  $('origin').textContent = data[source()]?.kind ?? 'Evidence unavailable';
+  $('origin').textContent = t(data[source()]?.kind ?? 'Evidence unavailable');
   $('trace').replaceChildren();
-  if (!runs.length) $('trace').append(el('p','No generated trace is available for this selection. Run the corresponding experiment to produce it.','empty'));
+  if (!runs.length) $('trace').append(el('p',t('No generated trace is available for this selection. Run the corresponding experiment to produce it.'),'empty'));
   else {
     const group = el('div',undefined,'runs' + (protocol === 'compare' ? ' comparing' : ''));
     runs.forEach(run => group.append(renderRun(run)));
     $('trace').append(group);
-    if(protocol === 'compare' && runs.length !== 2) $('trace').append(el('p','One comparison trace is unavailable.','lab-caption'));
+    if(protocol === 'compare' && runs.length !== 2) $('trace').append(el('p',t('One comparison trace is unavailable.'),'lab-caption'));
   }
   $('step-label').textContent = runs.length ? (cursor+1) + ' / ' + (max+1) : '0 / 0';
   $('scrub').max = String(max); $('scrub').value = String(cursor); $('scrub').disabled = !max;
-  $('scrub').setAttribute('aria-valuetext',runs.length?'Step '+(cursor+1)+' of '+(max+1):'No trace');
+  $('scrub').setAttribute('aria-valuetext',runs.length?t('Step {n} of {total}',{n:cursor+1,total:max+1}):t('No trace'));
   $('prev').disabled = cursor === 0; $('next').disabled = cursor >= max; $('reset').disabled = cursor === 0; $('play').disabled = !max;
-  $('outcome').textContent = runs.length ? (protocol === 'compare' ? 'Aligned by step index, not wall-clock time. Each panel is a separate execution.' : 'Time flows downward. Lines show event order, not message causality. Highlighted cells changed in the selected transition.') : 'Missing evidence is not a passing result.';
+  $('outcome').textContent = t(runs.length ? (protocol === 'compare' ? 'Aligned by step index, not wall-clock time. Each panel is a separate execution.' : 'Time flows downward. Lines show event order, not message causality. Highlighted cells changed in the selected transition.') : 'Missing evidence is not a passing result.');
   $('live-step').textContent=runs.map(run=>{
     const current=run.steps[Math.min(cursor,run.steps.length-1)];
-    const failures=Object.entries(current.invariants??{}).filter(([,v])=>v===false).map(([k])=>invariantNames[k]??k);
-    return run.protocol+': step '+(Math.min(cursor,run.steps.length-1)+1)+', '+current.actor+', '+current.action+'. '+(failures.length?'Violated: '+failures.join(', '):'All reported invariants hold.');
+    const failures=Object.entries(current.invariants??{}).filter(([,v])=>v===false).map(([k])=>t(invariantNames[k]??k));
+    return t('{protocol}: step {n}, {actor}, {action}. {result}',{protocol:t(run.protocol),n:Math.min(cursor,run.steps.length-1)+1,actor:t(current.actor),action:evidenceText(current.action),result:failures.length?t('Violated: {failures}',{failures:failures.join(', ')}):t('All reported invariants hold.')});
   }).join(' ');
   for(const mode of ['vulnerable','corrected','compare']) $(mode).setAttribute('aria-pressed',String(mode===protocol));
+  syncLinks($('trace'));
+}
+function updatePlayButton() {
+  $('play').textContent = timer ? 'Ⅱ '+t('Pause') : '▶ '+t('Play');
+  $('play').setAttribute('aria-label',t(timer?'Pause trace':'Play trace'));
 }
 function stop() {
   clearInterval(timer); timer = undefined;
-  $('play').textContent = '▶ Play'; $('play').setAttribute('aria-label','Play trace');
+  updatePlayButton();
 }
 function change() {stop();cursor=0;render();}
 $('source').addEventListener('change',change); $('scenario').addEventListener('change',change);
@@ -178,8 +184,8 @@ $('play').addEventListener('click',()=>{
   if(timer){stop();return;}
   const max=maxCursor(selection());
   if(cursor>=max){cursor=0;render();}
-  $('play').textContent='Ⅱ Pause'; $('play').setAttribute('aria-label','Pause trace');
   timer=setInterval(()=>{cursor++;render();if(cursor>=max)stop();},1000);
+  updatePlayButton();
 });
 function explore(kind,caseId,mode) {
   $('source').value=kind; $('scenario').value=caseId; protocol=mode;change();
@@ -190,29 +196,38 @@ $('compare-link').addEventListener('click',()=>explore(source(),scenario(),'comp
 $('experiment-link').addEventListener('click',()=>explore('implementation',scenario(),'compare'));
 function renderSummary(kind) {
   const target=$(kind+'-summary'), item=data[kind];
-  if(!item){target.textContent='Generated '+kind+' evidence unavailable.';return;}
+  if(!item){target.textContent=t('Generated {kind} evidence unavailable.',{kind:t(kind)});return;}
   const dl=el('dl');
   for(const [key,value] of Object.entries(item.summary??{})) {
     if(key==='checks'||key.endsWith('Sha256')||(typeof value==='object'&&!Array.isArray(value)&&JSON.stringify(value).length>300))continue;
-    dl.append(el('dt',key.replace(/([a-z])([A-Z])/g,'$1 $2').toUpperCase()),el('dd',showValue(value)));
+    const raw=showValue(value);
+    const dd=el('dd',t(raw));
+    if(typeof value==='object')dd.lang='en';
+    dl.append(el('dt',t(key.replace(/([a-z])([A-Z])/g,'$1 $2').toUpperCase())),dd);
   }
-  if(!dl.childNodes.length) dl.append(el('dt','EXPORTED RUNS'),el('dd',String(item.runs.length)));
+  if(!dl.childNodes.length) dl.append(el('dt',t('EXPORTED RUNS')),el('dd',String(item.runs.length)));
   target.replaceChildren(dl);
   if(kind==='formal'&&Array.isArray(item.summary?.checks)){
     const table=el('table',undefined,'state-table');
-    table.append(el('caption','CORRECTED MODEL — COMPLETED STATE-SPACE SEARCHES'));
+    table.append(el('caption',t('CORRECTED MODEL — COMPLETED STATE-SPACE SEARCHES')));
     const head=el('thead'), row=el('tr');
-    ['Scenario','Distinct states','Queue remaining','Raw result'].forEach(t=>row.append(el('th',t)));head.append(row);table.append(head);
+    ['Scenario','Distinct states','Queue remaining','Raw result'].forEach(key=>row.append(Object.assign(el('th',t(key)),{scope:'col'})));head.append(row);table.append(head);
     const body=el('tbody');
     for(const check of item.summary.checks){
-      const tr=el('tr'), link=el('a',check.exitCode===0?'Pass ↗':'Inspect ↗');
+      const tr=el('tr'), link=el('a',t(check.exitCode===0?'Pass ↗':'Inspect ↗'));
       link.href='evidence/raw/'+check.rawLog.split('/').at(-1);
       const td=el('td');td.append(link);
-      tr.append(el('td',check.scenario),el('td',String(check.distinctStates)),el('td',String(check.statesLeftOnQueue)),td);body.append(tr);
+      tr.append(el('td',t(check.scenario)),el('td',String(check.distinctStates)),el('td',String(check.statesLeftOnQueue)),td);body.append(tr);
     }
     table.append(body);target.append(table);
-    target.append(el('p','A reachability witness is a separate check of a deliberately negated goal. Its counterexample establishes that the goal is reachable; it does not prove liveness.','lab-caption'));
+    target.append(el('p',t('A reachability witness is a separate check of a deliberately negated goal. Its counterexample establishes that the goal is reachable; it does not prove liveness.'),'lab-caption'));
   }
+  syncLinks(target);
+}
+let loaded=false;
+function renderProvenance() {
+  const count=Object.values(data).reduce((n,d)=>n+d.runs.length,0);
+  $('evidence-summary').textContent=t('{count} exported runs across {sources} evidence sources. Read the source artifacts for the exact scope and outcomes.',{count,sources:Object.keys(data).length});
 }
 async function load() {
   await Promise.all(['formal','implementation'].map(async kind=>{
@@ -225,11 +240,11 @@ async function load() {
     } catch(error){ console.warn(kind+' evidence unavailable:',error.message); }
     renderSummary(kind);
   }));
-  const count=Object.values(data).reduce((n,d)=>n+d.runs.length,0);
-  $('evidence-summary').textContent=count+' exported runs across '+Object.keys(data).length+' evidence sources. Read the source artifacts for the exact scope and outcomes.';
+  loaded=true;
+  renderProvenance();
   try {
     const response=await fetch('evidence/spec.txt');
-    if(response.ok)$('spec-preview').textContent=await response.text();
+    if(response.ok){$('spec-preview').textContent=await response.text();$('spec-unavailable').hidden=true;}
   }catch{}
   render();
 }
@@ -239,4 +254,9 @@ const observer = new IntersectionObserver(entries=>{
   }
 },{rootMargin:'-10% 0px -65% 0px'});
 document.querySelectorAll('article > section:not(.lab)').forEach(section=>observer.observe(section));
+document.addEventListener('site:languagechange',()=>{
+  render();updatePlayButton();
+  if(loaded){for(const kind of ['formal','implementation'])renderSummary(kind);renderProvenance();}
+});
+updatePlayButton();
 render();load();

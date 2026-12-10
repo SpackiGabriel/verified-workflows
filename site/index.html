@@ -9,6 +9,7 @@
   const q = new URLSearchParams(location.search);
   const direction = q.get('direction');
   if (['bench','film','ledger'].includes(direction)) root.dataset.direction = direction;
+  if (q.get('benchView') === 'scope') root.dataset.benchView = 'scope';
   const valid = value => value === 'light' || value === 'dark';
   let theme = q.get('theme');
   if (!valid(theme)) {
@@ -23,6 +24,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.">
 <title>Once, Maybe — Gabriel Spacki</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="story.css">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="i18n.css">
@@ -39,20 +41,32 @@
 <main>
 <section class="opening" aria-labelledby="headline">
 <div class="intro">
-<div class="byline">An engineering investigation by <a href="https://github.com/SpackiGabriel">Gabriel Spacki</a></div>
-<h1 id="headline">One payment.<br>Two transfers.</h1>
-<p>Two processes see the same pending transfer. Both send it. I reproduced the failure in PostgreSQL, modeled it in TLA+, and tested a corrected protocol.</p>
+<div class="byline">By <a href="https://github.com/SpackiGabriel">Gabriel Spacki</a></div>
+<h1 id="headline">One payment.<br> Two transfers.</h1>
+<p>Two processes send the same payment. Reproduced in PostgreSQL, modeled in TLA+, and corrected.</p>
 <div class="result-pair" aria-label="Observed results in the concurrent execution experiment">
 <div class="result bad"><span>Before · two transfers</span><strong>$200</strong></div><span class="versus" aria-hidden="true">→</span><div class="result good"><span>After · one transfer</span><strong>$100</strong></div>
 </div>
-<div class="intro-actions"><button class="primary" id="hero-play" type="button" disabled>Play the 18-second demo <span aria-hidden="true">▶</span></button><a href="investigation.html#lab">Inspect the traces</a></div>
+<div class="intro-actions"><button class="primary" id="hero-play" type="button" disabled>Play the 18-second demo <span aria-hidden="true">▶</span></button><a href="investigation.html#lab">Inspect the traces</a><a class="bench-context-link" href="#why-built-this">Why I built this</a></div>
 <p class="quick-proof"><strong>3</strong> failure scenarios / <strong>60</strong> generated schedules / <strong>49</strong> finite model states <span>·</span> <span>All amounts in USD.</span></p>
 </div>
 <div class="theatre" id="theatre" data-phase="ready">
-<div class="stage-head"><span class="stage-title">The $100 experiment (USD)</span><span id="protocol-name" class="protocol-name">Before → after</span></div>
+<div class="stage-head"><span class="stage-title">Intended: $100 (USD)</span><span id="protocol-name" class="protocol-name">Before → after</span></div>
+<div class="bench-runway" role="group" aria-label="Independent executions">
+  <button class="bench-run is-active" id="run-unsafe" type="button" disabled aria-current="step"><span class="run-number">01</span><span class="run-copy"><strong>Concurrent execution</strong><small>Observed: two transfers</small></span><span class="run-result"><span class="run-tokens" aria-hidden="true"><i></i><i></i></span><span class="run-amount">$200</span></span></button>
+  <span class="run-divider" aria-hidden="true"></span>
+  <button class="bench-run" id="run-safe" type="button" disabled><span class="run-number">02</span><span class="run-copy"><strong>Corrected execution</strong><small>Separate run: one transfer</small></span><span class="run-result"><span class="run-tokens" aria-hidden="true"><i></i></span><span class="run-amount">$100</span></span></button>
+</div>
 <div class="scene" id="scene" role="img" aria-label="One intended transfer can produce two external transfers. A separate corrected execution sends it once.">
 <svg class="wiring" viewBox="0 0 560 290" preserveAspectRatio="none" aria-hidden="true">
 <defs><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="currentColor"/></marker></defs>
+<g class="bench-conduits">
+<path d="M116 145 H153 Q170 145 170 128 V72 H225"/>
+<path d="M116 145 H153 Q170 145 170 162 V218 H225"/>
+<path d="M335 72 H380 Q396 72 396 88 V145 H444"/>
+<path d="M335 218 H380 Q396 218 396 202 V145 H444"/>
+<path class="outbox-conduit" d="M280 105 V183"/>
+</g>
 <path class="wire input-wire" d="M116 145 H153 Q170 145 170 128 V72 H225"/>
 <path class="wire input-wire second-wire" d="M116 145 H153 Q170 145 170 162 V218 H225"/>
 <path class="wire api-wire" d="M335 72 H380 Q396 72 396 88 V145 H444"/>
@@ -60,6 +74,9 @@
 <path class="wire outbox-wire" d="M280 105 V183"/>
 <circle class="pulse pulse-api" r="5"><animateMotion dur=".8s" repeatCount="1" begin="indefinite" path="M335 72 H380 Q396 72 396 88 V145 H444"/></circle>
 <circle class="pulse pulse-worker" r="5"><animateMotion dur=".8s" repeatCount="1" begin="indefinite" path="M335 218 H380 Q396 218 396 202 V145 H444"/></circle>
+<circle class="pulse pulse-intent-api bench-read-pulse" r="4"><animateMotion dur=".65s" repeatCount="1" begin="indefinite" path="M116 145 H153 Q170 145 170 128 V72 H225"/></circle>
+<circle class="pulse pulse-intent-worker bench-read-pulse" r="4"><animateMotion dur=".65s" repeatCount="1" begin="indefinite" path="M116 145 H153 Q170 145 170 162 V218 H225"/></circle>
+<circle class="pulse pulse-outbox bench-read-pulse" r="4"><animateMotion dur=".65s" repeatCount="1" begin="indefinite" path="M280 105 V183"/></circle>
 </svg>
 <div class="node intent"><span>Intent</span><strong>$100</strong><small>One instruction</small></div>
 <div class="node api"><span>API</span><strong id="api-state">Pending</strong><small>Confirmation</small></div>
@@ -68,6 +85,7 @@
 <div class="node provider"><span>Provider</span><strong id="paid">$0</strong><small id="paid-count">0 transfers</small></div>
 <div class="receipt" aria-hidden="true"><span class="coin coin-one">$100</span><span class="coin coin-two">$100</span></div>
 <div class="ledger-indicator"><span>Local ledger</span><strong id="ledger-count">0 entries</strong></div>
+<div class="bench-invariant" aria-hidden="true"><span id="bench-invariant-label">At most one transfer</span><strong id="bench-invariant-value">0 / 1</strong></div>
 <div class="register" aria-hidden="true">
 <div class="register-head"><span>Provider journal</span><strong id="register-total">$0</strong></div>
 <div class="register-row"><span>01</span><span>External transfer</span><strong class="register-entry" id="register-first">—</strong></div>
@@ -76,9 +94,9 @@
 <div class="register-status" id="register-status">Waiting for execution</div>
 </div>
 </div>
-<div class="stage-caption"><span id="act-label">Ready to replay</span><p id="event-text">Watch the two executions unfold. No real money moves.</p></div>
+<div class="stage-caption"><span id="act-label">Ready to replay</span><p id="event-text">Watch the two executions unfold. No real money moves.</p><p class="bench-beat" id="bench-beat"></p></div>
 <div class="transport">
-<button id="story-play" type="button" disabled aria-label="Play experiment">▶ <span>Play experiment</span></button><button id="story-back" type="button" disabled aria-label="Previous event">←</button><button id="story-next" type="button" disabled aria-label="Next event">→</button><label class="progress"><span class="sr-only">Experiment event</span><input type="range" min="0" max="1" value="0" id="story-scrub" disabled></label><span id="event-count">0 / 0</span>
+<button id="story-play" type="button" disabled aria-label="Play experiment">▶ <span>Play</span><small class="bench-duration" aria-hidden="true">19s</small></button><button id="story-back" type="button" disabled aria-label="Previous event">←</button><button id="story-next" type="button" disabled aria-label="Next event">→</button><label class="progress"><span class="sr-only">Experiment event</span><input type="range" min="0" max="1" value="0" id="story-scrub" disabled></label><span id="event-count">0 / 0</span>
 </div>
 <div class="stage-foot"><span>Two separate recorded runs · time compressed</span><a href="evidence/implementation.json">Raw trace ↗</a></div>
 <p class="sr-only" id="announcement" aria-live="polite"></p>

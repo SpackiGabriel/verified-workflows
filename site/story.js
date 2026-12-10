@@ -4,11 +4,34 @@ const direction = new URLSearchParams(location.search).get('direction');
 if (['bench','film','ledger'].includes(direction)) document.documentElement.dataset.direction = direction;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let frames = [], cursor = 0, clock = null, previous = null;
-const buttons = ['hero-play','story-play','story-back','story-next','story-scrub'].map($);
+const buttons = ['hero-play','story-play','story-back','story-next','story-scrub','run-unsafe','run-safe'].map($);
 const scene = $('scene');
 const actors = {API:'.api',Worker:'.worker',Provider:'.provider',Database:'.intent'};
 const dollars = value => usd(value*100);
 let failed = false;
+const isBench = () => document.documentElement.dataset.direction === 'bench';
+const beats = {
+  vulnerable: [
+    'One intention, no external transfer yet.',
+    'The API sees a pending payment.',
+    'The worker sees the same pending payment.',
+    'The API commits the first transfer.',
+    'The local record catches up.',
+    'A second external transfer breaks the invariant.',
+    'The ledger cannot undo money already sent.',
+    'Two transfers for one intention.'
+  ],
+  corrected: [
+    'A new, independent execution starts at zero.',
+    'The API records the intention instead of sending money.',
+    'The durable outbox is the handoff.',
+    'The worker claims the operation atomically.',
+    'The second worker cannot claim the running job.',
+    'One provider transfer commits.',
+    'The local ledger records the confirmed outcome.',
+    'One transfer in this observed execution.'
+  ]
+};
 function pulse(actor) {
   if(motion.matches) return;
   const dot = scene.querySelector('.pulse-'+actor);
@@ -29,12 +52,42 @@ function render(animate = false) {
   const isNewRun = previous?.protocol !== protocol;
   const transferred = state.transfers > (isNewRun ? 0 : previous?.step.state.transfers ?? 0);
   if (animate && transferred) pulse(corrected || state.transfers > 1 ? 'worker':'api');
+  if (animate && isBench() && !transferred) {
+    if (index===1) pulse('intent-api');
+    if (!corrected && index===2) pulse('intent-worker');
+    if (corrected && index===3) pulse('outbox');
+  }
+  scene.dataset.actor = actor.toLowerCase();
+  scene.dataset.event = String(index);
+  scene.dataset.transfers = String(state.transfers);
+  $('bench-invariant-value').textContent = state.transfers + ' / 1';
+  $('bench-invariant-label').textContent = t(bad?'Invariant violated':'At most one transfer');
+  $('bench-beat').textContent = t(beats[protocol]?.[index] ?? '');
+  for (const [id, name] of [['run-unsafe','vulnerable'],['run-safe','corrected']]) {
+    const final = frames.findLast(candidate=>candidate.protocol===name)?.step.state;
+    if (final) $(id).querySelector('.run-amount').textContent=dollars(final.transfers);
+  }
+  for (const [id, active] of [['run-unsafe',!corrected],['run-safe',corrected]]) {
+    const button = $(id);
+    button.classList.toggle('is-active',active);
+    if(active)button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  }
+  if (animate && isBench() && !motion.matches) {
+    if (isNewRun) {
+      scene.animate([{opacity:.42,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+    if (transferred) {
+      $('paid').animate([{transform:'translateY(4px) scale(.93)',opacity:.4},{transform:'translateY(0) scale(1)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+  }
   scene.dataset.bad = String(bad);
   scene.dataset.protocol = protocol;
   scene.dataset.good = String(corrected && end && state.transfers === 1);
   scene.dataset.api = String(!corrected && index >= 1);
   scene.dataset.worker = String(index >= (corrected ? 3 : 2));
   scene.dataset.outbox = String(corrected && state.outboxStatus !== null);
+  scene.dataset.claimBlocked = String(corrected && index===4);
   $('paid').textContent = dollars(state.transfers);
   $('paid-count').textContent = t(state.transfers===1?'{n} transfer':'{n} transfers',{n:state.transfers});
   $('ledger-count').textContent = t(state.ledger===1?'{n} entry':'{n} entries',{n:state.ledger});
@@ -66,22 +119,36 @@ function render(animate = false) {
   previous=frame;
 }
 function stop() {
-  clearInterval(clock); clock=null;
+  clearTimeout(clock); clock=null;
   updatePlayButton();
 }
 function updatePlayButton() {
   const replay=cursor===frames.length-1;
   const label=clock?'Pause':replay?'Replay':'Play';
   $('story-play').replaceChildren(clock?'Ⅱ ':replay?'↻ ':'▶ ',Object.assign(document.createElement('span'),{textContent:t(label)}));
+  if (isBench() && !clock && (cursor===0 || replay)) {
+    const duration=Object.assign(document.createElement('small'),{className:'bench-duration',textContent:'19s'});
+    duration.setAttribute('aria-hidden','true');
+    $('story-play').append(duration);
+  }
   $('story-play').setAttribute('aria-label',t(clock?'Pause experiment':replay?'Replay experiment':'Play experiment'));
 }
 function play() {
   if(clock){stop();return;}
   if(cursor===frames.length-1){cursor=0;previous=null;render();}
-  clock=setInterval(()=>{
+  const advance = () => {
     if(cursor<frames.length-1){cursor++;render(true);}
     if(cursor===frames.length-1)stop();
-  },1150);
+    else schedule();
+  };
+  // The pause at the failed run and fresh-run boundary is intentional.
+  // Each state is still the original observed JSON event.
+  const schedule = () => {
+    const frame=frames[cursor];
+    const hold=isBench() && frame ? (frame.protocol==='vulnerable' && frame.index===frame.total-1 ? 2350 : frame.protocol==='corrected' && frame.index===0 ? 1650 : 1150) : 1150;
+    clock=setTimeout(advance,hold);
+  };
+  schedule();
   updatePlayButton();
 }
 $('story-play').addEventListener('click',play);
@@ -93,6 +160,9 @@ $('hero-play').addEventListener('click',()=>{
 $('story-back').addEventListener('click',()=>{stop();cursor=Math.max(0,cursor-1);render();updatePlayButton()});
 $('story-next').addEventListener('click',()=>{stop();cursor=Math.min(frames.length-1,cursor+1);render(true);updatePlayButton()});
 $('story-scrub').addEventListener('input',()=>{stop();cursor=Number($('story-scrub').value);render();updatePlayButton()});
+for (const [id,protocol] of [['run-unsafe','vulnerable'],['run-safe','corrected']]) $(id).addEventListener('click',()=>{
+  stop(); cursor=frames.findIndex(frame=>frame.protocol===protocol); previous=null; render(); updatePlayButton();
+});
 motion.addEventListener('change',()=>{if(motion.matches)stop()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 function renderFailure() {

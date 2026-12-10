@@ -2,12 +2,34 @@
 <html lang="en" data-direction="bench">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<script>
+(() => {
+  const root = document.documentElement;
+  const q = new URLSearchParams(location.search);
+  const direction = q.get('direction');
+  if (['bench','film','ledger'].includes(direction)) root.dataset.direction = direction;
+  const valid = value => value === 'light' || value === 'dark';
+  let theme = q.get('theme');
+  if (!valid(theme)) {
+    try { theme = localStorage.getItem('once-maybe-theme'); } catch {}
+  }
+  if (!valid(theme)) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.dataset.theme = theme;
+  const mode = root.dataset.direction === 'film' ? 'dark' : root.dataset.direction === 'ledger' ? 'light' : theme;
+  document.querySelector('meta[name="color-scheme"]').content = mode;
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.">
 <title>Once, Maybe — Gabriel Spacki</title>
 <link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="i18n.css">
+<link rel="stylesheet" href="case-study-context.css">
 <script type="module" src="story.js"></script>
+<script type="module" src="theme.js"></script>
+<script type="module" src="case-study-context.js"></script>
 </head>
 <body>
 <header class="topbar">

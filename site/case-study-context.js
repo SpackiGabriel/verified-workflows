@@ -1,5 +1,6 @@
 // Shared editorial pattern: personal experience, public sources, independent experiment.
 // Locale is owned by the page's i18n layer. No separate language preference or state.
+import { syncLinks } from './i18n.js';
 const content = {
   en: {
     heading: 'Why I built this',
@@ -62,11 +63,10 @@ function mount() {
     }
     const ending=element('div','case-context-ending');
     const link=element('a','case-context-link',copy.more+' →');
-    const target=new URL('investigation.html',location.href);
-    target.search=location.search;target.hash='evidence';
-    link.href=target.href;
+    link.href='investigation.html#evidence';
     ending.append(element('p','case-context-conclusion',copy.conclusion),element('p','case-context-note',copy.note),link);
     section.replaceChildren(header,projects,ending);
+    syncLinks(section);
     if(focusedHref) Array.from(section.querySelectorAll('a')).find(a=>a.getAttribute('href')===focusedHref)?.focus({preventScroll:true});
   }
   render();

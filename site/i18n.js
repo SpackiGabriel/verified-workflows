@@ -104,6 +104,7 @@ export function initializeI18n() {
   picker.addEventListener('change', () => setLanguage(picker.value));
   // In-place language changes keep selection, replay cursor, fragment and focus.
   window.addEventListener('popstate', () => { language = preferredLanguage(); applyLanguage(); });
+  document.addEventListener('site:themechange', () => syncLinks());
   // Update links added by dynamic views and links whose theme query changed in place.
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');

@@ -10,7 +10,7 @@ const out=new URL('../docs/screenshots/',import.meta.url);
 try {
   await mkdir(out,{recursive:true});
   browser=await chromium.launch({headless:true});
-  const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1,reducedMotion:'reduce'});
+  const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1,reducedMotion:'reduce',locale:'en-US',colorScheme:'dark'});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(url+'/investigation.html');

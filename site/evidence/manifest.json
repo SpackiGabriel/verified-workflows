@@ -146,8 +146,8 @@
   },
   "source/scripts/test-site.mjs.txt": {
     "source": "scripts/test-site.mjs",
-    "sha256": "07b8eac1888a5a1f1e1a2e739684ba5febacf5e46fcdd35b6bc43604b562a052",
-    "bytes": 8729
+    "sha256": "417fd7b582814cc21ab9004abf0c66f829d15caf4e4e301be22b1f0ad6f9267d",
+    "bytes": 8763
   },
   "formal.json": {
     "sha256": "36a35534513cb51d6d512bda859fe3a6a83d1db6d8b15b90cd297134b1fe1935",

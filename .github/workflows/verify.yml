@@ -1,4 +1,4 @@
-name: Verify and optionally publish
+name: Verify and publish main
 
 on:
   push:
@@ -12,6 +12,11 @@ on:
 
 permissions:
   contents: read
+
+# Serialize runs for each ref; PRs cannot publish and do not block main.
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -39,6 +44,9 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm run test:site
+          node scripts/test-theme.mjs
+          node scripts/test-i18n.mjs
+          node scripts/test-context.mjs
       - name: Retain verification artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -48,13 +56,13 @@ jobs:
             site/evidence/
             docs/screenshots/
       - name: Upload verified site
-        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
     needs: verify
     runs-on: ubuntu-24.04
     permissions:

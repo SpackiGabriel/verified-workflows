@@ -33,6 +33,8 @@ Open the loopback URL printed by the server. The opening page replays the concur
 
 The three prototype directions are available at `/design-review.html`: **Bench** (the default), **Film**, and **Ledger**. Each presents the same recorded execution in a different visual grammar.
 
+The [published investigation](https://spackigabriel.github.io/verified-workflows/) supports English and Brazilian Portuguese (`lang=en|pt-BR`), and Bench has light and dark themes (`theme=light|dark`). The author context section connects this independent experiment to public professional case studies.
+
 ![Counterexample and corrected reachability witness](docs/screenshots/desktop-comparison.png)
 
 ### Reproduce from source
@@ -49,6 +51,9 @@ python3 scripts/audit-formal.py
 npm run package:evidence
 npx playwright install chromium
 npm run test:site
+node scripts/test-theme.mjs
+node scripts/test-i18n.mjs
+node scripts/test-context.mjs
 ```
 
 On a fresh Linux machine, Playwright may also require `npx playwright install --with-deps chromium`. The database runner creates and removes its own disposable PostgreSQL container. TLC verifies the checksum of its downloaded jar and uses a digest-pinned Java image. Raw traces and SQL snapshots can vary in timestamps, generated identifiers and equivalent shortest paths; the assertions enforce their semantic results.
@@ -92,7 +97,7 @@ The fictitious provider independently commits a transfer and deduplicates by key
 
 ### Deployment
 
-The site has no runtime server dependencies. In the repository's Settings → Pages, select GitHub Actions as the publishing source. Run the **Verify and optionally publish** workflow manually on `main` with the publish option enabled. It regenerates and checks the evidence before uploading the static site. Ordinary pushes and pull requests verify without deploying.
+The site has no runtime server dependencies. In the repository's Settings → Pages, select GitHub Actions as the publishing source. **Verify and publish main** runs on pushes and pull requests, regenerates and checks the evidence, and runs browser regression tests. Successful pushes to `main` automatically deploy the verified static site. Other branches and pull requests never publish. Manual dispatch on `main` with the publish option enabled remains available. Runs are serialized per ref.
 
 ### References
 

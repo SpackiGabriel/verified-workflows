@@ -28,7 +28,7 @@ const expected={
   dark:{bg:'rgb(16, 23, 27)',panel:'rgb(27, 40, 46)',danger:'rgb(255, 140, 128)',success:'rgb(168, 230, 179)'}
 };
 async function context(options={}){
-  const c=await browser.newContext({viewport:{width:1440,height:900},...options});
+  const c=await browser.newContext({viewport:{width:1440,height:900},locale:'en-US',...options});
   await c.route('**/*',route=>{
     const url=new URL(route.request().url());
     if(url.origin===base&&(url.pathname==='/'||url.pathname==='/index.html')){

@@ -74,6 +74,7 @@ function toggleTheme() {
   try { localStorage.setItem(storageKey, next); } catch { /* private browsing may block storage */ }
   transient = next;
   applyTheme();
+  document.dispatchEvent(new Event('site:themechange'));
 }
 
 system.addEventListener('change', applyTheme);

@@ -1,0 +1,69 @@
+name: Verify and optionally publish
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified static site to GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm --prefix implementation ci
+      - name: Model checking
+        run: python3 models/check.py
+      - name: PostgreSQL experiments
+        run: npm --prefix implementation run evidence
+      - name: Evidence validation and packaging
+        run: |
+          npm run check:evidence
+          python3 scripts/audit-formal.py
+          npm run package:evidence
+      - name: Browser validation
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:site
+      - name: Retain verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-evidence
+          path: |
+            models/evidence/
+            site/evidence/
+            docs/screenshots/
+      - name: Upload verified site
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

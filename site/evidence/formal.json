@@ -1,0 +1,2837 @@
+{
+  "kind": "model-check",
+  "runs": [
+    {
+      "scenario": "race",
+      "protocol": "vulnerable",
+      "source": "model-check",
+      "traceKind": "counterexample",
+      "outcome": "SingleEffect violated",
+      "rawLog": "models/evidence/race-vulnerable.log",
+      "configuration": "models/evidence/race-vulnerable.cfg",
+      "exitCode": 12,
+      "checkedInvariant": "SingleEffect",
+      "generatedStates": 55,
+      "distinctStates": 36,
+      "statesLeftOnQueue": 9,
+      "depth": 8,
+      "steps": [
+        {
+          "action": "Initial",
+          "actor": "Database",
+          "state": {
+            "status": "PENDING",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Record intent and confirm",
+          "actor": "API",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Claim execution",
+          "actor": "API",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "claimed",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "API",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "sent",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 1,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 2,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Apply external transfer",
+          "actor": "Provider",
+          "state": {
+            "status": "READY",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "accepted",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 1,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 2,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Claim execution",
+          "actor": "Worker",
+          "state": {
+            "status": "READY",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "accepted",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 1,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 2,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "READY",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "accepted",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 1,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 2,
+              "Worker": 3
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Apply external transfer",
+          "actor": "Provider",
+          "state": {
+            "status": "READY",
+            "transfers": 2,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2,
+              3
+            ],
+            "phase": {
+              "API": "accepted",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 1,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 2,
+              "Worker": 3
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "race",
+      "protocol": "corrected",
+      "source": "model-check",
+      "traceKind": "reachability-witness",
+      "outcome": "Safety holds; recovery witness reaches completion",
+      "rawLog": "models/evidence/race-corrected-witness.log",
+      "configuration": "models/evidence/race-corrected-witness.cfg",
+      "exitCode": 12,
+      "checkedInvariant": "NoRecoveryWitness",
+      "generatedStates": 20,
+      "distinctStates": 17,
+      "statesLeftOnQueue": 2,
+      "depth": 8,
+      "steps": [
+        {
+          "action": "Initial",
+          "actor": "Database",
+          "state": {
+            "status": "PENDING",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Record intent and confirm",
+          "actor": "API",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Duplicate confirmation returns existing intent",
+          "actor": "API",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": true,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Claim execution",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": true,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": true,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Apply external transfer",
+          "actor": "Provider",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": true,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Receive provider confirmation",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "acked"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": true,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Commit unique ledger entry and completion atomically",
+          "actor": "Database",
+          "state": {
+            "status": "COMPLETED",
+            "transfers": 1,
+            "ledger": 1,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "done"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": true,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        }
+      ],
+      "safetyCheck": "models/evidence/race-corrected-safety.log"
+    },
+    {
+      "scenario": "lost-response",
+      "protocol": "vulnerable",
+      "source": "model-check",
+      "traceKind": "counterexample",
+      "outcome": "SingleEffect violated",
+      "rawLog": "models/evidence/lost-response-vulnerable.log",
+      "configuration": "models/evidence/lost-response-vulnerable.cfg",
+      "exitCode": 12,
+      "checkedInvariant": "SingleEffect",
+      "generatedStates": 11,
+      "distinctStates": 11,
+      "statesLeftOnQueue": 0,
+      "depth": 9,
+      "steps": [
+        {
+          "action": "Initial",
+          "actor": "Database",
+          "state": {
+            "status": "PENDING",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Record intent and confirm",
+          "actor": "API",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Claim execution",
+          "actor": "Worker",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 2
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Apply external transfer",
+          "actor": "Provider",
+          "state": {
+            "status": "READY",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 2
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Response lost after provider acceptance",
+          "actor": "Provider",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "lost"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 2
+            },
+            "responseLost": true,
+            "uncertain": true,
+            "uncertainKey": 2,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Retry with a new key",
+          "actor": "Recovery",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 2
+            },
+            "responseLost": true,
+            "uncertain": true,
+            "uncertainKey": 2,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 3
+            },
+            "responseLost": true,
+            "uncertain": true,
+            "uncertainKey": 2,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Apply external transfer",
+          "actor": "Provider",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 2,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2,
+              3
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 3
+            },
+            "responseLost": true,
+            "uncertain": true,
+            "uncertainKey": 2,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": true
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "lost-response",
+      "protocol": "corrected",
+      "source": "model-check",
+      "traceKind": "reachability-witness",
+      "outcome": "Safety holds; recovery witness reaches completion",
+      "rawLog": "models/evidence/lost-response-corrected-witness.log",
+      "configuration": "models/evidence/lost-response-corrected-witness.cfg",
+      "exitCode": 12,
+      "checkedInvariant": "NoRecoveryWitness",
+      "generatedStates": 14,
+      "distinctStates": 14,
+      "statesLeftOnQueue": 0,
+      "depth": 11,
+      "steps": [
+        {
+          "action": "Initial",
+          "actor": "Database",
+          "state": {
+            "status": "PENDING",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Record intent and confirm",
+          "actor": "API",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Claim execution",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Apply external transfer",
+          "actor": "Provider",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Response lost after provider acceptance",
+          "actor": "Provider",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "lost"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": true,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Retry same durable key",
+          "actor": "Recovery",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": true,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": true,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Return existing transfer for key",
+          "actor": "Provider",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": true,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Receive provider confirmation",
+          "actor": "Worker",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "acked"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": true,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Commit unique ledger entry and completion atomically",
+          "actor": "Database",
+          "state": {
+            "status": "COMPLETED",
+            "transfers": 1,
+            "ledger": 1,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "done"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": true,
+            "uncertain": false,
+            "uncertainKey": 1,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        }
+      ],
+      "safetyCheck": "models/evidence/lost-response-corrected-safety.log"
+    },
+    {
+      "scenario": "crash",
+      "protocol": "vulnerable",
+      "source": "model-check",
+      "traceKind": "counterexample",
+      "outcome": "SingleEffect violated",
+      "rawLog": "models/evidence/crash-vulnerable.log",
+      "configuration": "models/evidence/crash-vulnerable.cfg",
+      "exitCode": 12,
+      "checkedInvariant": "SingleEffect",
+      "generatedStates": 11,
+      "distinctStates": 11,
+      "statesLeftOnQueue": 0,
+      "depth": 10,
+      "steps": [
+        {
+          "action": "Initial",
+          "actor": "Database",
+          "state": {
+            "status": "PENDING",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Record intent and confirm",
+          "actor": "API",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Claim execution",
+          "actor": "Worker",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 2
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Apply external transfer",
+          "actor": "Provider",
+          "state": {
+            "status": "READY",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 2
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Receive provider confirmation",
+          "actor": "Worker",
+          "state": {
+            "status": "READY",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "acked"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 2
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Crash after provider acceptance before local commit",
+          "actor": "Worker",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "crashed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 2
+            },
+            "responseLost": false,
+            "uncertain": true,
+            "uncertainKey": 2,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Retry with a new key",
+          "actor": "Recovery",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 2
+            },
+            "responseLost": false,
+            "uncertain": true,
+            "uncertainKey": 2,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 3
+            },
+            "responseLost": false,
+            "uncertain": true,
+            "uncertainKey": 2,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Apply external transfer",
+          "actor": "Provider",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 2,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [
+              2,
+              3
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 3
+            },
+            "responseLost": false,
+            "uncertain": true,
+            "uncertainKey": 2,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": true
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "crash",
+      "protocol": "corrected",
+      "source": "model-check",
+      "traceKind": "reachability-witness",
+      "outcome": "Safety holds; recovery witness reaches completion",
+      "rawLog": "models/evidence/crash-corrected-witness.log",
+      "configuration": "models/evidence/crash-corrected-witness.cfg",
+      "exitCode": 12,
+      "checkedInvariant": "NoRecoveryWitness",
+      "generatedStates": 15,
+      "distinctStates": 15,
+      "statesLeftOnQueue": 0,
+      "depth": 13,
+      "steps": [
+        {
+          "action": "Initial",
+          "actor": "Database",
+          "state": {
+            "status": "PENDING",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 0,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Record intent and confirm",
+          "actor": "API",
+          "state": {
+            "status": "READY",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "idle"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Claim execution",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 0
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 0
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 0,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [],
+            "phase": {
+              "API": "idle",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Apply external transfer",
+          "actor": "Provider",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Receive provider confirmation",
+          "actor": "Worker",
+          "state": {
+            "status": "IN_FLIGHT",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "acked"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 0,
+            "crashed": false,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Crash after provider acceptance before local commit",
+          "actor": "Worker",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "crashed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Retry same durable key",
+          "actor": "Recovery",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "claimed"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 1
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Send transfer request",
+          "actor": "Worker",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "sent"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Return existing transfer for key",
+          "actor": "Provider",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "accepted"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Receive provider confirmation",
+          "actor": "Worker",
+          "state": {
+            "status": "UNKNOWN",
+            "transfers": 1,
+            "ledger": 0,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "acked"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": true,
+            "uncertainKey": 1,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Commit unique ledger entry and completion atomically",
+          "actor": "Database",
+          "state": {
+            "status": "COMPLETED",
+            "transfers": 1,
+            "ledger": 1,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "done"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 1,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": false,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Completed intent cannot be claimed again",
+          "actor": "Recovery",
+          "state": {
+            "status": "COMPLETED",
+            "transfers": 1,
+            "ledger": 1,
+            "intentKey": 1,
+            "providerKeys": [
+              1
+            ],
+            "phase": {
+              "API": "idle",
+              "Worker": "done"
+            },
+            "attempts": {
+              "API": 0,
+              "Worker": 2
+            },
+            "requestKeys": {
+              "API": 0,
+              "Worker": 1
+            },
+            "responseLost": false,
+            "uncertain": false,
+            "uncertainKey": 1,
+            "crashed": true,
+            "duplicateConfirmation": false,
+            "completionReplayed": true,
+            "unsafeRetry": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        }
+      ],
+      "safetyCheck": "models/evidence/crash-corrected-safety.log"
+    }
+  ],
+  "summary": {
+    "checker": "TLC 2.19 (TLA+ tools 1.7.4)",
+    "invariants": [
+      "TypeOK",
+      "SingleEffect",
+      "SingleLedger",
+      "SafeUnknown",
+      "ConsistentCompletion",
+      "ProviderDedup",
+      "DurableKey",
+      "WorkerOnly"
+    ],
+    "bound": {
+      "logicalIntents": 1,
+      "executors": 2,
+      "maxAttemptsPerExecutor": 2,
+      "maxFaultsPerScenario": 1
+    },
+    "checks": [
+      {
+        "scenario": "race",
+        "rawLog": "models/evidence/race-corrected-safety.log",
+        "configuration": "models/evidence/race-corrected-safety.cfg",
+        "exitCode": 0,
+        "checkedInvariant": "Safety",
+        "generatedStates": 23,
+        "distinctStates": 19,
+        "statesLeftOnQueue": 0,
+        "depth": 9,
+        "steps": [],
+        "outcome": "All reachable states satisfy Safety"
+      },
+      {
+        "scenario": "lost-response",
+        "rawLog": "models/evidence/lost-response-corrected-safety.log",
+        "configuration": "models/evidence/lost-response-corrected-safety.cfg",
+        "exitCode": 0,
+        "checkedInvariant": "Safety",
+        "generatedStates": 15,
+        "distinctStates": 15,
+        "statesLeftOnQueue": 0,
+        "depth": 12,
+        "steps": [],
+        "outcome": "All reachable states satisfy Safety"
+      },
+      {
+        "scenario": "crash",
+        "rawLog": "models/evidence/crash-corrected-safety.log",
+        "configuration": "models/evidence/crash-corrected-safety.cfg",
+        "exitCode": 0,
+        "checkedInvariant": "Safety",
+        "generatedStates": 15,
+        "distinctStates": 15,
+        "statesLeftOnQueue": 0,
+        "depth": 13,
+        "steps": [],
+        "outcome": "All reachable states satisfy Safety"
+      }
+    ],
+    "jarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "supplementalChecks": [
+      {
+        "scenario": "race",
+        "protocol": "vulnerable",
+        "source": "model-check",
+        "traceKind": "counterexample",
+        "outcome": "SingleLedger violated independently",
+        "rawLog": "models/evidence/race-vulnerable-ledger.log",
+        "configuration": "models/evidence/race-vulnerable-ledger.cfg",
+        "exitCode": 12,
+        "checkedInvariant": "SingleLedger",
+        "generatedStates": 98,
+        "distinctStates": 58,
+        "statesLeftOnQueue": 3,
+        "depth": 12,
+        "steps": [
+          {
+            "action": "Initial",
+            "actor": "Database",
+            "state": {
+              "status": "PENDING",
+              "transfers": 0,
+              "ledger": 0,
+              "intentKey": 0,
+              "providerKeys": [],
+              "phase": {
+                "API": "idle",
+                "Worker": "idle"
+              },
+              "attempts": {
+                "API": 0,
+                "Worker": 0
+              },
+              "requestKeys": {
+                "API": 0,
+                "Worker": 0
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": true,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": true
+            }
+          },
+          {
+            "action": "Record intent and confirm",
+            "actor": "API",
+            "state": {
+              "status": "READY",
+              "transfers": 0,
+              "ledger": 0,
+              "intentKey": 0,
+              "providerKeys": [],
+              "phase": {
+                "API": "idle",
+                "Worker": "idle"
+              },
+              "attempts": {
+                "API": 0,
+                "Worker": 0
+              },
+              "requestKeys": {
+                "API": 0,
+                "Worker": 0
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": true,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": true
+            }
+          },
+          {
+            "action": "Claim execution",
+            "actor": "API",
+            "state": {
+              "status": "READY",
+              "transfers": 0,
+              "ledger": 0,
+              "intentKey": 0,
+              "providerKeys": [],
+              "phase": {
+                "API": "claimed",
+                "Worker": "idle"
+              },
+              "attempts": {
+                "API": 0,
+                "Worker": 0
+              },
+              "requestKeys": {
+                "API": 0,
+                "Worker": 0
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": true,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": true
+            }
+          },
+          {
+            "action": "Send transfer request",
+            "actor": "API",
+            "state": {
+              "status": "READY",
+              "transfers": 0,
+              "ledger": 0,
+              "intentKey": 0,
+              "providerKeys": [],
+              "phase": {
+                "API": "sent",
+                "Worker": "idle"
+              },
+              "attempts": {
+                "API": 1,
+                "Worker": 0
+              },
+              "requestKeys": {
+                "API": 2,
+                "Worker": 0
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": true,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": true
+            }
+          },
+          {
+            "action": "Apply external transfer",
+            "actor": "Provider",
+            "state": {
+              "status": "READY",
+              "transfers": 1,
+              "ledger": 0,
+              "intentKey": 0,
+              "providerKeys": [
+                2
+              ],
+              "phase": {
+                "API": "accepted",
+                "Worker": "idle"
+              },
+              "attempts": {
+                "API": 1,
+                "Worker": 0
+              },
+              "requestKeys": {
+                "API": 2,
+                "Worker": 0
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": true,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": true
+            }
+          },
+          {
+            "action": "Receive provider confirmation",
+            "actor": "API",
+            "state": {
+              "status": "READY",
+              "transfers": 1,
+              "ledger": 0,
+              "intentKey": 0,
+              "providerKeys": [
+                2
+              ],
+              "phase": {
+                "API": "acked",
+                "Worker": "idle"
+              },
+              "attempts": {
+                "API": 1,
+                "Worker": 0
+              },
+              "requestKeys": {
+                "API": 2,
+                "Worker": 0
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": true,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": true
+            }
+          },
+          {
+            "action": "Claim execution",
+            "actor": "Worker",
+            "state": {
+              "status": "READY",
+              "transfers": 1,
+              "ledger": 0,
+              "intentKey": 0,
+              "providerKeys": [
+                2
+              ],
+              "phase": {
+                "API": "acked",
+                "Worker": "claimed"
+              },
+              "attempts": {
+                "API": 1,
+                "Worker": 0
+              },
+              "requestKeys": {
+                "API": 2,
+                "Worker": 0
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": true,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": true
+            }
+          },
+          {
+            "action": "Append ledger entry and mark intent completed",
+            "actor": "Database",
+            "state": {
+              "status": "COMPLETED",
+              "transfers": 1,
+              "ledger": 1,
+              "intentKey": 0,
+              "providerKeys": [
+                2
+              ],
+              "phase": {
+                "API": "done",
+                "Worker": "claimed"
+              },
+              "attempts": {
+                "API": 1,
+                "Worker": 0
+              },
+              "requestKeys": {
+                "API": 2,
+                "Worker": 0
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": true,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": true
+            }
+          },
+          {
+            "action": "Send transfer request",
+            "actor": "Worker",
+            "state": {
+              "status": "COMPLETED",
+              "transfers": 1,
+              "ledger": 1,
+              "intentKey": 0,
+              "providerKeys": [
+                2
+              ],
+              "phase": {
+                "API": "done",
+                "Worker": "sent"
+              },
+              "attempts": {
+                "API": 1,
+                "Worker": 1
+              },
+              "requestKeys": {
+                "API": 2,
+                "Worker": 3
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": true,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": true
+            }
+          },
+          {
+            "action": "Apply external transfer",
+            "actor": "Provider",
+            "state": {
+              "status": "COMPLETED",
+              "transfers": 2,
+              "ledger": 1,
+              "intentKey": 0,
+              "providerKeys": [
+                2,
+                3
+              ],
+              "phase": {
+                "API": "done",
+                "Worker": "accepted"
+              },
+              "attempts": {
+                "API": 1,
+                "Worker": 1
+              },
+              "requestKeys": {
+                "API": 2,
+                "Worker": 3
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": false,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": false
+            }
+          },
+          {
+            "action": "Receive provider confirmation",
+            "actor": "Worker",
+            "state": {
+              "status": "COMPLETED",
+              "transfers": 2,
+              "ledger": 1,
+              "intentKey": 0,
+              "providerKeys": [
+                2,
+                3
+              ],
+              "phase": {
+                "API": "done",
+                "Worker": "acked"
+              },
+              "attempts": {
+                "API": 1,
+                "Worker": 1
+              },
+              "requestKeys": {
+                "API": 2,
+                "Worker": 3
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": false,
+              "singleLedger": true,
+              "safeUnknown": true,
+              "consistentCompletion": false
+            }
+          },
+          {
+            "action": "Append ledger entry and mark intent completed",
+            "actor": "Database",
+            "state": {
+              "status": "COMPLETED",
+              "transfers": 2,
+              "ledger": 2,
+              "intentKey": 0,
+              "providerKeys": [
+                2,
+                3
+              ],
+              "phase": {
+                "API": "done",
+                "Worker": "done"
+              },
+              "attempts": {
+                "API": 1,
+                "Worker": 1
+              },
+              "requestKeys": {
+                "API": 2,
+                "Worker": 3
+              },
+              "responseLost": false,
+              "uncertain": false,
+              "uncertainKey": 0,
+              "crashed": false,
+              "duplicateConfirmation": false,
+              "completionReplayed": false,
+              "unsafeRetry": false
+            },
+            "invariants": {
+              "singleEffect": false,
+              "singleLedger": false,
+              "safeUnknown": true,
+              "consistentCompletion": false
+            }
+          }
+        ]
+      }
+    ],
+    "modelSha256": "1e79029b13a24411aa2595025f08be4d5e2eee8752d016c256cf262856b795b9"
+  }
+}

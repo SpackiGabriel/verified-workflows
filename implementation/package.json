@@ -1,0 +1,14 @@
+{
+  "name": "verified-workflows-integration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs",
+    "evidence": "node run.mjs --evidence"
+  },
+  "dependencies": {
+    "fast-check": "4.3.0",
+    "pg": "8.16.3"
+  },
+  "engines": {"node": ">=22"}
+}

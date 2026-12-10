@@ -1,0 +1,15 @@
+{
+  "name": "verified-workflows",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "check:evidence": "node scripts/check-evidence.mjs",
+    "package:evidence": "node scripts/package-evidence.mjs",
+    "test:site": "node scripts/test-site.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}

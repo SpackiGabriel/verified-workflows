@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env
+test-results/
+playwright-report/
+*.log
+!models/evidence/*.log
+!site/evidence/raw/*.log
+__pycache__/

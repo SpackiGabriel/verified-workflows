@@ -1,0 +1,173 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 18 and seed -546042226200051195 with 1 worker on 12 cores with 455MB heap and 64MB offheap memory [pid: 1] (Linux 6.18.58.1-microsoft-standard-WSL2 amd64, Eclipse Adoptium 17.0.21.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /work/Workflow.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Workflow
+Starting... (2026-12-10 17:56:21)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-10 17:56:22.
+Error: Invariant NoRecoveryWitness is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+s = [ status |-> "PENDING",
+  phase |-> [API |-> "idle", Worker |-> "idle"],
+  attempts |-> [API |-> 0, Worker |-> 0],
+  keys |-> [API |-> 0, Worker |-> 0],
+  intentKey |-> 0,
+  providerKeys |-> {},
+  transfers |-> 0,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Initial",
+  actor |-> "Database" ]
+
+State 2: <Confirm line 21, col 5 to line 24, col 78 of module Workflow>
+s = [ status |-> "READY",
+  phase |-> [API |-> "idle", Worker |-> "idle"],
+  attempts |-> [API |-> 0, Worker |-> 0],
+  keys |-> [API |-> 0, Worker |-> 0],
+  intentKey |-> 1,
+  providerKeys |-> {},
+  transfers |-> 0,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Record intent and confirm",
+  actor |-> "API" ]
+
+State 3: <DuplicateConfirm line 35, col 5 to line 38, col 99 of module Workflow>
+s = [ status |-> "READY",
+  phase |-> [API |-> "idle", Worker |-> "idle"],
+  attempts |-> [API |-> 0, Worker |-> 0],
+  keys |-> [API |-> 0, Worker |-> 0],
+  intentKey |-> 1,
+  providerKeys |-> {},
+  transfers |-> 0,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> TRUE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Duplicate confirmation returns existing intent",
+  actor |-> "API" ]
+
+State 4: <Claim line 27, col 5 to line 32, col 64 of module Workflow>
+s = [ status |-> "IN_FLIGHT",
+  phase |-> [API |-> "idle", Worker |-> "claimed"],
+  attempts |-> [API |-> 0, Worker |-> 0],
+  keys |-> [API |-> 0, Worker |-> 0],
+  intentKey |-> 1,
+  providerKeys |-> {},
+  transfers |-> 0,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> TRUE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Claim execution",
+  actor |-> "Worker" ]
+
+State 5: <Send line 46, col 5 to line 50, col 70 of module Workflow>
+s = [ status |-> "IN_FLIGHT",
+  phase |-> [API |-> "idle", Worker |-> "sent"],
+  attempts |-> [API |-> 0, Worker |-> 1],
+  keys |-> [API |-> 0, Worker |-> 1],
+  intentKey |-> 1,
+  providerKeys |-> {},
+  transfers |-> 0,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> TRUE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Send transfer request",
+  actor |-> "Worker" ]
+
+State 6: <Accept line 53, col 5 to line 60, col 43 of module Workflow>
+s = [ status |-> "IN_FLIGHT",
+  phase |-> [API |-> "idle", Worker |-> "accepted"],
+  attempts |-> [API |-> 0, Worker |-> 1],
+  keys |-> [API |-> 0, Worker |-> 1],
+  intentKey |-> 1,
+  providerKeys |-> {1},
+  transfers |-> 1,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> TRUE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Apply external transfer",
+  actor |-> "Provider" ]
+
+State 7: <Acknowledge line 63, col 5 to line 65, col 78 of module Workflow>
+s = [ status |-> "IN_FLIGHT",
+  phase |-> [API |-> "idle", Worker |-> "acked"],
+  attempts |-> [API |-> 0, Worker |-> 1],
+  keys |-> [API |-> 0, Worker |-> 1],
+  intentKey |-> 1,
+  providerKeys |-> {1},
+  transfers |-> 1,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> TRUE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Receive provider confirmation",
+  actor |-> "Worker" ]
+
+State 8: <AtomicComplete line 86, col 5 to line 92, col 43 of module Workflow>
+s = [ status |-> "COMPLETED",
+  phase |-> [API |-> "idle", Worker |-> "done"],
+  attempts |-> [API |-> 0, Worker |-> 1],
+  keys |-> [API |-> 0, Worker |-> 1],
+  intentKey |-> 1,
+  providerKeys |-> {1},
+  transfers |-> 1,
+  ledger |-> 1,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> TRUE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Commit unique ledger entry and completion atomically",
+  actor |-> "Database" ]
+
+20 states generated, 17 distinct states found, 2 states left on queue.
+The depth of the complete state graph search is 8.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
+Finished in 01s at (2026-12-10 17:56:22)

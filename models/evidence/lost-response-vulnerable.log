@@ -1,0 +1,192 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 83 and seed 6441617138517205546 with 1 worker on 12 cores with 455MB heap and 64MB offheap memory [pid: 1] (Linux 6.18.58.1-microsoft-standard-WSL2 amd64, Eclipse Adoptium 17.0.21.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /work/Workflow.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Workflow
+Starting... (2026-12-10 17:56:24)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-10 17:56:25.
+Error: Invariant SingleEffect is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+s = [ status |-> "PENDING",
+  phase |-> [API |-> "idle", Worker |-> "idle"],
+  attempts |-> [API |-> 0, Worker |-> 0],
+  keys |-> [API |-> 0, Worker |-> 0],
+  intentKey |-> 0,
+  providerKeys |-> {},
+  transfers |-> 0,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Initial",
+  actor |-> "Database" ]
+
+State 2: <Confirm line 21, col 5 to line 24, col 78 of module Workflow>
+s = [ status |-> "READY",
+  phase |-> [API |-> "idle", Worker |-> "idle"],
+  attempts |-> [API |-> 0, Worker |-> 0],
+  keys |-> [API |-> 0, Worker |-> 0],
+  intentKey |-> 0,
+  providerKeys |-> {},
+  transfers |-> 0,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Record intent and confirm",
+  actor |-> "API" ]
+
+State 3: <Claim line 27, col 5 to line 32, col 64 of module Workflow>
+s = [ status |-> "READY",
+  phase |-> [API |-> "idle", Worker |-> "claimed"],
+  attempts |-> [API |-> 0, Worker |-> 0],
+  keys |-> [API |-> 0, Worker |-> 0],
+  intentKey |-> 0,
+  providerKeys |-> {},
+  transfers |-> 0,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Claim execution",
+  actor |-> "Worker" ]
+
+State 4: <Send line 46, col 5 to line 50, col 70 of module Workflow>
+s = [ status |-> "READY",
+  phase |-> [API |-> "idle", Worker |-> "sent"],
+  attempts |-> [API |-> 0, Worker |-> 1],
+  keys |-> [API |-> 0, Worker |-> 2],
+  intentKey |-> 0,
+  providerKeys |-> {},
+  transfers |-> 0,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Send transfer request",
+  actor |-> "Worker" ]
+
+State 5: <Accept line 53, col 5 to line 60, col 43 of module Workflow>
+s = [ status |-> "READY",
+  phase |-> [API |-> "idle", Worker |-> "accepted"],
+  attempts |-> [API |-> 0, Worker |-> 1],
+  keys |-> [API |-> 0, Worker |-> 2],
+  intentKey |-> 0,
+  providerKeys |-> {2},
+  transfers |-> 1,
+  ledger |-> 0,
+  lost |-> FALSE,
+  uncertain |-> FALSE,
+  uncertainKey |-> 0,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Apply external transfer",
+  actor |-> "Provider" ]
+
+State 6: <LoseResponse line 68, col 5 to line 73, col 43 of module Workflow>
+s = [ status |-> "UNKNOWN",
+  phase |-> [API |-> "idle", Worker |-> "lost"],
+  attempts |-> [API |-> 0, Worker |-> 1],
+  keys |-> [API |-> 0, Worker |-> 2],
+  intentKey |-> 0,
+  providerKeys |-> {2},
+  transfers |-> 1,
+  ledger |-> 0,
+  lost |-> TRUE,
+  uncertain |-> TRUE,
+  uncertainKey |-> 2,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> FALSE,
+  replayed |-> FALSE,
+  action |-> "Response lost after provider acceptance",
+  actor |-> "Provider" ]
+
+State 7: <Retry line 76, col 5 to line 83, col 43 of module Workflow>
+s = [ status |-> "IN_FLIGHT",
+  phase |-> [API |-> "idle", Worker |-> "claimed"],
+  attempts |-> [API |-> 0, Worker |-> 1],
+  keys |-> [API |-> 0, Worker |-> 2],
+  intentKey |-> 0,
+  providerKeys |-> {2},
+  transfers |-> 1,
+  ledger |-> 0,
+  lost |-> TRUE,
+  uncertain |-> TRUE,
+  uncertainKey |-> 2,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> TRUE,
+  replayed |-> FALSE,
+  action |-> "Retry with a new key",
+  actor |-> "Recovery" ]
+
+State 8: <Send line 46, col 5 to line 50, col 70 of module Workflow>
+s = [ status |-> "IN_FLIGHT",
+  phase |-> [API |-> "idle", Worker |-> "sent"],
+  attempts |-> [API |-> 0, Worker |-> 2],
+  keys |-> [API |-> 0, Worker |-> 3],
+  intentKey |-> 0,
+  providerKeys |-> {2},
+  transfers |-> 1,
+  ledger |-> 0,
+  lost |-> TRUE,
+  uncertain |-> TRUE,
+  uncertainKey |-> 2,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> TRUE,
+  replayed |-> FALSE,
+  action |-> "Send transfer request",
+  actor |-> "Worker" ]
+
+State 9: <Accept line 53, col 5 to line 60, col 43 of module Workflow>
+s = [ status |-> "IN_FLIGHT",
+  phase |-> [API |-> "idle", Worker |-> "accepted"],
+  attempts |-> [API |-> 0, Worker |-> 2],
+  keys |-> [API |-> 0, Worker |-> 3],
+  intentKey |-> 0,
+  providerKeys |-> {2, 3},
+  transfers |-> 2,
+  ledger |-> 0,
+  lost |-> TRUE,
+  uncertain |-> TRUE,
+  uncertainKey |-> 2,
+  crashed |-> FALSE,
+  duplicate |-> FALSE,
+  unsafeRetry |-> TRUE,
+  replayed |-> FALSE,
+  action |-> "Apply external transfer",
+  actor |-> "Provider" ]
+
+11 states generated, 11 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 9.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
+Finished in 00s at (2026-12-10 17:56:25)

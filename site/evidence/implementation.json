@@ -1,0 +1,1614 @@
+{
+  "kind": "integration",
+  "runs": [
+    {
+      "kind": "integration",
+      "scenario": "race",
+      "protocol": "vulnerable",
+      "outcome": "Two transfers and two ledger entries",
+      "steps": [
+        {
+          "action": "Job is eligible for confirmation and background execution",
+          "actor": "Database",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "API reads pending and decides to execute",
+          "actor": "API",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Worker also reads pending before API completes",
+          "actor": "Worker",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "API transfer commits at provider",
+          "actor": "Provider",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "1",
+                "amount": 100,
+                "requestKey": "cf4c7ae4-d665-4b2b-996c-a6e902ab811b"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "API inserts ledger and marks completed",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "1",
+                "amount": 100,
+                "requestKey": "cf4c7ae4-d665-4b2b-996c-a6e902ab811b"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "1",
+                "amount": 100,
+                "providerId": "1"
+              }
+            ],
+            "transfers": 1,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Worker sends a second transfer using a different key",
+          "actor": "Provider",
+          "state": {
+            "status": "completed",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "1",
+                "amount": 100,
+                "requestKey": "cf4c7ae4-d665-4b2b-996c-a6e902ab811b"
+              },
+              {
+                "id": "2",
+                "amount": 100,
+                "requestKey": "726a3c79-1e44-4ed9-a88f-32713bdcdb05"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "1",
+                "amount": 100,
+                "providerId": "1"
+              }
+            ],
+            "transfers": 2,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": false
+          }
+        },
+        {
+          "action": "Worker inserts a second ledger entry",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "1",
+                "amount": 100,
+                "requestKey": "cf4c7ae4-d665-4b2b-996c-a6e902ab811b"
+              },
+              {
+                "id": "2",
+                "amount": 100,
+                "requestKey": "726a3c79-1e44-4ed9-a88f-32713bdcdb05"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "1",
+                "amount": 100,
+                "providerId": "1"
+              },
+              {
+                "id": "2",
+                "amount": 100,
+                "providerId": "2"
+              }
+            ],
+            "transfers": 2,
+            "ledger": 2,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": false,
+            "safeUnknown": true,
+            "consistentCompletion": false
+          }
+        },
+        {
+          "action": "Both executions finish",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "1",
+                "amount": 100,
+                "requestKey": "cf4c7ae4-d665-4b2b-996c-a6e902ab811b"
+              },
+              {
+                "id": "2",
+                "amount": 100,
+                "requestKey": "726a3c79-1e44-4ed9-a88f-32713bdcdb05"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "1",
+                "amount": 100,
+                "providerId": "1"
+              },
+              {
+                "id": "2",
+                "amount": 100,
+                "providerId": "2"
+              }
+            ],
+            "transfers": 2,
+            "ledger": 2,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": false,
+            "safeUnknown": true,
+            "consistentCompletion": false
+          }
+        }
+      ]
+    },
+    {
+      "kind": "integration",
+      "scenario": "race",
+      "protocol": "corrected",
+      "outcome": "One transfer and one ledger entry",
+      "steps": [
+        {
+          "action": "Job awaits confirmation",
+          "actor": "Database",
+          "state": {
+            "status": "pending",
+            "protocol": "corrected",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "API commits intent and outbox together; no provider call",
+          "actor": "API",
+          "state": {
+            "status": "ready",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:race-corrected",
+            "uncertainty": false,
+            "outboxStatus": "ready",
+            "attempts": 0,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Duplicate confirmation does not create another outbox row",
+          "actor": "API",
+          "state": {
+            "status": "ready",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:race-corrected",
+            "uncertainty": false,
+            "outboxStatus": "ready",
+            "attempts": 0,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "First worker atomically claims the outbox row",
+          "actor": "Worker",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:race-corrected",
+            "uncertainty": false,
+            "outboxStatus": "running",
+            "attempts": 1,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Second worker cannot claim the running row",
+          "actor": "Worker",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:race-corrected",
+            "uncertainty": false,
+            "outboxStatus": "running",
+            "attempts": 1,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Provider commits the transfer using the stored key",
+          "actor": "Provider",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:race-corrected",
+            "uncertainty": false,
+            "outboxStatus": "running",
+            "attempts": 1,
+            "providerRows": [
+              {
+                "id": "3",
+                "amount": 100,
+                "requestKey": "transfer:race-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Ledger, completion and outbox commit atomically",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:race-corrected",
+            "uncertainty": false,
+            "outboxStatus": "done",
+            "attempts": 1,
+            "providerRows": [
+              {
+                "id": "3",
+                "amount": 100,
+                "requestKey": "transfer:race-corrected"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "3",
+                "amount": 100,
+                "providerId": "3"
+              }
+            ],
+            "transfers": 1,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Both workers finish",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:race-corrected",
+            "uncertainty": false,
+            "outboxStatus": "done",
+            "attempts": 1,
+            "providerRows": [
+              {
+                "id": "3",
+                "amount": 100,
+                "requestKey": "transfer:race-corrected"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "3",
+                "amount": 100,
+                "providerId": "3"
+              }
+            ],
+            "transfers": 1,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        }
+      ]
+    },
+    {
+      "kind": "integration",
+      "scenario": "lost-response",
+      "protocol": "vulnerable",
+      "outcome": "Two transfers, one ledger entry",
+      "steps": [
+        {
+          "action": "Job awaits execution",
+          "actor": "Database",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Worker reads pending job",
+          "actor": "Worker",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Provider response lost; caller has no result",
+          "actor": "Provider",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": true,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "4",
+                "amount": 100,
+                "requestKey": "6df39038-2fd0-4533-8a64-7908f530d6a9"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Recovery sees pending job without a durable request key",
+          "actor": "Recovery",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": true,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "4",
+                "amount": 100,
+                "requestKey": "6df39038-2fd0-4533-8a64-7908f530d6a9"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Retry starts a fresh request",
+          "actor": "Worker",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": true,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "4",
+                "amount": 100,
+                "requestKey": "6df39038-2fd0-4533-8a64-7908f530d6a9"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Provider commits a second transfer for a new key",
+          "actor": "Provider",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": true,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "4",
+                "amount": 100,
+                "requestKey": "6df39038-2fd0-4533-8a64-7908f530d6a9"
+              },
+              {
+                "id": "5",
+                "amount": 100,
+                "requestKey": "d6ffca19-8c8d-4a49-a9a7-34fcdb9320b1"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 2,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Worker writes ledger and marks completed",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "4",
+                "amount": 100,
+                "requestKey": "6df39038-2fd0-4533-8a64-7908f530d6a9"
+              },
+              {
+                "id": "5",
+                "amount": 100,
+                "requestKey": "d6ffca19-8c8d-4a49-a9a7-34fcdb9320b1"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "4",
+                "amount": 100,
+                "providerId": "5"
+              }
+            ],
+            "transfers": 2,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": false
+          }
+        },
+        {
+          "action": "Recovery finishes",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "4",
+                "amount": 100,
+                "requestKey": "6df39038-2fd0-4533-8a64-7908f530d6a9"
+              },
+              {
+                "id": "5",
+                "amount": 100,
+                "requestKey": "d6ffca19-8c8d-4a49-a9a7-34fcdb9320b1"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "4",
+                "amount": 100,
+                "providerId": "5"
+              }
+            ],
+            "transfers": 2,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": false
+          }
+        }
+      ]
+    },
+    {
+      "kind": "integration",
+      "scenario": "lost-response",
+      "protocol": "corrected",
+      "outcome": "Original transfer recovered; one ledger entry",
+      "steps": [
+        {
+          "action": "Job awaits execution",
+          "actor": "Database",
+          "state": {
+            "status": "pending",
+            "protocol": "corrected",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "API persists stable intent and outbox",
+          "actor": "API",
+          "state": {
+            "status": "ready",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:lost-response-corrected",
+            "uncertainty": false,
+            "outboxStatus": "ready",
+            "attempts": 0,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Worker claims durable intent",
+          "actor": "Worker",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:lost-response-corrected",
+            "uncertainty": false,
+            "outboxStatus": "running",
+            "attempts": 1,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Provider response lost; caller has no result",
+          "actor": "Provider",
+          "state": {
+            "status": "unknown",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:lost-response-corrected",
+            "uncertainty": true,
+            "outboxStatus": "unknown",
+            "attempts": 1,
+            "providerRows": [
+              {
+                "id": "6",
+                "amount": 100,
+                "requestKey": "transfer:lost-response-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Recovery requeues existing intent with its original key",
+          "actor": "Recovery",
+          "state": {
+            "status": "ready",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:lost-response-corrected",
+            "uncertainty": true,
+            "outboxStatus": "ready",
+            "attempts": 1,
+            "providerRows": [
+              {
+                "id": "6",
+                "amount": 100,
+                "requestKey": "transfer:lost-response-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Retry claims the same durable intent",
+          "actor": "Worker",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:lost-response-corrected",
+            "uncertainty": true,
+            "outboxStatus": "running",
+            "attempts": 2,
+            "providerRows": [
+              {
+                "id": "6",
+                "amount": 100,
+                "requestKey": "transfer:lost-response-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Provider returns the original transfer for the same key",
+          "actor": "Provider",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:lost-response-corrected",
+            "uncertainty": true,
+            "outboxStatus": "running",
+            "attempts": 2,
+            "providerRows": [
+              {
+                "id": "6",
+                "amount": 100,
+                "requestKey": "transfer:lost-response-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Worker writes ledger and marks completed",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:lost-response-corrected",
+            "uncertainty": false,
+            "outboxStatus": "done",
+            "attempts": 2,
+            "providerRows": [
+              {
+                "id": "6",
+                "amount": 100,
+                "requestKey": "transfer:lost-response-corrected"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "5",
+                "amount": 100,
+                "providerId": "6"
+              }
+            ],
+            "transfers": 1,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Recovery finishes",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:lost-response-corrected",
+            "uncertainty": false,
+            "outboxStatus": "done",
+            "attempts": 2,
+            "providerRows": [
+              {
+                "id": "6",
+                "amount": 100,
+                "requestKey": "transfer:lost-response-corrected"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "5",
+                "amount": 100,
+                "providerId": "6"
+              }
+            ],
+            "transfers": 1,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        }
+      ]
+    },
+    {
+      "kind": "integration",
+      "scenario": "crash",
+      "protocol": "vulnerable",
+      "outcome": "Two transfers, one ledger entry",
+      "steps": [
+        {
+          "action": "Job awaits execution",
+          "actor": "Database",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Child worker reads pending job",
+          "actor": "Worker",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Child worker pauses after provider transaction commits",
+          "actor": "Provider",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "8",
+                "amount": 100,
+                "requestKey": "fcd9d876-8151-4653-b4f0-a142693786be"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Parent observes child exit from SIGKILL before local completion",
+          "actor": "Worker",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "8",
+                "amount": 100,
+                "requestKey": "fcd9d876-8151-4653-b4f0-a142693786be"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Recovery sees pending job without a durable request key",
+          "actor": "Recovery",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "8",
+                "amount": 100,
+                "requestKey": "fcd9d876-8151-4653-b4f0-a142693786be"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Retry starts a fresh request",
+          "actor": "Worker",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "8",
+                "amount": 100,
+                "requestKey": "fcd9d876-8151-4653-b4f0-a142693786be"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Provider commits a second transfer for a new key",
+          "actor": "Provider",
+          "state": {
+            "status": "pending",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "8",
+                "amount": 100,
+                "requestKey": "fcd9d876-8151-4653-b4f0-a142693786be"
+              },
+              {
+                "id": "9",
+                "amount": 100,
+                "requestKey": "33673e17-1795-4b75-962f-d64e7d8ce34e"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 2,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": false,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Worker writes ledger and marks completed",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "8",
+                "amount": 100,
+                "requestKey": "fcd9d876-8151-4653-b4f0-a142693786be"
+              },
+              {
+                "id": "9",
+                "amount": 100,
+                "requestKey": "33673e17-1795-4b75-962f-d64e7d8ce34e"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "6",
+                "amount": 100,
+                "providerId": "9"
+              }
+            ],
+            "transfers": 2,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": false
+          }
+        },
+        {
+          "action": "Recovery finishes",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "vulnerable",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [
+              {
+                "id": "8",
+                "amount": 100,
+                "requestKey": "fcd9d876-8151-4653-b4f0-a142693786be"
+              },
+              {
+                "id": "9",
+                "amount": 100,
+                "requestKey": "33673e17-1795-4b75-962f-d64e7d8ce34e"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "6",
+                "amount": 100,
+                "providerId": "9"
+              }
+            ],
+            "transfers": 2,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": false,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": false
+          }
+        }
+      ],
+      "processExit": {
+        "code": null,
+        "signal": "SIGKILL"
+      }
+    },
+    {
+      "kind": "integration",
+      "scenario": "crash",
+      "protocol": "corrected",
+      "outcome": "Original transfer recovered; one ledger entry",
+      "steps": [
+        {
+          "action": "Job awaits execution",
+          "actor": "Database",
+          "state": {
+            "status": "pending",
+            "protocol": "corrected",
+            "idempotencyKey": null,
+            "uncertainty": false,
+            "outboxStatus": null,
+            "attempts": null,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "API persists stable intent and outbox",
+          "actor": "API",
+          "state": {
+            "status": "ready",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:crash-corrected",
+            "uncertainty": false,
+            "outboxStatus": "ready",
+            "attempts": 0,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Child worker claims durable intent",
+          "actor": "Worker",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:crash-corrected",
+            "uncertainty": false,
+            "outboxStatus": "running",
+            "attempts": 1,
+            "providerRows": [],
+            "ledgerRows": [],
+            "transfers": 0,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Child worker pauses after provider transaction commits",
+          "actor": "Provider",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:crash-corrected",
+            "uncertainty": false,
+            "outboxStatus": "running",
+            "attempts": 1,
+            "providerRows": [
+              {
+                "id": "10",
+                "amount": 100,
+                "requestKey": "transfer:crash-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Parent observes child exit from SIGKILL before local completion",
+          "actor": "Worker",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:crash-corrected",
+            "uncertainty": false,
+            "outboxStatus": "running",
+            "attempts": 1,
+            "providerRows": [
+              {
+                "id": "10",
+                "amount": 100,
+                "requestKey": "transfer:crash-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Recovery requeues existing intent with its original key",
+          "actor": "Recovery",
+          "state": {
+            "status": "ready",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:crash-corrected",
+            "uncertainty": true,
+            "outboxStatus": "ready",
+            "attempts": 1,
+            "providerRows": [
+              {
+                "id": "10",
+                "amount": 100,
+                "requestKey": "transfer:crash-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Retry claims the same durable intent",
+          "actor": "Worker",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:crash-corrected",
+            "uncertainty": true,
+            "outboxStatus": "running",
+            "attempts": 2,
+            "providerRows": [
+              {
+                "id": "10",
+                "amount": 100,
+                "requestKey": "transfer:crash-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Provider returns the original transfer for the same key",
+          "actor": "Provider",
+          "state": {
+            "status": "running",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:crash-corrected",
+            "uncertainty": true,
+            "outboxStatus": "running",
+            "attempts": 2,
+            "providerRows": [
+              {
+                "id": "10",
+                "amount": 100,
+                "requestKey": "transfer:crash-corrected"
+              }
+            ],
+            "ledgerRows": [],
+            "transfers": 1,
+            "ledger": 0,
+            "uncertain": true
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Worker writes ledger and marks completed",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:crash-corrected",
+            "uncertainty": false,
+            "outboxStatus": "done",
+            "attempts": 2,
+            "providerRows": [
+              {
+                "id": "10",
+                "amount": 100,
+                "requestKey": "transfer:crash-corrected"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "7",
+                "amount": 100,
+                "providerId": "10"
+              }
+            ],
+            "transfers": 1,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        },
+        {
+          "action": "Recovery finishes",
+          "actor": "Database",
+          "state": {
+            "status": "completed",
+            "protocol": "corrected",
+            "idempotencyKey": "transfer:crash-corrected",
+            "uncertainty": false,
+            "outboxStatus": "done",
+            "attempts": 2,
+            "providerRows": [
+              {
+                "id": "10",
+                "amount": 100,
+                "requestKey": "transfer:crash-corrected"
+              }
+            ],
+            "ledgerRows": [
+              {
+                "id": "7",
+                "amount": 100,
+                "providerId": "10"
+              }
+            ],
+            "transfers": 1,
+            "ledger": 1,
+            "uncertain": false
+          },
+          "invariants": {
+            "singleEffect": true,
+            "singleLedger": true,
+            "safeUnknown": true,
+            "consistentCompletion": true
+          }
+        }
+      ],
+      "processExit": {
+        "code": null,
+        "signal": "SIGKILL"
+      }
+    }
+  ],
+  "summary": {
+    "scenarios": 6,
+    "propertyRuns": 60,
+    "propertySeed": 20261210,
+    "postgresVersion": "17.12",
+    "provider": "Durable fake provider; independent committed transaction",
+    "crash": "Child process paused after provider commit, terminated by SIGKILL; parent observes process exit before recovery. Generated tests inject exceptions at the same boundary.",
+    "invariants": [
+      "singleEffect",
+      "singleLedger",
+      "safeUnknown",
+      "consistentCompletion"
+    ]
+  }
+}

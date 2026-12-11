@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.87",
+        "--headless",
+        "--isolated"
+      ]
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.16.0",
+        "--headless",
+        "--isolated"
+      ]
+    },
+    "blender": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "mcp-for-blender==2.5.2",
+        "mcp-for-blender"
+      ],
+      "env": {
+        "BLENDER_HOST": "${BLENDER_HOST:-localhost}",
+        "BLENDER_PORT": "${BLENDER_PORT:-9876}",
+        "DISABLE_TELEMETRY": "true"
+      }
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "shadcn@4.24.1",
+        "mcp"
+      ]
+    }
+  }
+}

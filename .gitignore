@@ -47,3 +47,6 @@ __pycache__/
 /.claude/skills/shader-extract/
 /.agents/.skills-stage-*/
 /.claude/.skills-stage-*/
+
+# MCP / browser tool output
+/.playwright-mcp/

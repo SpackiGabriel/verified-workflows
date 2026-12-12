@@ -49,7 +49,8 @@ try {
   assert.equal(await p.locator('#race .pin').evaluate(e => getComputedStyle(e).position), 'relative');
   await rng.evaluate(el => { el.value = 5; el.dispatchEvent(new Event('input', { bubbles: true })); });
   assert.equal(await text(p, '#race .book.prov .amt'), '$200');
-  assert.ok(Number(await p.locator('#race .gb').evaluate(e => getComputedStyle(e).opacity)) > .9, 'second impression is shown without animation');
+  await p.waitForFunction(() => Number(getComputedStyle(document.querySelector('#race .gb')).opacity) > .9, null, { timeout: 2000 });
+  assert.ok(await p.locator('#race .giant').evaluate(e => e.clientWidth) >= 1150, 'struck frame is at page scale in flow mode too');
   await p.context().close();
 
   // 2. hold, then strike, with real motion

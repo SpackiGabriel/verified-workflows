@@ -38,7 +38,7 @@ export const DICT = {
     'book.prov': 'provider’s book', 'book.led': 'our book',
     'prov.obs': 'Observed SQL trace, PostgreSQL {pg}. Order is recorded; spacing is drawn.',
     'actor.Database': 'Database', 'actor.API': 'API', 'actor.Worker': 'Worker', 'actor.Provider': 'Provider', 'actor.Recovery': 'Recovery',
-    'misreg': 'The offset is seeded from the two request keys. Offset and spacing are drawn; keys and order are recorded.',
+    'misreg': 'The misregistration is seeded from the two recorded request keys.',
 
     'race.h': 'Two readers. One stale word.',
     'race.api': 'API reads: pending', 'race.worker': 'worker reads: pending', 'race.workerStale': 'worker still believes: pending',
@@ -138,7 +138,7 @@ export const DICT = {
     'book.prov': 'livro do provedor', 'book.led': 'nosso livro',
     'prov.obs': 'Trace SQL observado, PostgreSQL {pg}. A ordem é registrada; o espaçamento é desenhado.',
     'actor.Database': 'Banco', 'actor.API': 'API', 'actor.Worker': 'Worker', 'actor.Provider': 'Provedor', 'actor.Recovery': 'Recuperação',
-    'misreg': 'O deslocamento vem das duas chaves de requisição. Deslocamento e espaçamento são desenhados; chaves e ordem são registradas.',
+    'misreg': 'O desalinhamento vem das duas chaves de requisição registradas.',
 
     'race.h': 'Dois leitores. Uma palavra velha.',
     'race.api': 'API lê: pendente', 'race.worker': 'worker lê: pendente', 'race.workerStale': 'worker ainda acredita: pendente',

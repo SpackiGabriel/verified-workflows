@@ -84,6 +84,7 @@ class Chapter {
       else if (k > 5 || RM.on) { clearTimeout(this.timer); this.struck = true; this.giant.cancel(); this.giant.set(1); }
       else if (was < 5 && !this.struck) { clearTimeout(this.timer); this.timer = setTimeout(() => this.fire(), HOLD_MS); }
       this.sec.classList.toggle('striking', k >= 5 && this.struck);
+      this.sec.classList.toggle('big', k === 5); // hold, strike and settle: the glyph is the whole page
     } else {
       const two = this.run.steps[k].state.transfers >= 2;
       if (this.fixedK != null || !fwd) { this.giant.cancel(); this.giant.set(two ? 1 : 0); } else if (two !== !!this.giant.second) this.giant.fade(two ? 1 : 0);

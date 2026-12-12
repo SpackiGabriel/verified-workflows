@@ -17,8 +17,10 @@ export class Giant {
   layout() {
     const { W, H } = this.size(); if (!W || !H) return;
     const { kx, ky } = this.mis;
-    const f = Math.min(H / (this.bottom ? 1.02 : 1.12), W / 1.5), center = this.align === 'center';
-    const x = center ? W / 2 : f * .035, y = this.bottom ? H - f * .15 : H / 2 + f * .36, anchor = center ? 'middle' : 'start';
+    // the strike beat: the glyph is the whole page (>= 85% of the width, centred, nothing rotated or clipped)
+    const big = !!this.svg.closest('.big');
+    const f = big ? Math.min(H / 1.1, W * .95 / (1.42 + Math.abs(kx - .5) * .27)) : Math.min(H / (this.bottom ? 1.02 : 1.12), W / 1.5), center = big || this.align === 'center';
+    const x = center ? W / 2 - (big ? (kx - .5) * .27 * f / 2 : 0) : f * .035, y = this.bottom ? H - f * .15 : big ? (f > H * .6 ? H * .8 : H * .44 + f * .36) : H / 2 + f * .36, anchor = center ? 'middle' : 'start';
     if (this.bottom) this.svg.parentElement.style.setProperty('--gbase', (f * .15).toFixed(1) + 'px');
     this.f = f; this.dx = (kx - .5) * .27 * f; this.dy = (ky - .5) * .27 * f;
     const word = '$' + AMOUNT, id = this.id, bleed = Math.max(.7, f * .0036).toFixed(2);

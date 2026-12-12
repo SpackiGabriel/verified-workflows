@@ -1,8 +1,8 @@
-# Once, Maybe. Two books that disagree: visual design
+# Once, Maybe. One payment, two transfers: visual design
 
 ## Goal
 
-Someone should understand the problem in five seconds and want to see it happen: one intention to pay $100, recorded three ways to end as two transfers, and a single change that prevents it. The technical investigation is one visible step away for the reader who wants the traces, but it is not the headline.
+Someone should understand the problem in five seconds and want to see it happen: one intention to pay $100, recorded three ways to end as two transfers, and a corrected protocol whose recorded runs did not. The technical investigation is one visible step away for the reader who wants the traces, but it is not the headline.
 
 ## Direction
 
@@ -11,9 +11,10 @@ Someone should understand the problem in five seconds and want to see it happen:
 - **Type.** Instrument Serif for everything said, including labels (serif italic, never tracked capitals). Geist Mono only for keys, file names, checksums and code. Nothing below 13 px.
 - **Colour.** Ink-black ground and bone type; or warm paper and near-black type. Both are authored. Amber, teal, vermilion keep one meaning each. AA contrast for type and meaning colours is asserted in `test-theme.mjs`.
 - **The ink treatment.** The first prototype displaced the glyph with an SVG turbulence filter and a mask. A blind critique found jagged edges, seams in the `$` bar and notches at some viewports and device pixel ratios. It is now plain vector text with a faint same-colour bleed stroke and a vector speck pattern inside the letterforms (the tooth of ink on paper). Overlap of the two impressions is an exact mask of the same glyph, composed in a third tone (oxblood in light, salmon in dark). No filter touches any text.
+- **Finale and investigation.** "Bounded, on purpose." is a full-bleed statement; 19 / 15 / 15 and 60 sit inline in one sentence-scale line, not a KPI strip. The investigation shares the home's header, wordmark and tokens, carries the struck glyph as its masthead, and has custom-drawn selects.
 - **Scenes.** Every interior scene has the same grammar: the giant glyph and the two books above, one horizontal timeline beneath, a native range as the scrubber. Labels live in their own strips and rows: nothing collides, bars start at their recorded step and run to "now", and the whole run always fits the width (no camera, no clipping). The headline sits at least 64 px below the navigation on desktop.
-- **The strike.** The loudest beat. A held second of stillness, then 170 ms for the second impression, a 6 px jolt and a faint wash. Reduced motion shows the struck frame. The totals flip from $100 to $200 on impact.
-- **The key.** A designed object about three times the size of the first prototype's: a metal key whose teeth are cut from the stable key's waveform, a lock plate with the instruction engraved large on it ("Insert the key"), a native `role=switch`. It can be dragged, pressed or operated with Space. When the key seats there is a visible snap, then the bracket closes around both attempts, and only after that does the second entry collapse and the glyph land back in register.
+- **The strike.** The loudest beat, and the glyph becomes the whole page for it: during the hold, impact and settle the persistent `$100` spans about 80% of a 1440 px viewport (94% at 390 px), centred and upright; the headline, sentence and timeline are hidden (not dimmed), and the header background drops so nothing crops the letters. A held second of stillness, then the second impression stamps in with an overshoot, the page freezes about 150 ms on the blow, and the counters flip to $200 / $100 in the same beat. One plain sentence appears: "Two transfers. One instruction." The offset is deliberately larger (wider than tall) and seeded from the recorded request keys. Reduced motion shows the struck frame at page scale in the normal flow.
+- **The key.** An ink-drawn key (line art, teeth cut from the stored key's waveform, the key string set in large mono along its shaft) and a slot with the instruction set large beside it, a native `role=switch` operated by drag, press or Space. It is an illustration of the stored key's role and says so in a visible caption: it switches between two separate recorded executions (vulnerable and corrected crash runs), which differ in more than the key; the transition between them is drawn, not recorded. The numbers shown come from the recorded runs. When the key seats there is a visible snap, then the bracket closes, then the duplicate collapses and the glyph lands back in register. Not claimed: a one-variable ablation.
 - **Mobile.** Designed at 390 and 320 px: the glyph and the two books share a row, the timeline runs the full width, the navigation collapses to a native popover menu that includes Evidence. Screens shorter than 700 px, narrower than 360 px, or phones under 800 px tall use a flow layout in which nothing is pinned and the scrubber drives the steps.
 - **The opening.** The glyph is set as large as the screen allows and the sentence stands on the glyph's own baseline, so the empty part of the first screen is the glyph's own counter and margin, not a dead zone.
 
@@ -33,6 +34,7 @@ An independent critique of the first prototype praised the idea of the hold then
 ## Honesty rules
 
 - Dollar figures are `transfers x amount` read from the evidence; 19 / 15 / 15, 60 and the seed come from the evidence summaries. `test-home.mjs` asserts them against the JSON.
+- The fix switch is labelled as an illustration, not a recorded ablation. The finale says the results are not a production guarantee, shows how many of the recorded runs are replayed (4 of 6), labels the formal states as the model's scenarios, and verifies the manifest SHA-256 against the bytes the browser loaded with Web Crypto.
 - Every scene says it is an observed SQL trace and that order is recorded and spacing is drawn. The finale labels five provenance classes. Nothing claims exactly-once delivery, liveness, refinement or real money.
 - Recorded action text is shown in its reviewed Portuguese translation where one exists, otherwise in the original, marked `lang="en"`.
 

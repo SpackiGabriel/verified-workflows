@@ -1,4 +1,5 @@
-/* Loaded as a module after the synchronous head bootstrap; never owns i18n. */
+/* Theme controller shared by the home page and the investigation. Loaded as a module after the synchronous head
+   bootstrap, which has already resolved ?theme=, the stored choice or the system preference. Never owns i18n. */
 const root = document.documentElement;
 const storageKey = 'once-maybe-theme';
 const system = matchMedia('(prefers-color-scheme: dark)');
@@ -19,28 +20,24 @@ function currentTheme() {
 }
 
 function syncToggle() {
-  const nav = document.querySelector('.topbar nav');
-  if (root.dataset.direction !== 'bench' || !nav) {
-    button?.remove();
-    return;
-  }
+  const slot = document.querySelector('[data-theme-slot]');
+  if (!slot) return;
   if (!button) {
     button = document.createElement('button');
     button.type = 'button';
     button.className = 'theme-toggle';
     button.addEventListener('click', toggleTheme);
   }
-  if (button.parentElement !== nav) nav.append(button);
+  if (button.parentElement !== slot) slot.append(button);
   const pt = /^pt(?:-|$)/i.test(root.lang);
   const target = root.dataset.theme === 'dark' ? 'light' : 'dark';
   const label = target === 'light' ? (pt ? 'Claro' : 'Light') : (pt ? 'Escuro' : 'Dark');
-  const action = pt
-    ? 'Alternar para tema ' + label.toLowerCase()
-    : 'Switch to ' + target + ' theme';
+  const action = pt ? 'Alternar para o tema ' + label.toLowerCase() : 'Switch to ' + target + ' theme';
   button.setAttribute('aria-label', action);
   button.title = action;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '18'); svg.setAttribute('height', '18');
   svg.setAttribute('fill', 'none');
   svg.setAttribute('stroke', 'currentColor');
   svg.setAttribute('stroke-width', '1.7');
@@ -60,9 +57,8 @@ function syncToggle() {
 function applyTheme() {
   const resolved = currentTheme();
   if (root.dataset.theme !== resolved) root.dataset.theme = resolved;
-  const direction = root.dataset.direction;
   const meta = document.querySelector('meta[name="color-scheme"]');
-  if (meta) meta.content = direction === 'film' ? 'dark' : direction === 'ledger' ? 'light' : resolved;
+  if (meta) meta.content = resolved;
   syncToggle();
 }
 
@@ -85,5 +81,5 @@ window.addEventListener('storage', event => {
     applyTheme();
   }
 });
-new MutationObserver(applyTheme).observe(root, {attributes:true, attributeFilter:['lang','data-direction']});
+new MutationObserver(applyTheme).observe(root, {attributes:true, attributeFilter:['lang']});
 applyTheme();

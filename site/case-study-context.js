@@ -1,6 +1,6 @@
 // Shared editorial pattern: personal experience, public sources, independent experiment.
 // Locale is owned by the page's i18n layer. No separate language preference or state.
-import { syncLinks } from './i18n.js';
+import { syncLinks } from './home/i18n.js';
 const content = {
   en: {
     heading: 'Why I built this',
@@ -38,12 +38,9 @@ const element = (tag, className, value) => {
 };
 
 function mount() {
-  const anchor = document.querySelector('.proof');
-  if (!anchor) return;
-  const section = document.getElementById('why-built-this') || element('section','case-context');
-  section.id = 'why-built-this';
+  const section = document.getElementById('why-built-this');
+  if (!section) return;
   section.setAttribute('aria-labelledby','why-built-this-title');
-  if (!section.isConnected) anchor.after(section);
   function render() {
     const lang = document.documentElement.lang.toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
     const copy = content[lang];

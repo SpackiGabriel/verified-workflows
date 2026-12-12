@@ -51,6 +51,7 @@ jobs:
           node scripts/test-lab-continuity.mjs
           node scripts/test-home.mjs
           node scripts/test-cls.mjs
+          node scripts/test-meta.mjs
       - name: Retain verification artifacts
         uses: actions/upload-artifact@v4
         with:

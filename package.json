@@ -10,6 +10,7 @@
     "test:site": "node scripts/test-site.mjs"
   },
   "devDependencies": {
+    "axe-core": "^4.10.2",
     "playwright": "1.57.0"
   }
 }

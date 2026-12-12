@@ -6,10 +6,11 @@ import { evidenceCopy } from '../i18n-evidence.js';
 import { Timeline } from './timeline.js';
 import { Giant } from './giant.js';
 import { Fix } from './fix.js';
-import { finale } from './finale.js';
+import { finale, verifyHashes } from './finale.js';
 
 const STEP_VH = .55, HOLD_MS = 1150, root = document.documentElement;
 const chapters = [];
+let FIX;
 /* flow mode: nothing is pinned (reduced motion, or a screen too short to hold the stage); the scrubber drives the steps */
 const short = matchMedia('(max-height: 699px), (max-width: 359px), (max-width: 820px) and (max-height: 799px)');
 const FLOW = () => RM.on || short.matches;
@@ -29,12 +30,13 @@ function applyI18n() {
   $('meta[name=description]').content = t('doc.desc');
   for (const m of ['og:title', 'twitter:title']) { const el = $(`meta[property="${m}"],meta[name="${m}"]`); if (el) el.content = t('doc.title'); }
   for (const m of ['og:description', 'twitter:description']) { const el = $(`meta[property="${m}"],meta[name="${m}"]`); if (el) el.content = t('doc.desc'); }
-  $$('[data-i]').forEach(el => { el.textContent = t(el.dataset.i, A()); });
+  $$('[data-i]').forEach(el => { el.textContent = t(el.dataset.i, { ...A(), n: impl.runs.filter(r => r.protocol === 'vulnerable' && r.steps.at(-1).state.transfers > 1).length }); });
   $$('[data-i-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.iAria)); });
   const pick = $('#site-language'); pick.value = LANG; pick.setAttribute('aria-label', t('lang.aria'));
   $('.topnav').setAttribute('aria-label', t('nav.aria'));
   const unsafe = impl.runs.filter(r => r.protocol === 'vulnerable'), doubled = unsafe.filter(r => r.steps.at(-1).state.transfers > 1).length;
-  $('#hero-fact').textContent = t('hero.fact', { n: doubled, m: unsafe.length, a: money(2) });
+  const top = Math.max(...unsafe.map(r => r.steps.at(-1).state.transfers));
+  $('#hero-fact').textContent = t('hero.fact', { n: doubled, m: unsafe.length, a: money(top) });
   syncLinks();
 }
 
@@ -46,11 +48,11 @@ function hero() {
 }
 
 /* ---------- chapter shell ---------- */
-const books = `<div class="books"><p class="book prov"><span class="amt">$0</span><span class="bl"></span></p><p class="book led"><span class="amt">$0</span><span class="bl"></span></p></div>`;
+const booksOf = line => `<div class="books">${line ? '<p class="bigline"></p><button class="btn send" type="button"></button>' : ''}<p class="book prov"><span class="amt">$0</span><span class="bl"></span></p><p class="book led"><span class="amt">$0</span><span class="bl"></span></p></div>`;
 function shell(sec, { strike, fixed }) {
   const n = RUNS[sec.dataset.run].steps.length;
   sec.innerHTML = `<div class="pin${fixed ? ' still' : ''}">
-    <div class="zt"><div class="txt"><h2 class="chead" id="h-${sec.id}"></h2><p class="beat"></p>${books}<p class="ev"></p>${strike ? '<button class="btn send" type="button"></button>' : ''}</div>
+    <div class="zt"><div class="txt"><h2 class="chead" id="h-${sec.id}"></h2><p class="beat"></p>${booksOf(strike)}<p class="ev"></p></div>
       <div class="gwrap"><svg class="giant" role="img"></svg></div></div>
     <div class="tl"><svg role="img" focusable="false"></svg></div>
     ${fixed ? '' : `<div class="scrub"><input class="rng" type="range" min="0" max="${n - 1}" step="1" value="0"><span class="stepn"></span></div>`}
@@ -85,6 +87,7 @@ class Chapter {
       else if (was < 5 && !this.struck) { clearTimeout(this.timer); this.timer = setTimeout(() => this.fire(), HOLD_MS); }
       this.sec.classList.toggle('striking', k >= 5 && this.struck);
       this.sec.classList.toggle('big', k === 5); // hold, strike and settle: the glyph is the whole page
+      root.classList.toggle('bigmode', k === 5);
     } else {
       const two = this.run.steps[k].state.transfers >= 2;
       if (this.fixedK != null || !fwd) { this.giant.cancel(); this.giant.set(two ? 1 : 0); } else if (two !== !!this.giant.second) this.giant.fade(two ? 1 : 0);
@@ -97,7 +100,9 @@ class Chapter {
     clearTimeout(this.timer); this.struck = true;
     this.sec.classList.add('striking');
     this.giant.strike($('.pin', this.sec), $('.flash', this.sec));
-    setTimeout(() => { if (this.k >= 5 && this.struck) { this.tl.draw(this.run, this.eff(), true, null); this.text(true); const p = $('.book.prov .amt', this.sec); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); } }, 150);
+    // the counters flip in the same beat as the impact
+    this.tl.draw(this.run, this.eff(), true, null); this.text(true);
+    const p = $('.book.prov .amt', this.sec); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump');
   }
   press() { if (this.k === 5 && !this.struck) { clearTimeout(this.timer); this.timer = setTimeout(() => this.fire(), 120); } }
   text(announce) {
@@ -108,6 +113,7 @@ class Chapter {
     else { const beats = t(key + '.beats'); b = beats[k]; if (this.strike && k === 5 && this.struck) b = beats[6]; }
     b = b.replace(/\{a\}/g, usd(AMOUNT)).replace('{p}', money(s.state.transfers)).replace('{l}', money(s.state.ledger));
     $('.beat', r).textContent = b;
+    const bl1 = $('.bigline', r); if (bl1) bl1.textContent = t('strike.line');
     $('.ev', r).innerHTML = evLine(S[this.struck || k !== 5 || !this.strike ? k : 4]);
     const bl = r.querySelectorAll('.bl'); bl[0].textContent = t('book.prov'); bl[1].textContent = t('book.led');
     const p = $('.book.prov .amt', r), l = $('.book.led .amt', r), inv = s.invariants;
@@ -136,13 +142,13 @@ function build() {
   chapters.push(new Chapter(raceSec, 'race:vulnerable', { strike: true, head: 'race.h' }));
   chapters.push(new Chapter(lostSec, 'lost-response:vulnerable', { fixedK: 5, head: 'lost.h' }));
   chapters.push(new Chapter(crashSec, 'crash:vulnerable', { head: 'crash.h' }));
-  window.__fix = new Fix($('#fix'));
-  finale($('#fin'));
+  const fixer = new Fix($('#fix')); if (navigator.webdriver) window.__fix = fixer; FIX = fixer;
+  finale($('#fin')); verifyHashes($('#fin'));
   mountContext();
 }
 
 /* the author's context lives at the foot of the page, after the evidence */
-async function mountContext() { await import('../case-study-context.js'); }
+async function mountContext() { try { await import('../case-study-context.js'); } catch (e) { console.warn('author context unavailable', e); } }
 
 /* ---------- scroll progression ---------- */
 let ticking = false;
@@ -163,14 +169,15 @@ addEventListener('resize', reflow); short.addEventListener('change', reflow); ma
 
 /* ---------- header controls ---------- */
 $('#site-language').addEventListener('change', e => setLang(e.target.value));
-onLang(() => { applyI18n(); chapters.forEach(c => c.redraw()); window.__fix.text(); finale($('#fin')); syncLinks(); document.dispatchEvent(new CustomEvent('site:languagechange', { detail: { language: LANG } })); });
+onLang(() => { applyI18n(); chapters.forEach(c => c.redraw()); FIX.text(); finale($('#fin')); verifyHashes($('#fin')); syncLinks(); document.dispatchEvent(new CustomEvent('site:languagechange', { detail: { language: LANG } })); });
 document.addEventListener('site:themechange', () => syncLinks());
 
 /* ---------- boot ---------- */
 await document.fonts.load('400 100px "Instrument Serif"').catch(() => {});
 syncFlow(); applyI18n(); hero(); build(); applyI18n();
-window.__vw = {
-  chapters, fix: () => window.__fix,
+/* test hooks: only for automated browsers */
+if (navigator.webdriver) window.__vw = {
+  chapters, fix: () => FIX,
   goto: (id, k = 0) => { const ch = chapters.find(c => c.id === id); if (ch && ch.fixedK == null && !FLOW()) scrollTo({ top: ch.sec.offsetTop + k * innerHeight * STEP_VH + 2, behavior: 'instant' }); else $('#' + id).scrollIntoView({ behavior: 'instant' }); }
 };
 root.dataset.ready = '1';

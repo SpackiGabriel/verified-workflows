@@ -23,9 +23,9 @@ export class Timeline {
     const W = this.layer.clientWidth, H = this.layer.clientHeight; if (!W || !H) return;
     const g = geo(W, H), { m, u, bh, rA, rB, Ah } = g, ev = run.ev, S = run.steps, n = ev.n;
     const isRace = run.scenario === 'race', fe = fix ? fix.e : 0;
-    const sw = W / n;
+    const sw = W / (n - 1); // step 0 is the job waiting: nothing is drawn there, so the axis starts at step 1
     const cam = 0;
-    const slot = i => i * sw - cam, X = i => slot(i) + sw * .5, nowX = slot(k + 1);
+    const slot = i => (i - 1) * sw - cam, X = i => slot(i) + sw * .5, nowX = slot(k + 1);
     const isNew = i => animate && i === k && !RM.on;
     const bx = i => slot(i) + sw * .08;
     const prov = ev.commits.filter(c => c.i <= k), led = ev.ledger.filter(c => c.i <= k);
@@ -36,7 +36,7 @@ export class Timeline {
     let h = `<defs><pattern id="hatch-${this.id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hatch"/></pattern></defs>`;
 
     // lane captions: fixed, in their own strips
-    h += lab(0, g.cap - 9, t('book.prov'), 'lane') + lab(0, g.oursCap + g.cap - 9, t('book.led'), 'lane');
+    if (!(fix && fix.nolane)) h += lab(0, g.cap - 9, t('book.prov'), 'lane') + lab(0, g.oursCap + g.cap - 9, t('book.led'), 'lane');
     if (k < n - 1) h += `<line class="now" x1="${nowX}" x2="${nowX}" y1="${g.provTop}" y2="${g.oursTop + 2 * u}"/>`;
 
     // middle lane
@@ -60,7 +60,7 @@ export class Timeline {
       if (silent) {
         const sOp = 1 - fe * .65;
         h += `<rect class="silence ${isNew(ev.silenceFrom) ? 'new fade' : ''}" x="${xs}" y="${rB - Ah - 5}" width="${Math.max(0, xe - xs)}" height="${2 * Ah + 10}" fill="url(#hatch-${this.id})" style="opacity:${sOp}"/>`;
-        if (xe - xs > 120) h += `<text class="cap v halo" x="${(xs + xe) / 2}" y="${rB + 5}" text-anchor="middle" style="opacity:${sOp}">${esc(t(ev.lost >= 0 ? 'lost.silence' : 'crash.silence'))}</text>`;
+        if (xe - xs > 96) h += `<text class="cap v halo slabel" x="${(xs + xe) / 2}" y="${rB + 7}" text-anchor="middle" style="opacity:${Math.max(sOp, .8)}">${esc(t(ev.lost >= 0 ? 'lost.silence' : 'crash.silence'))}</text>`;
       }
       // words: the key of each request, as a waveform; the hollow word is the answer that never came
       const ww = clamp(sw * .8, 22, 74), step = m ? 2.6 : 3.4, tint = fe ? `color-mix(in srgb,var(--verm) ${Math.round((1 - fe) * 100)}%,var(--teal))` : '';

@@ -20,7 +20,6 @@ export class Fix {
           <h2 class="chead" id="h-fix"></h2>
           <p class="cap-big"></p><p class="cap-sub"></p>
           <button class="keyo" type="button" role="switch" aria-checked="false"><svg aria-hidden="true" focusable="false"></svg></button>
-          <p class="keyname"><span class="mono" lang="en">${STABLE}</span><span class="keyhint"></span></p>
         </div>
         <div class="gwrap"><svg class="giant" role="img"></svg>
           <div class="books"><p class="book prov"><span class="amt">$0</span><span class="bl"></span></p><p class="book led"><span class="amt">$0</span><span class="bl"></span></p></div></div>
@@ -42,39 +41,32 @@ export class Fix {
     $('.chead', r).textContent = t('fix.h');
     $('.cap-big', r).textContent = t(on ? 'fix.capOn' : 'fix.capOff');
     $('.cap-sub', r).textContent = t(on ? 'fix.subOn' : 'fix.subOff');
-    $('.keyhint', r).textContent = t('fix.drag');
     const bl = r.querySelectorAll('.bl'); bl[0].textContent = t('book.prov'); bl[1].textContent = t('book.led');
     this.key.setAttribute('aria-label', t('fix.aria')); this.key.setAttribute('aria-checked', on); this.sec.dataset.keyed = on ? '1' : '0';
     const { run, i } = this.state();
-    $('.provn', r).textContent = t('fix.ev', { k: i + 1, n: run.steps.length, proto: t('fix.proto.' + run.protocol) });
+    $('.provn', r).textContent = t('fix.discl') + ' ' + t('fix.drag') + ' ' + t('fix.ev', { k: i + 1, n: run.steps.length, proto: t('fix.proto.' + run.protocol) });
     $('.giant', r).setAttribute('aria-label', t(on ? 'fix.capOn' : 'fix.capOff'));
     $('.tl svg', r).setAttribute('aria-label', t('fix.h') + '. ' + t(on ? 'fix.live.on' : 'fix.live.off', { p: money(run.steps[i].state.transfers), l: money(run.steps[i].state.ledger) }));
     this.buildKey(); this.draw();
   }
   state() { return this.target ? { run: this.C, i: this.ci } : { run: this.V, i: this.vi }; }
 
-  /* ---- the object: drawn at its real pixel size, so its text is never scaled below legibility ---- */
+  /* ---- the object: an ink-drawn key, drawn at its real pixel size so its text is never scaled below legibility ---- */
   buildKey() {
     const Wc = this.key.clientWidth, Hc = this.key.clientHeight; if (!Wc || !Hc) return;
-    const m = Wc < 480, cy = Hc * .5, r = Hc * (m ? .27 : .24), cx = r + 6, plateW = clamp(Wc * .38, 150, 236), plateX = Wc - plateW;
-    const Ls = Math.min(plateW - 22, 250), neck = cx + r - 3, tip = neck + Ls, D = plateX - (cx + r), sh = shape(STABLE, 12);
-    this.D = Math.max(40, D); this.Wc = Wc; this.Hc = Hc;
-    let teeth = `M ${neck + Ls * .38} ${cy + 9}`;
-    sh.forEach((v, j) => { const x = neck + Ls * .38 + (j + 1) * (Ls * .62 / sh.length), d = 3 + v * (m ? 6 : 11); teeth += ` V ${cy + 9 + d} H ${x} V ${cy + 9}`; });
-    const slotX = plateX + 12, slotW = plateW - 24, fs = m ? 20 : 27;
+    const m = Wc < 480, cy = Hc * .5, r = m ? 20 : 27, cx = r + 8, slotW = clamp(Wc * .3, 120, 190), slotX = Wc - slotW;
+    const neck = cx + r, Ls = Math.min(slotX - neck - 6, m ? 150 : 300), tip = neck + Ls, D = Math.max(40, slotX + 14 - tip), sh = shape(STABLE, 12);
+    this.D = D; this.Wc = Wc; this.Hc = Hc;
+    let teeth = `M ${tip - Ls * .34} ${cy}`;
+    sh.forEach((v, j) => { const x = tip - Ls * .34 + (j + 1) * (Ls * .34 / sh.length), d = 4 + v * (m ? 8 : 13); teeth += ` V ${cy + d} H ${x} V ${cy}`; });
+    const fs = m ? 20 : 28;
     this.ksvg.setAttribute('viewBox', `0 0 ${Wc} ${Hc}`);
-    this.ksvg.innerHTML = `<defs>
-        <linearGradient id="mh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal-1)"/><stop offset=".45" stop-color="var(--metal-2)"/><stop offset=".55" stop-color="var(--metal-3)"/><stop offset="1" stop-color="var(--metal-4)"/></linearGradient>
-        <linearGradient id="mp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--plate-1)"/><stop offset="1" stop-color="var(--plate-2)"/></linearGradient></defs>
-      <g class="plate"><rect x="${plateX}" y="${Hc * .06}" width="${plateW}" height="${Hc * .88}" rx="14" fill="url(#mp)" class="plate-r"/>
-        <rect class="plate-in" x="${plateX + 5}" y="${Hc * .06 + 5}" width="${plateW - 10}" height="${Hc * .88 - 10}" rx="10"/>
-        <text class="hint" x="${plateX + plateW / 2}" y="${Hc * .06 + fs + 12}" text-anchor="middle" font-size="${fs}"></text>
-        <rect class="slot" x="${slotX}" y="${cy - 13}" width="${slotW}" height="26" rx="5"/>
-        <rect class="slot-glow" x="${slotX - 2}" y="${cy - 15}" width="${slotW + 4}" height="30" rx="7"/>
-        <text class="state" x="${plateX + plateW / 2}" y="${Hc * .94 - 8}" text-anchor="middle" font-size="${m ? 20 : 26}"></text></g>
-      <g class="keyg"><path d="M ${neck} ${cy - 9} H ${tip} V ${cy + 9} H ${neck} Z" fill="url(#mh)" class="blade"/><path d="${teeth} V ${cy + 9} H ${tip} V ${cy + 9} Z" fill="url(#mh)" class="blade"/>
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#mh)" class="bowo"/><circle cx="${cx}" cy="${cy}" r="${r * .38}" class="bowh"/>
-        <path d="M ${neck} ${cy - 8} H ${tip}" class="shine"/></g>`;
+    this.ksvg.innerHTML = `<g class="slotg"><path class="slotline" d="M ${slotX} ${cy - 30} V ${cy + 30} M ${slotX} ${cy} H ${Wc - 4}"/><rect class="slot-glow" x="${slotX - 6}" y="${cy - 36}" width="${slotW + 2}" height="72" rx="6"/>
+        <text class="hint" x="${slotX + 12}" y="${cy - 40}" font-size="${fs}"></text>
+        <text class="state" x="${slotX + 12}" y="${cy + 60}" font-size="${m ? 18 : 22}"></text></g>
+      <g class="keyg"><circle class="ink" cx="${cx}" cy="${cy}" r="${r}"/><circle class="ink" cx="${cx}" cy="${cy}" r="${r * .36}"/>
+        <path class="ink" d="M ${neck} ${cy} H ${tip}"/><path class="ink" d="${teeth}"/>
+        <text class="keystr" x="${neck + 10}" y="${cy - 12}" font-size="${m ? 14 : 18}">${STABLE}</text></g>`;
     this.kg = this.ksvg.querySelector('.keyg'); this.paintKey();
   }
   paintKey() {
@@ -87,7 +79,7 @@ export class Fix {
   }
   draw() {
     const e = this.c, s = this.s, loop = smooth(.78, 1, s);
-    this.tl.draw(this.V, this.vi, false, { e, loop });
+    this.tl.draw(this.V, this.vi, false, { e, loop, nolane: true });
     this.giant.set(1, e);
     const st = (e >= .5 ? this.C.steps[this.ci] : this.V.steps[this.vi]).state, r = this.sec;
     const a = $('.book.prov .amt', r), b = $('.book.led .amt', r);

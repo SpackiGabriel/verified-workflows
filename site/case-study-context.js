@@ -40,7 +40,6 @@ const element = (tag, className, value) => {
 function mount() {
   const section = document.getElementById('why-built-this');
   if (!section) return;
-  section.setAttribute('aria-labelledby','why-built-this-title');
   function render() {
     const lang = document.documentElement.lang.toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
     const copy = content[lang];
@@ -72,6 +71,7 @@ function mount() {
     link.href='investigation.html#evidence';
     ending.append(element('p','case-context-conclusion',copy.conclusion),element('p','case-context-note',copy.note),link);
     section.replaceChildren(header,projects,ending);
+    section.setAttribute('aria-labelledby','why-built-this-title');
     syncLinks(section);
     if(focusedHref) Array.from(section.querySelectorAll('a')).find(a=>a.getAttribute('href')===focusedHref)?.focus({preventScroll:true});
   }

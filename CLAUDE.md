@@ -20,7 +20,7 @@ MCP servers are in `.mcp.json` (playwright, chrome-devtools, blender, shadcn); s
 npm run serve                      # http://127.0.0.1:4173
 npm run check:evidence && python3 scripts/audit-formal.py && npm run package:evidence
 npm run test:site && node scripts/test-theme.mjs && node scripts/test-i18n.mjs \
-  && node scripts/test-context.mjs && node scripts/test-lab-juice.mjs && node scripts/test-juice.mjs
+  && node scripts/test-context.mjs && node scripts/test-lab-juice.mjs && node scripts/test-lab-continuity.mjs && node scripts/test-home.mjs && node scripts/test-cls.mjs
 ```
 Regenerating evidence (`python3 models/check.py`, `npm --prefix implementation run evidence`) needs Docker. CI (`.github/workflows`) gates deploy.
 

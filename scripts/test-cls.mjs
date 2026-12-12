@@ -10,8 +10,8 @@ try {
  await session.send('Emulation.setCPUThrottlingRate',{rate:4});
  await page.addInitScript(()=>{window.shifts=[];new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.shifts.push({value:e.value,time:e.startTime,sources:e.sources.map(s=>({node:s.node?.id||s.node?.className||s.node?.nodeName,prev:[s.previousRect.x,s.previousRect.y,s.previousRect.width,s.previousRect.height],now:[s.currentRect.x,s.currentRect.y,s.currentRect.width,s.currentRect.height]}))})}).observe({type:'layout-shift',buffered:true})});
  for(const theme of ['dark','light']){
-  await page.goto('http://127.0.0.1:'+server.address().port+'/?direction=bench&lang=pt-BR&theme='+theme);
-  await page.locator('#story-play:enabled').waitFor();
+  await page.goto('http://127.0.0.1:'+server.address().port+'/?lang=pt-BR&theme='+theme);
+  await page.waitForFunction(()=>document.documentElement.dataset.ready==='1');
   await page.waitForTimeout(500);
   const result=await page.evaluate(()=>({sum:window.shifts.reduce((n,e)=>n+e.value,0),entries:window.shifts}));
   console.log(theme,JSON.stringify(result));

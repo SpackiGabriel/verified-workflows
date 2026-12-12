@@ -40,9 +40,9 @@ function renderRun(run) {
   root.lastChild.append(el('strong', t(run.protocol)), el('span', t(traceLabel) + ' / ' + t('{n} of {total}',{n:stepIndex+1,total:run.steps.length}) + (cursor>stepIndex?t(' · held at end'):'')));
   const metrics = el('div',undefined,'trace-metrics');
   for(const [label,value,failed] of [
-    ['EXTERNAL EFFECT (USD)', usd(100*now.state.transfers),now.invariants?.singleEffect===false],
-    ['LEDGER ENTRIES', String(now.state.ledger),now.invariants?.singleLedger===false],
-    ['LOCAL STATUS', t(String(now.state.status).replaceAll('_',' ')),now.invariants?.consistentCompletion===false],
+    ['External effect (USD)', usd(100*now.state.transfers),now.invariants?.singleEffect===false],
+    ['Ledger entries', String(now.state.ledger),now.invariants?.singleLedger===false],
+    ['Local status', t(String(now.state.status).replaceAll('_',' ')),now.invariants?.consistentCompletion===false],
   ]){
     const metric=el('div',undefined,failed?'metric fail':'metric');
     metric.append(el('span',t(label),'micro'),el('strong',value));metrics.append(metric);
@@ -156,7 +156,7 @@ function render() {
       runs.forEach(run=>{
         const step=run.steps[Math.min(cursor,run.steps.length-1)];
         const card=el('div',undefined,'comparison-reading'+(step.invariants.singleEffect===false?' is-violated':''));
-        card.append(el('span',t(run.protocol)),el('strong',usd(100*step.state.transfers)),el('small',t('EXTERNAL EFFECT (USD)')));
+        card.append(el('span',t(run.protocol)),el('strong',usd(100*step.state.transfers)),el('small',t('External effect (USD)')));
         comparison.append(card);
       });
       $('trace').append(comparison);

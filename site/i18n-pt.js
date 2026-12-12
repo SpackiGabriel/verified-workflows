@@ -257,9 +257,9 @@ integration|integração
 {n} of {total}|{n} de {total}
  · held at end| · mantido no último passo
 EXTERNAL EFFECT|EFEITO EXTERNO
-EXTERNAL EFFECT (USD)|EFEITO EXTERNO (USD)
-LEDGER ENTRIES|LANÇAMENTOS NO RAZÃO
-LOCAL STATUS|ESTADO LOCAL
+External effect (USD)|Efeito externo (USD)
+Ledger entries|Lançamentos no razão
+Local status|Estado local
 Execution order; select an event to inspect it|Ordem de execução; selecione um evento para examiná-lo
 Database|Banco
 Recovery|Recuperação

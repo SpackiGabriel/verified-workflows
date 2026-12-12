@@ -31,9 +31,12 @@ try {
 
   // 1. numbers come from the evidence, nothing hand-typed
   let p = await open({ reducedMotion: 'reduce' }, 'lang=en&theme=dark');
-  assert.deepEqual((await p.locator('#fin-states .nm').allTextContents()).map(Number), formal.summary.checks.map(c => c.distinctStates));
-  assert.equal(await text(p, '#fin-gen .nm'), String(impl.summary.propertyRuns));
-  assert.ok((await text(p, '#fin-gen .seed')).includes(String(impl.summary.propertySeed)));
+  assert.deepEqual((await p.locator('#fin-sentence b.num').allTextContents()).map(Number), [...formal.summary.checks.map(c => c.distinctStates), impl.summary.propertyRuns]);
+  assert.ok((await text(p, '#fin-sentence .seed')).includes(String(impl.summary.propertySeed)));
+  // the formal trio is labelled as the model's scenarios, never as the SQL SIGKILL experiment
+  assert.ok(!(await text(p, '#fin-sentence')).includes('SIGKILL'));
+  // hashes are verified against the bytes this browser loaded
+  await p.waitForFunction(() => [...document.querySelectorAll('.vstat')].every(e => e.dataset.ok === '1'), null, { timeout: 5000 });
   assert.match(await p.locator('h1').textContent(), /\$100/);
   assert.ok((await text(p, '#hero-fact')).startsWith('3 of 3'));
   // every recorded race step: totals are transfers x 100 and ledger x 100; the scrubber is a native range
@@ -110,7 +113,7 @@ try {
   p = await open({}, 'lang=pt-BR&theme=light');
   assert.equal(await p.locator('html').getAttribute('lang'), 'pt-BR');
   assert.equal(await p.locator('html').getAttribute('data-theme'), 'light');
-  assert.match(await p.title(), /Dois livros/);
+  assert.match(await p.title(), /Um pagamento/);
   assert.match(await p.locator('h1').textContent(), /Um pagamento de \$100/);
   await p.locator('.theme-toggle').click();
   assert.equal(await p.locator('html').getAttribute('data-theme'), 'dark');
@@ -118,7 +121,7 @@ try {
   assert.equal(new URL(p.url()).searchParams.get('theme'), 'dark');
   await p.selectOption('#site-language', 'en');
   assert.equal(await p.locator('html').getAttribute('lang'), 'en');
-  assert.match(await p.title(), /Two books/);
+  assert.match(await p.title(), /One payment/);
   assert.equal(new URL(p.url()).searchParams.get('lang'), 'en');
   assert.ok((await p.locator('a[href*="investigation.html"]').first().getAttribute('href')).includes('lang=en'));
   await p.context().close();

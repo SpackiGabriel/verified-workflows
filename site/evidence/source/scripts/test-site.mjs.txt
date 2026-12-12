@@ -76,7 +76,7 @@ try {
   await page.waitForFunction(()=>document.documentElement.dataset.ready==='1');
   assert.match(await page.locator('h1').textContent(),/Once, Maybe\./);
   assert.ok((await page.locator('a[href*="investigation.html"]').count())>=2,'home links to the investigation');
-  assert.equal(await page.locator('#fin-states .nm').allTextContents().then(a=>a.join('/')),(await readFile(new URL('../site/evidence/formal.json',import.meta.url),'utf8').then(JSON.parse)).summary.checks.map(c=>c.distinctStates).join('/'));
+  assert.equal(await page.locator('#fin-sentence b.num').allTextContents().then(a=>a.slice(0,3).join('/')),(await readFile(new URL('../site/evidence/formal.json',import.meta.url),'utf8').then(JSON.parse)).summary.checks.map(c=>c.distinctStates).join('/'));
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'home overflow at 390');
   assert.deepEqual(errors,[]);

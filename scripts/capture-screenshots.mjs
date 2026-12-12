@@ -27,8 +27,8 @@ for (const [size, lang, theme] of combos) {
   await go('crash', 3); await shot(p, `${tag}-05-crash-sigkill`);
   await go('crash', 8); await shot(p, `${tag}-06-crash-end`);
   await go('fix', 0, 700); await shot(p, `${tag}-07-fix-off`);
-  await p.focus('#fix .keyo'); await p.keyboard.press('Space'); await p.waitForTimeout(2300); await shot(p, `${tag}-08-fix-on`);
-  await p.keyboard.press('Space'); await p.waitForTimeout(2200); await shot(p, `${tag}-09-fix-removed`);
+  await p.focus('#fix .keyo'); await p.keyboard.press('Space'); await p.waitForTimeout(2300); await p.evaluate(() => document.activeElement.blur()); await shot(p, `${tag}-08-fix-on`);
+  await p.keyboard.press('Space'); await p.waitForTimeout(2200); await p.evaluate(() => document.activeElement.blur()); await shot(p, `${tag}-09-fix-removed`);
   await go('fin'); await shot(p, `${tag}-10-finale`);
   await p.evaluate(() => document.querySelector('#why-built-this').scrollIntoView()); await p.waitForTimeout(300); await shot(p, `${tag}-11-author-context`);
   await p.goto(`${base}/investigation.html?lang=${lang}&theme=${theme}`);

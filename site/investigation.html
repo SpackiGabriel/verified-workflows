@@ -20,17 +20,20 @@
   <meta property="og:image:alt" content="One intended payment of $100; two separate observed executions produce $200 and $100.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="header.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="i18n.css">
-  <link rel="stylesheet" href="lab-continuity.css">
   <script type="module" src="app.js"></script>
   <script type="module" src="theme.js"></script>
+  <script type="module" src="investigation-masthead.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
-  <header class="masthead"><a href="index.html" class="brand">Once, Maybe<span class="brand-mark" aria-hidden="true">.</span></a><span class="edition">Engineering investigation · Gabriel Spacki</span><a href="#evidence" class="source-link">Evidence ↗</a><a href="https://github.com/SpackiGabriel/verified-workflows">GitHub ↗</a></header>
+  <header class="top"><a class="mark" href="index.html">Once, Maybe.</a><button class="menu-btn" type="button" popovertarget="menu" aria-label="Open the site menu">Menu</button><nav class="topnav" id="menu" popover aria-label="Site"><a href="index.html">Story</a><a href="#lab">Trace lab</a><a href="#evidence">Evidence</a><a href="https://github.com/SpackiGabriel/verified-workflows">GitHub ↗</a><span class="theme-slot" data-theme-slot></span></nav></header>
   <main id="top" tabindex="-1">
     <div class="hero">
+      <svg class="giant inv-giant" aria-hidden="true" focusable="false"></svg>
+      <p class="byline">Engineering investigation by Gabriel Spacki</p>
       <div class="eyebrow"><span class="dot"></span> A DISTRIBUTED SYSTEMS INVESTIGATION <span class="rule"></span> 5 MIN READ + LAB</div>
       <h1>The Anatomy of<br>a <em>Double Payment.</em></h1>
       <p class="dek">One intention. One hundred dollars. Two transfers. Follow a failure from the first interleaving to a formally checked protocol, then put the implementation under stress.</p>

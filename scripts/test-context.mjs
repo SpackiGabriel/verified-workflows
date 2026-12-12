@@ -11,17 +11,17 @@ try {
   browser=await chromium.launch({headless:true});
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const errors=[];
-  const out=new URL('../docs/screenshots/',import.meta.url);
+  const out=new URL('../docs/screenshots/redesign/',import.meta.url);
   await mkdir(out,{recursive:true});
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'/index.html?direction=bench&theme=dark&lang=en');
+  await page.goto(base+'/index.html?theme=dark&lang=en');
   const section=page.locator('#why-built-this');
   await section.waitFor();
   assert.equal(await section.locator('h2').textContent(),'Why I built this');
   assert.equal(await section.locator('li').count(),3);
   const links=await section.locator('li a').evaluateAll(nodes=>nodes.map(n=>n.href));
   assert.deepEqual(links,['https://codeleap.co.uk/portfolio/sales-cycle-automation-energy/','https://codeleap.co.uk/portfolio/crm-sales-automation-events/','https://soleira.app/']);
-  assert.ok(await section.locator('a').last().getAttribute('href').then(s=>s.endsWith('investigation.html?direction=bench&theme=dark&lang=en#evidence')));
+  assert.ok(await section.locator('a').last().getAttribute('href').then(s=>s.endsWith('investigation.html?theme=dark&lang=en#evidence')));
   await page.locator('#site-language').focus();
   await page.locator('#site-language').selectOption('pt-BR');
   await page.getByRole('heading',{name:'Por que fiz isso?'}).waitFor();
@@ -31,14 +31,16 @@ try {
   await section.scrollIntoViewIfNeeded();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.equal(await section.locator('li').count(),3);
+  await page.locator('.menu-btn').click();
   await page.locator('.theme-toggle').click();
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
   assert.equal(await section.locator('a').last().evaluate(a=>new URL(a.href).searchParams.get('theme')),'light');
   assert.equal(await section.locator('a').last().evaluate(a=>new URL(a.href).searchParams.get('lang')),'pt-BR');
   for(const lang of ['en','pt-BR'])for(const theme of ['light','dark'])for(const width of [390,1440]){
     await page.setViewportSize({width,height:900});
-    await page.goto(base+`/index.html?direction=bench&theme=${theme}&lang=${lang}`);
+    await page.goto(base+`/index.html?theme=${theme}&lang=${lang}`);
     await section.waitFor();
+    await page.locator('h1').waitFor({state:'attached'});
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
     assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
     assert.equal(await section.locator('h2').textContent(),lang==='en'?'Why I built this':'Por que fiz isso?');

@@ -1,54 +1,53 @@
-# Once, Maybe — visual design
+# Once, Maybe. One payment, two transfers: visual design
 
 ## Goal
 
-A recruiter should understand the engineering problem and the demonstrated outcome in five seconds, then choose between an approximately 18-second visual replay, the original trace lab, the evidence, or the repository. The author, the result, and the primary actions are visible immediately. The presentation is in English.
+Someone should understand the problem in five seconds and want to see it happen: one intention to pay $100, recorded three ways to end as two transfers, and a corrected protocol whose recorded runs did not. The technical investigation is one visible step away for the reader who wants the traces, but it is not the headline.
 
-## Creative direction
+## Direction
 
-The transfer itself is the visual subject. A single $100 intent enters a two-path system; the provider's actual recorded total becomes $200, then a separate corrected execution demonstrates $100. The diagram acts as an instrument, not a decorative hero. Its state, counts, and captions come from the recorded PostgreSQL race traces. The layout distinguishes runs rather than implying that a duplicate payment was reversed.
+**Two books that disagree.** Time is a horizontal axis. Above it is the provider's book (amber: what was done), below it ours (teal: what we wrote down). Vermilion appears only where an invariant is false. The subject is the number itself: one persistent, very large `$100` that the page strikes a second time. The second impression lands misregistered; its offset is seeded from bits of the two recorded request keys. A lost response is drawn as hatched silence in the wire; a killed process as a line that ends in a cross. The fix is a stored key that slides into a lock.
 
-Three working variants share this data and transport:
+- **Type.** Instrument Serif for everything said, including labels (serif italic, never tracked capitals). Geist Mono only for keys, file names, checksums and code. Nothing below 13 px.
+- **Colour.** Ink-black ground and bone type; or warm paper and near-black type. Both are authored. Amber, teal, vermilion keep one meaning each. AA contrast for type and meaning colours is asserted in `test-theme.mjs`.
+- **The ink treatment.** The first prototype displaced the glyph with an SVG turbulence filter and a mask. A blind critique found jagged edges, seams in the `$` bar and notches at some viewports and device pixel ratios. It is now plain vector text with a faint same-colour bleed stroke and a vector speck pattern inside the letterforms (the tooth of ink on paper). Overlap of the two impressions is an exact mask of the same glyph, composed in a third tone (oxblood in light, salmon in dark). No filter touches any text.
+- **Finale and investigation.** "Bounded, on purpose." is a full-bleed statement; 19 / 15 / 15 and 60 sit inline in one sentence-scale line, not a KPI strip. The investigation shares the home's header, wordmark and tokens, carries the struck glyph as its masthead, and has custom-drawn selects.
+- **Scenes.** Every interior scene has the same grammar: the giant glyph and the two books above, one horizontal timeline beneath, a native range as the scrubber. Labels live in their own strips and rows: nothing collides, bars start at their recorded step and run to "now", and the whole run always fits the width (no camera, no clipping). The headline sits at least 64 px below the navigation on desktop.
+- **The strike.** The loudest beat, and the glyph becomes the whole page for it: during the hold, impact and settle the persistent `$100` spans about 80% of a 1440 px viewport (94% at 390 px), centred and upright; the headline, sentence and timeline are hidden (not dimmed), and the header background drops so nothing crops the letters. A held second of stillness, then the second impression stamps in with an overshoot, the page freezes about 150 ms on the blow, and the counters flip to $200 / $100 in the same beat. One plain sentence appears: "Two transfers. One instruction." The offset is deliberately larger (wider than tall) and seeded from the recorded request keys. Reduced motion shows the struck frame at page scale in the normal flow.
+- **The key.** An ink-drawn key (line art, teeth cut from the stored key's waveform, the key string set in large mono along its shaft) and a slot with the instruction set large beside it, a native `role=switch` operated by drag, press or Space. It is an illustration of the stored key's role and says so in a visible caption: it switches between two separate recorded executions (vulnerable and corrected crash runs), which differ in more than the key; the transition between them is drawn, not recorded. The numbers shown come from the recorded runs. When the key seats there is a visible snap, then the bracket closes, then the duplicate collapses and the glyph lands back in register. Not claimed: a one-variable ablation.
+- **Mobile.** Designed at 390 and 320 px: the glyph and the two books share a row, the timeline runs the full width, the navigation collapses to a native popover menu that includes Evidence. Screens shorter than 700 px, narrower than 360 px, or phones under 800 px tall use a flow layout in which nothing is pinned and the scrubber drives the steps.
+- **The opening.** The glyph is set as large as the screen allows and the sentence stands on the glyph's own baseline, so the empty part of the first screen is the glyph's own counter and margin, not a dead zone.
 
-| Direction | Visual grammar | Tradeoff |
-| --- | --- | --- |
-| Bench (selected) | Dark physical test bench, subtly raised modules, visible connecting paths, moving transfer pulses and paper receipts | Best balance of first-screen comprehension, provenance, and interaction; narrow screens simplify the modules |
-| Film | Wide editorial composition, horizontal scene and restrained blue accent | Strong stage presence but less economical on a laptop and mobile |
-| Ledger | Light provider journal with individual posted rows and local ledger count | Clearest financial outcome; the causal topology is absent from the stage |
+## Alternatives rejected
 
-The review index is `site/design-review.html`; all three variants are independently addressable via the `direction` query parameter. Bench remains the default. No third-party branding or visual assets were incorporated.
+| Direction | Why not |
+| --- | --- |
+| Overprint-only (type colliding in two inks, no timeline) | Striking, but explains nothing about where the second transfer came from; kept as the strike's visual language only. |
+| Film strip (a frame per step, scrubbed) | Reads as a video player. The sequence is better as one axis with two books. |
+| Metal tori (3D rings for each transfer) | Heavy rendering for no added information; the two-book axis already separates what happened from what was written. |
+| The previous Bench / Film / Ledger variants | Replaced; they remain in git history. |
 
-## Tokens and behavior
+## What the blind critique said
 
-- Palette: charcoal and slate for the selected bench, neutral white type, muted metadata, lime for interactive and active flow, salmon for the observed duplicate, mint for the observed corrected result. Film uses an ink/blue palette; Ledger uses paper/blue/red/green.
-- Typography: compact system sans-serif with tabular numerals where useful. Monospace is reserved for technical material, not the main narrative. Headline hierarchy is deliberately smaller than the original design.
-- Layout: side-by-side proposition and replay at desktop sizes, single-column proposition then replay on mobile. First-screen results are static and readable before any interaction. No required scroll to discover the problem, author, and source.
-- Motion: explicit playback, approximately 17.25 seconds for 15 transitions spaced 1.15 seconds apart. SVG pulses follow payment paths and receipt tokens enter on external effects; Ledger animates posted entries. Pause, replay, step backward/forward, and scrub are available. No sound, background autoplay, or external animation dependency. Reduced motion removes decorative transitions and pulses while retaining all recorded states and controls.
-- Technical material is linked on demand: the original six-chapter investigation and 12 formal/implementation traces are retained at `investigation.html`. The source evidence index links back to the investigation.
+An independent critique of the first prototype praised the idea of the hold then the strike and the two books. It faulted: jagged ink edges and seams on the glyph; mono labels below 13 px and low contrast; a status line and tick marks that explained nothing; interior scenes that behaved like a three-column dashboard with labels colliding (SIGKILL and the bracket, "its memory" and a bar, a struck-through "pending") and bars hard-clipped at the edge; a key too small to feel like an object; a mobile diagram that was squeezed rather than designed; a dead third of the opening. Each is addressed above and checked in the screenshots in `docs/screenshots/redesign/`.
 
-## Evidence contract
+## Honesty rules
 
-The introductory replay is a time-compressed presentation of two separate PostgreSQL executions. It does not simulate new executions or establish production exactly-once delivery, liveness, or refinement. The aggregate 49 states refer to three bounded corrected TLC searches (19 + 15 + 15). The 60 generated schedules refer to the recorded integration suite. The original evidence, reproducibility instructions, and limitations remain accessible.
+- Dollar figures are `transfers x amount` read from the evidence; 19 / 15 / 15, 60 and the seed come from the evidence summaries. `test-home.mjs` asserts them against the JSON.
+- The fix switch is labelled as an illustration, not a recorded ablation. The finale says the results are not a production guarantee, shows how many of the recorded runs are replayed (4 of 6), labels the formal states as the model's scenarios, and verifies the manifest SHA-256 against the bytes the browser loaded with Web Crypto.
+- Every scene says it is an observed SQL trace and that order is recorded and spacing is drawn. The finale labels five provenance classes. Nothing claims exactly-once delivery, liveness, refinement or real money.
+- Recorded action text is shown in its reviewed Portuguese translation where one exists, otherwise in the original, marked `lang="en"`.
 
-## References and process
+## References
 
-- [The Secret Lives of Data — Raft](https://thesecretlivesofdata.com/raft/): staged explanation of a distributed system rather than a static architecture poster.
-- [ShiViz paper](https://doi.org/10.1145/2927299.2940294): distinguish actual observed events from their visual representation.
-- [Bartosz Ciechanowski](https://ciechanow.ski/): mechanism-led interactive explanations; the diagram itself carries meaning.
-- [Explorable Explanations](https://explorabl.es/): interactivity can teach before long explanatory text.
-- Requested videos: [X1M1ceOcGjs](https://www.youtube.com/watch?v=X1M1ceOcGjs) and [N-vO8lhdxS4](https://www.youtube.com/watch?v=N-vO8lhdxS4). Direct video content was not retrievable in the research session; no specific visual or spoken claim is attributed to them.
-
-The three prototypes were implemented and compared via actual Chromium screenshots. The selection and critique are an internal design judgment, not an independent jury score. Full 3D was considered but rejected for this pass: it adds perspective and rendering complexity without clarifying the two competing execution paths. Small depth cues are used instead.
+- [The Secret Lives of Data: Raft](https://thesecretlivesofdata.com/raft/), [ShiViz](https://doi.org/10.1145/2927299.2940294), [Bartosz Ciechanowski](https://ciechanow.ski/), [Explorable Explanations](https://explorabl.es/): staged, mechanism-led explanation; the picture is the argument.
+- Design process: Modern Web Guidance (dark mode, motion, popover), Impeccable and Hallmark craft floors applied by hand. Not run: the Hallmark sloplint and Impeccable launcher scripts.
 
 ## Reproduce and inspect
 
 ```sh
 npm ci
 npm run serve
-npm run check:evidence
-python3 scripts/audit-formal.py
-npm run package:evidence
-npm run test:site
+node scripts/test-home.mjs
+node scripts/capture-screenshots.mjs
 ```
-
-Open the URL printed by the server, append `/design-review.html`, and choose a direction. The browser test retains the six-chapter and 12-trace checks and exercises the new replay in all three directions, including reduced motion, normal motion, and responsive screenshots. Screenshots are in `docs/screenshots/direction-*`; `desktop-hero.png` and `mobile-hero.png` show the selected entry point.

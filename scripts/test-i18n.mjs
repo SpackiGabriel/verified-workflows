@@ -7,7 +7,7 @@ import { evidenceCopy } from '../site/i18n-evidence.js';
 
 const server = await startServer();
 const base = 'http://127.0.0.1:'+server.address().port;
-const out = new URL('../docs/screenshots/',import.meta.url);
+const out = new URL('../docs/screenshots/redesign/',import.meta.url);
 const evidence = Object.fromEntries(await Promise.all(['formal','implementation'].map(async kind =>
   [kind,JSON.parse(await readFile(new URL('../site/evidence/'+kind+'.json',import.meta.url),'utf8'))])));
 const story = ['vulnerable','corrected'].flatMap(protocol=>evidence.implementation.runs.find(run=>run.scenario==='race'&&run.protocol===protocol).steps);
@@ -24,12 +24,11 @@ try {
   };
   const pt = await newPage({locale:'pt-PT'});
   const en = await newPage({locale:'en-US'});
-  await pt.goto(base+'/');
-  await pt.locator('#story-play:enabled').waitFor();
+  const ready=p=>p.waitForFunction(()=>document.documentElement.dataset.ready==='1');
+  await pt.goto(base+'/'); await ready(pt);
   assert.equal(await pt.locator('html').getAttribute('lang'),'pt-BR');
   assert.match(await pt.locator('h1').textContent(),/Um pagamento/);
-  await en.goto(base+'/?direction=bench&theme=light&x=one&x=two#theatre');
-  await en.locator('#story-play:enabled').waitFor();
+  await en.goto(base+'/?theme=light&x=one&x=two#race'); await ready(en);
   assert.equal(await en.locator('html').getAttribute('lang'),'en');
   await en.locator('#site-language').focus();
   await en.locator('#site-language').selectOption('pt-BR');
@@ -37,31 +36,41 @@ try {
   assert.equal(await en.locator('#site-language').getAttribute('aria-label'),'Idioma');
   assert.equal(await en.locator('html').getAttribute('lang'),'pt-BR');
   let url=new URL(en.url());
-  assert.equal(url.hash,'#theatre');
+  assert.equal(url.hash,'#race');
   assert.equal(url.searchParams.get('theme'),'light');
-  assert.equal(url.searchParams.get('direction'),'bench');
   assert.deepEqual(url.searchParams.getAll('x'),['one','two']);
   assert.equal(url.searchParams.get('lang'),'pt-BR');
-  const nav = new URL(await en.locator('nav a').first().getAttribute('href'));
-  assert.equal(nav.hash,'#lab');
+  const nav = new URL(await en.locator('.topnav a').first().getAttribute('href'));
+  assert.match(nav.pathname,/investigation\.html$/);
   assert.deepEqual(nav.searchParams.getAll('x'),['one','two']);
   assert.equal(nav.searchParams.get('theme'),'light');
   assert.equal(nav.searchParams.get('lang'),'pt-BR');
-  assert.equal(nav.searchParams.get('direction'),'bench');
-  assert.equal(await en.locator('a.repo').getAttribute('href'),'https://github.com/SpackiGabriel/verified-workflows');
-  await en.goto(base+'/?lang=en');
+  assert.equal(await en.locator('a[href^="https://github.com/SpackiGabriel"]').first().getAttribute('href'),'https://github.com/SpackiGabriel/verified-workflows');
+  await en.goto(base+'/?lang=en'); await ready(en);
   assert.equal(await en.locator('html').getAttribute('lang'),'en','explicit preference wins');
-  await en.goto(base+'/?lang=invalid');
+  await en.goto(base+'/?lang=invalid'); await ready(en);
   assert.equal(await en.locator('html').getAttribute('lang'),'pt-BR','invalid URL falls back to saved preference');
-  await en.goto(base+'/');
+  await en.goto(base+'/'); await ready(en);
   assert.equal(await en.locator('html').getAttribute('lang'),'pt-BR','saved preference wins browser');
   await en.locator('#site-language').selectOption('en');
+  // every authored home string has a Portuguese counterpart of the same shape (beats are arrays)
+  const parity=await en.evaluate(async()=>{const {DICT}=await import('/home/i18n.js');const miss=[];for(const [k,v] of Object.entries(DICT.en)){const o=DICT['pt-BR'][k];if(o===undefined)miss.push(k);else if(Array.isArray(v)&&(!Array.isArray(o)||o.length!==v.length))miss.push(k+' length');}for(const k of Object.keys(DICT['pt-BR']))if(!(k in DICT.en))miss.push('extra '+k);return miss;});
+  assert.deepEqual(parity,[]);
+  // recorded actions shown on the home use the reviewed translation in PT-BR and the original in EN
+  for(const lang of ['en','pt-BR']){
+    await en.goto(base+'/?lang='+lang+'&theme=dark'); await ready(en);
+    await en.evaluate(()=>window.__vw.chapters[0].setK(2,false));
+    const want=lang==='en'?'Worker also reads pending before API completes':evidenceCopy['Worker also reads pending before API completes'];
+    assert.match(await en.locator('#race .ev').textContent(),new RegExp(want.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+    await en.screenshot({path:new URL('i18n-'+lang+'-home.png',out).pathname});
+  }
+  await en.goto(base+'/'); await ready(en);
 
   // Static English is the canonical fallback. Every visible source phrase must have
   // a translation unless it is a proper name, explicitly original code or a symbol.
   const raw = await newPage({javaScriptEnabled:false});
-  const allowed = new Set(['Once, Maybe','Once, Maybe.','Once, Maybe — Gabriel Spacki','Gabriel Spacki','GitHub','GitHub ↗','API','Worker','Once, Maybe · Gabriel Spacki','VERIFIED WORKFLOWS / 001']);
-  for(const name of ['index.html','investigation.html','design-review.html']){
+  const allowed = new Set(['Once, Maybe','Once, Maybe.','Once, Maybe — Gabriel Spacki','Gabriel Spacki','GitHub','GitHub ↗','API','Worker','Once, Maybe · Gabriel Spacki','VERIFIED WORKFLOWS / 001','Light','Dark']);
+  for(const name of ['investigation.html']){
     await raw.goto(base+'/'+name);
     const words=await raw.evaluate(()=>{
       const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -141,53 +150,22 @@ try {
     await page.locator('#lab').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
     await page.locator('#lab').screenshot({path:new URL('i18n-'+lang+'-lab-mobile.png',out).pathname});
 
-    for(const direction of ['bench','film','ledger']){
-      await page.setViewportSize({width:1440,height:900});
-      await page.goto(base+'/?lang='+lang+'&direction='+direction+'&theme=light');
-      await page.locator('#story-play:enabled').waitFor();
-      for(const [index,step] of story.entries()){
-        await page.locator('#story-scrub').evaluate((input,index)=>{input.value=index;input.dispatchEvent(new Event('input',{bubbles:true}));},index);
-        assert.equal(await page.locator('#event-text').textContent(),lang==='en'?step.action:evidenceCopy[step.action]);
-      }
-      const end=await page.locator('#event-count').textContent();
-      await page.locator('#site-language').selectOption(lang==='en'?'pt-BR':'en');
-      assert.equal(await page.locator('#event-count').textContent(),end);
-      await page.locator('#site-language').selectOption(lang);
-      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-      await page.screenshot({path:new URL('i18n-'+lang+'-'+direction+'-desktop.png',out).pathname});
-      await page.setViewportSize({width:390,height:844});
-      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'story overflow '+lang+' '+direction);
-      await page.screenshot({path:new URL('i18n-'+lang+'-'+direction+'-mobile.png',out).pathname});
-      if(direction==='bench'){
-        await page.locator('#theatre').screenshot({path:new URL('i18n-'+lang+'-bench-corrected-mobile.png',out).pathname});
-        const failure=story.findIndex(step=>step.invariants.singleEffect===false);
-        await page.locator('#story-scrub').evaluate((input,index)=>{input.value=index;input.dispatchEvent(new Event('input',{bubbles:true}));},failure);
-        await page.locator('#theatre').screenshot({path:new URL('i18n-'+lang+'-bench-failure-mobile.png',out).pathname});
-      }
-    }
-    await page.goto(base+'/design-review.html?lang='+lang+'&theme=dark&direction=film&foo=bar');
-    const link=new URL(await page.locator('main a').first().getAttribute('href'));
-    assert.equal(link.searchParams.get('direction'),'bench','explicit destination direction wins');
-    assert.equal(link.searchParams.get('theme'),'dark');
-    assert.equal(link.searchParams.get('foo'),'bar');
-    assert.equal(link.searchParams.get('lang'),lang);
-    assert.equal(await page.locator('html').getAttribute('lang'),lang);
-    assert.equal(await page.locator('meta[name=description]').getAttribute('content'),lang==='en'?'Three visual directions for the Once, Maybe investigation.':copy['Three visual directions for the Once, Maybe investigation.']);
   }
-  // Deliberately fail the evidence request. Language switching must translate the error as well.
+  // Deliberately fail the evidence request. Missing evidence is never shown as a result; the message follows the language.
+  await pt.setViewportSize({width:1440,height:900});
   await pt.route('**/evidence/implementation.json',route=>route.abort());
   await pt.goto(base+'/?lang=pt-BR');
-  await pt.waitForFunction(()=>document.querySelector('#act-label').textContent==='Reprodução indisponível');
+  await pt.locator('#evidence-error').waitFor();
+  assert.match(await pt.locator('#evidence-error').textContent(),/Não foi possível carregar/);
   await pt.locator('#site-language').selectOption('en');
-  assert.equal(await pt.locator('#act-label').textContent(),'Replay unavailable');
+  assert.match(await pt.locator('#evidence-error').textContent(),/could not be loaded/);
   await pt.goto(base+'/investigation.html?lang=pt-BR');
   await pt.waitForFunction(()=>document.querySelector('#implementation-summary').textContent.includes('indisponível'));
   assert.match(await pt.locator('#trace').textContent(),/Nenhum trace gerado/);
   await pt.locator('#site-language').selectOption('en');
   assert.match(await pt.locator('#trace').textContent(),/No generated trace/);
   assert.deepEqual(errors,[]);
-  console.log('i18n passed: locale precedence, storage, URL and fragment preservation, static coverage, 12 traces in both languages, replay, raw values, missing evidence, desktop/mobile screenshots.');
+  console.log('i18n passed: locale precedence, storage, URL and fragment preservation on the home and the investigation, home dictionary parity, reviewed evidence translations, static coverage, 12 traces in both languages, raw values, missing evidence, desktop/mobile screenshots.');
 } finally {
   await browser?.close();
   await new Promise(resolve=>server.close(resolve));

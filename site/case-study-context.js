@@ -1,6 +1,6 @@
 // Shared editorial pattern: personal experience, public sources, independent experiment.
 // Locale is owned by the page's i18n layer. No separate language preference or state.
-import { syncLinks } from './i18n.js';
+import { syncLinks } from './home/i18n.js';
 const content = {
   en: {
     heading: 'Why I built this',
@@ -38,12 +38,8 @@ const element = (tag, className, value) => {
 };
 
 function mount() {
-  const anchor = document.querySelector('.proof');
-  if (!anchor) return;
-  const section = document.getElementById('why-built-this') || element('section','case-context');
-  section.id = 'why-built-this';
-  section.setAttribute('aria-labelledby','why-built-this-title');
-  if (!section.isConnected) anchor.after(section);
+  const section = document.getElementById('why-built-this');
+  if (!section) return;
   function render() {
     const lang = document.documentElement.lang.toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
     const copy = content[lang];
@@ -75,6 +71,7 @@ function mount() {
     link.href='investigation.html#evidence';
     ending.append(element('p','case-context-conclusion',copy.conclusion),element('p','case-context-note',copy.note),link);
     section.replaceChildren(header,projects,ending);
+    section.setAttribute('aria-labelledby','why-built-this-title');
     syncLinks(section);
     if(focusedHref) Array.from(section.querySelectorAll('a')).find(a=>a.getAttribute('href')===focusedHref)?.focus({preventScroll:true});
   }

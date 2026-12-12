@@ -1,96 +1,21 @@
 // English source strings are the canonical fallback. Translation is presentation only.
 export const copy = Object.fromEntries(
 String.raw
-`An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.|Uma investigação interativa, fundamentada em evidências, sobre pagamentos duplicados, por Gabriel Spacki.
-Main navigation|Navegação principal
-Skip to content|Pular para o conteúdo
+`Skip to content|Pular para o conteúdo
 Trace lab|Laboratório de traces
 Evidence|Evidências
-An engineering investigation by|Uma investigação de engenharia por
+Engineering investigation by Gabriel Spacki|Investigação de engenharia por Gabriel Spacki
+Story|História
+Menu|Menu
+Open the site menu|Abrir o menu do site
+Site|Site
 By|Por
-Two processes send the same payment. Reproduced in PostgreSQL, modeled in TLA+, and corrected.|Dois processos enviam o mesmo pagamento. Reproduzido em PostgreSQL, modelado em TLA+ e corrigido.
-Intended: $100 (USD)|Intenção: US$ 100
-One payment.|Um pagamento.
 Two transfers.|Duas transferências.
-Two processes see the same pending transfer. Both send it. I reproduced the failure in PostgreSQL, modeled it in TLA+, and tested a corrected protocol.|Dois processos encontram a mesma transferência pendente. Ambos a enviam. Reproduzi a falha no PostgreSQL, modelei o sistema em TLA+ e testei um protocolo corrigido.
-Observed results in the concurrent execution experiment|Resultados observados no experimento de execução concorrente
-Before · two transfers|Antes · duas transferências
-After · one transfer|Depois · uma transferência
-Play the 18-second demo|Ver a demonstração de 18 segundos
-Why I built this|Por que fiz isso?
-Independent executions|Execuções independentes
-Observed: two transfers|Observado: duas transferências
-Corrected execution|Execução corrigida
-Separate run: one transfer|Execução separada: uma transferência
-At most one transfer|No máximo uma transferência
-Invariant violated|Invariante violado
-One intention, no external transfer yet.|Uma intenção, ainda sem transferência externa.
-The API sees a pending payment.|A API encontra um pagamento pendente.
-The worker sees the same pending payment.|O worker encontra o mesmo pagamento pendente.
-The API commits the first transfer.|A API efetiva a primeira transferência.
-The local record catches up.|O registro local é atualizado.
-A second external transfer breaks the invariant.|A segunda transferência externa viola o invariante.
-The ledger cannot undo money already sent.|O registro contábil não desfaz o dinheiro já enviado.
-Two transfers for one intention.|Duas transferências para uma intenção.
-A new, independent execution starts at zero.|Uma nova execução independente começa do zero.
-The API records the intention instead of sending money.|A API registra a intenção em vez de enviar dinheiro.
-The durable outbox is the handoff.|A outbox durável faz a passagem de responsabilidade.
-The worker claims the operation atomically.|O worker reserva a operação atomicamente.
-Only the successful claimant may send.|Apenas o worker que reservou a operação pode enviar.
-The second worker cannot claim the running job.|O segundo worker não consegue reservar a tarefa em execução.
-One provider transfer commits.|Uma transferência é efetivada pelo provedor.
-The local ledger records the confirmed outcome.|O registro local guarda o resultado confirmado.
-One transfer in this observed execution.|Uma transferência nesta execução observada.
-Inspect the traces|Explorar os traces
-failure scenarios /|cenários de falha /
-generated schedules /|escalonamentos gerados /
-finite model states|estados do modelo finito
-The $100 experiment (USD)|O experimento de US$ 100
-Before → after|Antes → depois
-One intended transfer can produce two external transfers. A separate corrected execution sends it once.|Uma intenção de transferência pode gerar duas transferências externas. Uma execução corrigida, separada, a envia uma vez.
-Intent|Intenção
-One instruction|Uma instrução
-Pending|Pendente
-Confirmation|Confirmação
-Durable outbox|Outbox durável
 Worker|Worker
-Background job|Tarefa em segundo plano
 Provider|Provedor
-0 transfers|0 transferências
-Local ledger|Razão local
-0 entries|0 lançamentos
-Provider journal|Registro do provedor
-External transfer|Transferência externa
-Waiting for execution|Aguardando execução
-Ready to replay|Pronto para reproduzir
-Watch the two executions unfold. No real money moves.|Acompanhe as duas execuções. Nenhum dinheiro real é movimentado.
-Play experiment|Reproduzir experimento
-Previous event|Evento anterior
-Next event|Próximo evento
-Experiment event|Evento do experimento
-Two separate recorded runs · time compressed|Duas execuções registradas · tempo comprimido
-Raw trace ↗|Trace bruto (original) ↗
-The interactive replay requires JavaScript. The observed before/after results and source are available above.|A reprodução interativa requer JavaScript. Os resultados observados e o código-fonte estão disponíveis acima.
-Verification results|Resultados da verificação
-failure scenarios|cenários de falha
-Race, lost response, worker crash|Concorrência, resposta perdida e queda do worker
-generated schedules|escalonamentos gerados
 Property-based tests|Testes baseados em propriedades
-reachable states|estados alcançáveis
-Across 3 corrected finite TLC searches|Em 3 buscas finitas no TLC do modelo corrigido
-Read the results|Ler os resultados
-What changed?|O que mudou?
-Persist the intent and outbox together. Claim the work atomically. Reuse the operation key. Recover unknown outcomes before recording completion.|Persista a intenção e a outbox juntas. Reserve a execução atomicamente. Reutilize a chave da operação. Recupere resultados desconhecidos antes de registrar a conclusão.
-Read the protocol|Ler o protocolo
-What does this establish?|O que isso demonstra?
-Finite model safety and observed behavior of a reference implementation with a controlled provider. It does not prove production-wide exactly-once delivery or liveness.|Segurança do modelo finito e comportamento observado de uma implementação de referência com provedor controlado. Isso não prova entrega exatamente uma vez em produção nem vivacidade.
-Read the assumptions and limitations|Ler as premissas e limitações
-Full investigation|Investigação completa
-Reproduce the experiments|Reproduzir os experimentos
 An interactive investigation of concurrency, ambiguous outcomes, and payment safety.|Uma investigação interativa sobre concorrência, resultados ambíguos e segurança de pagamentos.
 Once, Maybe — Full Investigation|Once, Maybe — Investigação completa
-Engineering investigation · Gabriel Spacki|Investigação de engenharia · Gabriel Spacki
-Evidence ↗|Evidências ↗
 A DISTRIBUTED SYSTEMS INVESTIGATION|UMA INVESTIGAÇÃO DE SISTEMAS DISTRIBUÍDOS
 5 MIN READ + LAB|5 MIN DE LEITURA + LABORATÓRIO
 The Anatomy of|Anatomia de
@@ -197,52 +122,14 @@ Source and reproduction commands ↗|Código e comandos de reprodução (origina
 Further reading|Leituras complementares
 Evidence over intuition.|Evidências acima da intuição.
 Back to top ↑|Voltar ao topo ↑
-Once, Maybe — Design review|Once, Maybe — Revisão de design
-Three visual directions for the Once, Maybe investigation.|Três direções visuais para a investigação Once, Maybe.
-Local design review|Revisão local de design
-Proof bench|Bancada de verificação
-Split composition, physical nodes and animated payment tokens. The failure and outcome are readable side by side.|Composição dividida, nós físicos e fichas de pagamento animadas. A falha e o resultado podem ser lidos lado a lado.
-Open proof bench|Abrir bancada de verificação
-Film strip|Sequência de filme
-A wide, centered stage prioritizes the execution as a cinematic sequence.|Um palco amplo e centralizado prioriza a execução como sequência cinematográfica.
-Open film strip|Abrir sequência de filme
-Audit sheet|Folha de auditoria
-A crisp paper interface with a ledger grid and square instrument cells.|Uma interface em papel com grade contábil e células quadradas de instrumentação.
-Open audit sheet|Abrir folha de auditoria
 All amounts in USD.|Todos os valores em USD.
 Original evidence and code (English)|Evidências e código originais (inglês)
 Original state identifiers and values|Identificadores e valores de estado originais
 Language|Idioma
 Original: {value}|Original: {value}
-Records|Grava
-Executes|Executa
-Claims|Reserva
-Waiting|Aguarda
-Outbox complete|Outbox concluída
-Outbox claimed|Outbox reservada
-Duplicate external effect|Efeito externo duplicado
-One external effect observed|Um efeito externo observado
-Transfer committed|Transferência efetivada
-Corrected run|Execução corrigida
-Vulnerable run|Execução vulnerável
 After|Depois
 Before|Antes
-event {n} of {total}|evento {n} de {total}
- · invariant violated| · invariante violado
- · one transfer observed| · uma transferência observada
-{n} transfer|{n} transferência
-{n} transfers|{n} transferências
-{n} ledger entry|{n} lançamento no razão
-{n} ledger entries|{n} lançamentos no razão
-{n} entry|{n} lançamento
-{n} entries|{n} lançamentos
-{protocol} execution. {action}. {amount} transferred. {ledger}.|Execução {protocol}. {action}. {amount} transferidos. {ledger}.
-Replay|Repetir
-Replay experiment|Repetir experimento
 Pause|Pausar
-Pause experiment|Pausar experimento
-Replay unavailable|Reprodução indisponível
-The recorded trace could not be loaded. Open the raw evidence or reproduce the experiment from source.|Não foi possível carregar o trace registrado. Abra a evidência bruta ou reproduza o experimento a partir do código-fonte.
 At most one external effect|No máximo um efeito externo
 At most one ledger entry|No máximo um lançamento no razão
 If uncertain, protect durable intent|Em caso de incerteza, proteja a intenção durável
@@ -252,14 +139,13 @@ TLC reachability witness|Testemunho de alcançabilidade do TLC
 PostgreSQL execution|Execução PostgreSQL
 vulnerable|vulnerável
 corrected|corrigido
-model-check|verificação de modelo
 integration|integração
 {n} of {total}|{n} de {total}
  · held at end| · mantido no último passo
 EXTERNAL EFFECT|EFEITO EXTERNO
-EXTERNAL EFFECT (USD)|EFEITO EXTERNO (USD)
-LEDGER ENTRIES|LANÇAMENTOS NO RAZÃO
-LOCAL STATUS|ESTADO LOCAL
+External effect (USD)|Efeito externo (USD)
+Ledger entries|Lançamentos no razão
+Local status|Estado local
 Execution order; select an event to inspect it|Ordem de execução; selecione um evento para examiná-lo
 Database|Banco
 Recovery|Recuperação
@@ -312,16 +198,12 @@ PROPERTY SEED|SEMENTE DOS TESTES DE PROPRIEDADES
 POSTGRES VERSION|VERSÃO DO POSTGRES
 PROVIDER|PROVEDOR
 CRASH|QUEDA
-Durable fake provider; independent committed transaction|Provedor fictício durável; transação independente efetivada
-Child process paused after provider commit, terminated by SIGKILL; parent observes process exit before recovery. Generated tests inject exceptions at the same boundary.|Processo filho pausado após o commit do provedor, encerrado por SIGKILL; o processo pai observa o encerramento antes da recuperação. Os testes gerados injetam exceções nessa mesma fronteira.
 PENDING|PENDENTE
 READY|PRONTO
 IN FLIGHT|EM EXECUÇÃO
 COMPLETED|CONCLUÍDO
 UNKNOWN|DESCONHECIDO
 pending|pendente
-ready|pronto
-running|em execução
 completed|concluído
 unknown|desconhecido
 `.trim().split('\n').map(line => line.split('|')));

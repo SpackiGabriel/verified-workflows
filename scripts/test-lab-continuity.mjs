@@ -5,7 +5,7 @@ import {chromium} from 'playwright';
 import {startServer} from './serve.mjs';
 const server=await startServer();
 const base=`http://127.0.0.1:${server.address().port}`;
-const out=new URL('../docs/screenshots/',import.meta.url);
+const out=new URL('../docs/screenshots/redesign/',import.meta.url);
 const evidence=Object.fromEntries(await Promise.all(['formal','implementation'].map(async kind=>[kind,JSON.parse(await readFile(new URL('../site/evidence/'+kind+'.json',import.meta.url),'utf8'))])));
 const axePath=process.env.AXE_MODULE;
 const axe=axePath?createRequire(import.meta.url)(axePath):null;
@@ -54,7 +54,7 @@ try{
   assert.deepEqual(JSON.parse(await disclosure.locator('pre').textContent()),evidence.formal.summary);
   const noJs=await browser.newPage({javaScriptEnabled:false,colorScheme:'dark'});
   await noJs.goto(base+'/investigation.html');
-  assert.equal(await noJs.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(16, 23, 27)');
+  assert.equal(await noJs.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(10, 13, 16)');
   assert.deepEqual(errors,[]);
   console.log('Lab continuity: 12 locale/theme/width combinations, original summaries intact, keyboard disclosure, preserved language state, no-JS dark fallback'+(axe?', axe zero violations':' (axe not requested)')+' passed.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

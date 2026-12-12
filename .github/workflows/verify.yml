@@ -48,7 +48,10 @@ jobs:
           node scripts/test-i18n.mjs
           node scripts/test-context.mjs
           node scripts/test-lab-juice.mjs
-          node scripts/test-juice.mjs
+          node scripts/test-lab-continuity.mjs
+          node scripts/test-home.mjs
+          node scripts/test-cls.mjs
+          node scripts/test-meta.mjs
       - name: Retain verification artifacts
         uses: actions/upload-artifact@v4
         with:

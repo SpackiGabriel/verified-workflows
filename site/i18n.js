@@ -100,8 +100,9 @@ export function initializeI18n() {
     option.lang = value;
     picker.add(option);
   }
-  const header = document.querySelector('header');
-  if (header) header.insertBefore(picker, header.querySelector('nav'));
+  const nav = document.querySelector('header nav');
+  if (nav) nav.insertBefore(picker, nav.querySelector('[data-theme-slot]'));
+  else document.querySelector('header')?.append(picker);
   picker.addEventListener('change', () => setLanguage(picker.value));
   // In-place language changes keep selection, replay cursor, fragment and focus.
   window.addEventListener('popstate', () => { language = preferredLanguage(); applyLanguage(); });

@@ -1,139 +1,84 @@
 <!doctype html>
-<html lang="en" data-direction="bench">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <script>
-(() => {
-  const root = document.documentElement;
-  const q = new URLSearchParams(location.search);
-  const direction = q.get('direction');
-  if (['bench','film','ledger'].includes(direction)) root.dataset.direction = direction;
-  if (q.get('benchView') === 'scope') root.dataset.benchView = 'scope';
-  // Reserve the localized heading's actual line count before modules load.
-  // Keep html.lang truthful until the translation has been applied.
-  const validLanguage = value => value === 'en' || value === 'pt-BR';
-  let layoutLang = q.get('lang');
-  if (!validLanguage(layoutLang)) {
-    try { layoutLang = localStorage.getItem('once-maybe.lang'); } catch {}
-  }
-  if (!validLanguage(layoutLang)) layoutLang = /^pt(?:-|$)/i.test(navigator.language || '') ? 'pt-BR' : 'en';
-  root.dataset.layoutLang = layoutLang;
-  const valid = value => value === 'light' || value === 'dark';
-  let theme = q.get('theme');
-  if (!valid(theme)) {
-    try { theme = localStorage.getItem('once-maybe-theme'); } catch {}
-  }
-  if (!valid(theme)) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  root.dataset.theme = theme;
-  const mode = root.dataset.direction === 'film' ? 'dark' : root.dataset.direction === 'ledger' ? 'light' : theme;
-  document.querySelector('meta[name="color-scheme"]').content = mode;
+/* Resolve theme and language before first paint. ?theme= and ?lang= win, then the stored choice, then the system. */
+(function () {
+  var q = new URLSearchParams(location.search), r = document.documentElement, st = null, sl = null;
+  try { st = localStorage.getItem('once-maybe-theme'); sl = localStorage.getItem('once-maybe.lang'); } catch (e) {}
+  var th = q.get('theme');
+  if (th !== 'light' && th !== 'dark') th = (st === 'light' || st === 'dark') ? st : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  r.dataset.theme = th;
+  document.querySelector('meta[name="color-scheme"]').content = th;
+  var lg = q.get('lang');
+  if (lg !== 'en' && lg !== 'pt-BR') lg = (sl === 'en' || sl === 'pt-BR') ? sl : (/^pt(-|$)/i.test(navigator.language || '') ? 'pt-BR' : 'en');
+  r.lang = lg;
 })();
 </script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.">
-<title>Once, Maybe — Gabriel Spacki</title>
+<title>Once, Maybe. One payment, two transfers</title>
+<meta name="description" content="One intention to pay. A recorded race, a lost answer and a killed worker each ended with two transfers. Observed on PostgreSQL, checked in TLA+, with the evidence one click away.">
 <link rel="canonical" href="https://spackigabriel.github.io/verified-workflows/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Once, Maybe — Gabriel Spacki">
-<meta property="og:description" content="An interactive, evidence-backed investigation of duplicate payments by Gabriel Spacki.">
+<meta property="og:site_name" content="Once, Maybe.">
+<meta property="og:title" content="Once, Maybe. One payment, two transfers">
+<meta property="og:description" content="One intention to pay. A recorded race, a lost answer and a killed worker each ended with two transfers. Observed on PostgreSQL, checked in TLA+, with the evidence one click away.">
 <meta property="og:url" content="https://spackigabriel.github.io/verified-workflows/">
 <meta property="og:image" content="https://spackigabriel.github.io/verified-workflows/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="One intended payment of $100; two separate observed executions produce $200 and $100.">
+<meta property="og:image:alt" content="A $100 figure struck twice, the second impression offset in red: one intended payment, two recorded transfers in an unsafe PostgreSQL run.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Once, Maybe. One payment, two transfers">
+<meta name="twitter:description" content="One intention to pay. A recorded race, a lost answer and a killed worker each ended with two transfers.">
+<meta name="twitter:image" content="https://spackigabriel.github.io/verified-workflows/assets/social-preview.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="story.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="i18n.css">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="case-study-context.css">
-<script type="module" src="story.js"></script>
 <script type="module" src="theme.js"></script>
-<script type="module" src="case-study-context.js"></script>
+<script type="module" src="home/app.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to content</a>
-<header class="topbar">
-<a class="wordmark" href="index.html">Once, Maybe<span>.</span></a>
-<nav aria-label="Main navigation"><a href="investigation.html#lab">Trace lab</a><a href="evidence/source-index.html">Evidence</a><a class="repo" href="https://github.com/SpackiGabriel/verified-workflows">GitHub <span aria-hidden="true">↗</span></a></nav>
+<a class="skip" href="#race" data-i="skip">Skip to the story</a>
+<header class="top">
+  <a class="mark" href="#open">Once, Maybe.</a>
+  <button class="menu-btn" type="button" popovertarget="menu" data-i="nav.menu" data-i-aria="nav.menu.aria" aria-label="Open the site menu">Menu</button>
+  <nav class="topnav" id="menu" popover aria-label="Site">
+    <a href="investigation.html" data-i="nav.investigation">Investigation</a>
+    <a href="evidence/source-index.html" data-i="nav.evidence">Evidence</a>
+    <select id="site-language" class="language-picker" aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="pt-BR" lang="pt-BR">Português (BR)</option>
+    </select>
+    <span class="theme-slot" data-theme-slot></span>
+  </nav>
 </header>
-<main id="main-content" tabindex="-1">
-<section class="opening" aria-labelledby="headline">
-<div class="intro">
-<div class="byline">By <a href="https://github.com/SpackiGabriel">Gabriel Spacki</a></div>
-<h1 id="headline">One payment.<br> Two transfers.</h1>
-<p>Two processes send the same payment. Reproduced in PostgreSQL, modeled in TLA+, and corrected.</p>
-<div class="result-pair" aria-label="Observed results in the concurrent execution experiment">
-<div class="result bad"><span>Before · two transfers</span><strong>$200</strong></div><span class="versus" aria-hidden="true">→</span><div class="result good"><span>After · one transfer</span><strong>$100</strong></div>
-</div>
-<div class="intro-actions"><button class="primary" id="hero-play" type="button" disabled>Play the 18-second demo <span aria-hidden="true">▶</span></button><a href="investigation.html#lab">Inspect the traces</a><a class="bench-context-link" href="#why-built-this">Why I built this</a></div>
-<p class="quick-proof"><strong>3</strong> failure scenarios / <strong>60</strong> generated schedules / <strong>49</strong> finite model states <span>·</span> <span>All amounts in USD.</span></p>
-</div>
-<div class="theatre" id="theatre" data-phase="ready">
-<div class="stage-head"><span class="stage-title">Intended: $100 (USD)</span><span id="protocol-name" class="protocol-name">Before → after</span></div>
-<div class="bench-runway" role="group" aria-label="Independent executions">
-  <button class="bench-run is-active" id="run-unsafe" type="button" disabled aria-current="step"><span class="run-number">01</span><span class="run-copy"><strong>Concurrent execution</strong><small>Observed: two transfers</small></span><span class="run-result"><span class="run-tokens" aria-hidden="true"><i></i><i></i></span><span class="run-amount">$200</span></span></button>
-  <span class="run-divider" aria-hidden="true"></span>
-  <button class="bench-run" id="run-safe" type="button" disabled><span class="run-number">02</span><span class="run-copy"><strong>Corrected execution</strong><small>Separate run: one transfer</small></span><span class="run-result"><span class="run-tokens" aria-hidden="true"><i></i></span><span class="run-amount">$100</span></span></button>
-</div>
-<div class="scene" id="scene" role="img" aria-label="One intended transfer can produce two external transfers. A separate corrected execution sends it once.">
-<svg class="wiring" viewBox="0 0 560 290" preserveAspectRatio="none" aria-hidden="true">
-<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="currentColor"/></marker></defs>
-<g class="bench-conduits">
-<path d="M116 145 H153 Q170 145 170 128 V72 H225"/>
-<path d="M116 145 H153 Q170 145 170 162 V218 H225"/>
-<path d="M335 72 H380 Q396 72 396 88 V145 H444"/>
-<path d="M335 218 H380 Q396 218 396 202 V145 H444"/>
-<path class="outbox-conduit" d="M280 105 V183"/>
-</g>
-<path class="wire input-wire" d="M116 145 H153 Q170 145 170 128 V72 H225"/>
-<path class="wire input-wire second-wire" d="M116 145 H153 Q170 145 170 162 V218 H225"/>
-<path class="wire api-wire" d="M335 72 H380 Q396 72 396 88 V145 H444"/>
-<path class="wire worker-wire" d="M335 218 H380 Q396 218 396 202 V145 H444"/>
-<path class="wire outbox-wire" d="M280 105 V183"/>
-<circle class="pulse pulse-api" r="5"><animateMotion dur=".8s" repeatCount="1" begin="indefinite" path="M335 72 H380 Q396 72 396 88 V145 H444"/></circle>
-<circle class="pulse pulse-worker" r="5"><animateMotion dur=".8s" repeatCount="1" begin="indefinite" path="M335 218 H380 Q396 218 396 202 V145 H444"/></circle>
-<circle class="pulse pulse-intent-api bench-read-pulse" r="4"><animateMotion dur=".65s" repeatCount="1" begin="indefinite" path="M116 145 H153 Q170 145 170 128 V72 H225"/></circle>
-<circle class="pulse pulse-intent-worker bench-read-pulse" r="4"><animateMotion dur=".65s" repeatCount="1" begin="indefinite" path="M116 145 H153 Q170 145 170 162 V218 H225"/></circle>
-<circle class="pulse pulse-outbox bench-read-pulse" r="4"><animateMotion dur=".65s" repeatCount="1" begin="indefinite" path="M280 105 V183"/></circle>
-</svg>
-<div class="node intent"><span>Intent</span><strong>$100</strong><small>One instruction</small></div>
-<div class="node api"><span>API</span><strong id="api-state">Pending</strong><small>Confirmation</small></div>
-<div class="outbox-chip" id="outbox-chip">Durable outbox</div>
-<div class="node worker"><span>Worker</span><strong id="worker-state">Pending</strong><small>Background job</small></div>
-<div class="node provider"><span>Provider</span><strong id="paid">$0</strong><small id="paid-count">0 transfers</small></div>
-<div class="receipt" aria-hidden="true"><span class="coin coin-one">$100</span><span class="coin coin-two">$100</span></div>
-<div class="ledger-indicator"><span>Local ledger</span><strong id="ledger-count">0 entries</strong></div>
-<div class="bench-invariant" aria-hidden="true"><span id="bench-invariant-label">At most one transfer</span><strong id="bench-invariant-value">0 / 1</strong></div>
-<div class="register" aria-hidden="true">
-<div class="register-head"><span>Provider journal</span><strong id="register-total">$0</strong></div>
-<div class="register-row"><span>01</span><span>External transfer</span><strong class="register-entry" id="register-first">—</strong></div>
-<div class="register-row"><span>02</span><span>External transfer</span><strong class="register-entry" id="register-second">—</strong></div>
-<div class="register-local"><span>Local ledger</span><strong id="register-ledger">0 entries</strong></div>
-<div class="register-status" id="register-status">Waiting for execution</div>
-</div>
-</div>
-<div class="stage-caption"><span id="act-label">Ready to replay</span><p id="event-text">Watch the two executions unfold. No real money moves.</p><p class="bench-beat" id="bench-beat"></p></div>
-<div class="transport">
-<button id="story-play" type="button" disabled aria-label="Play experiment"><svg class="play-glyph" aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M4 2 14 8 4 14Z"/></svg><span>Play</span></button><button id="story-back" type="button" disabled aria-label="Previous event">←</button><button id="story-next" type="button" disabled aria-label="Next event">→</button><label class="progress"><span class="sr-only">Experiment event</span><input type="range" min="0" max="1" value="0" id="story-scrub" disabled></label><span id="event-count">0 / 0</span>
-</div>
-<div class="stage-foot"><span>Two separate recorded runs · time compressed <small class="bench-duration">· 19s</small></span><a href="evidence/implementation.json">Raw trace ↗</a></div>
-<p class="sr-only" id="announcement" aria-live="polite"></p>
-<noscript><p>The interactive replay requires JavaScript. The observed before/after results and source are available above.</p></noscript>
-</div>
-</section>
-<section class="proof" aria-label="Verification results">
-<div><strong>3</strong><span>failure scenarios<br><small>Race, lost response, worker crash</small></span></div>
-<div><strong>60</strong><span>generated schedules<br><small>Property-based tests</small></span></div>
-<div><strong>49</strong><span>reachable states<br><small>Across 3 corrected finite TLC searches</small></span></div>
-<a class="proof-link" href="investigation.html#evidence">Read the results <span aria-hidden="true">↗</span></a>
-</section>
-<section class="below">
-<div><h2>What changed?</h2><p>Persist the intent and outbox together. Claim the work atomically. Reuse the operation key. Recover unknown outcomes before recording completion.</p><a href="investigation.html#protocol">Read the protocol</a></div>
-<div><h2>What does this establish?</h2><p>Finite model safety and observed behavior of a reference implementation with a controlled provider. It does not prove production-wide exactly-once delivery or liveness.</p><a href="investigation.html#evidence">Read the assumptions and limitations</a></div>
-</section>
+
+<main id="main">
+  <section id="open" class="hero" aria-labelledby="h-open">
+    <h1 id="h-open" class="sr" data-i="hero.h1">Once, Maybe. One $100 payment.</h1>
+    <svg class="giant hero-giant" aria-hidden="true" focusable="false"></svg>
+    <div class="hero-txt">
+      <p class="lede" data-i="hero.lede">One intention: pay $100, once.</p>
+      <p class="hero-sub" data-i="hero.sub">Recorded unsafe runs paid twice. The corrected protocol did not.</p>
+      <p class="hero-act"><a class="cta" href="#race"><span data-i="hero.cta">Watch it happen</span><svg class="arr down" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 3v9m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="door-s" href="investigation.html"><span data-i="hero.door">Technical investigation</span><svg class="arr" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      <p class="fact" id="hero-fact"></p>
+    </div>
+  </section>
+  <section class="chap" id="race" aria-labelledby="h-race"></section>
+  <section class="chap still" id="lost" aria-labelledby="h-lost"></section>
+  <section class="chap" id="crash" aria-labelledby="h-crash"></section>
+  <section class="chap fix" id="fix" aria-labelledby="h-fix"></section>
+  <section class="finale" id="fin" aria-labelledby="h-fin"></section>
+  <section class="case-context" id="why-built-this"></section>
 </main>
-<footer><span>Once, Maybe · Gabriel Spacki</span><a href="investigation.html">Full investigation</a><a href="evidence/source-index.html">Reproduce the experiments</a></footer>
+<footer class="foot"><span data-i="foot">A fictional payment, investigated by Gabriel Spacki.</span></footer>
+<noscript><p class="ns" data-i="hero.ns">This piece replays recorded traces and needs JavaScript. The raw evidence and the technical investigation are linked below.</p><p class="ns"><a href="investigation.html">Technical investigation</a> <a href="evidence/source-index.html">Raw evidence</a></p></noscript>
 </body>
 </html>

@@ -1,22 +1,22 @@
-/* Field notes: a single editorial table of related business operations. */
-.case-context{padding:clamp(34px,5vw,76px) 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+/* Author context: a short table of related business operations, set in the same serif as the story. */
+.case-context{padding-block:clamp(48px,8vh,96px);border-top:1px solid var(--line);scroll-margin-top:1rem;font-family:var(--serif)}
 .case-context-heading{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px clamp(28px,6vw,90px);align-items:end}
-.case-context-heading h2{grid-column:1/-1;font-size:clamp(17px,1.5vw,21px);font-weight:650;color:var(--muted);letter-spacing:-.01em}
-.case-context-lead{font-size:clamp(32px,4vw,58px);font-weight:740;line-height:1.04;letter-spacing:-.04em;max-width:17ch;text-wrap:balance}
-.case-context-intro{color:var(--muted);max-width:55ch;line-height:1.6}
+.case-context-heading h2{grid-column:1/-1;font-size:clamp(22px,2vw,28px);font-weight:400;font-style:italic;color:var(--dim)}
+.case-context-lead{font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.025em;max-width:14ch;text-wrap:balance}
+.case-context-intro{color:var(--dim);max-width:44ch;font-size:clamp(20px,1.6vw,24px);line-height:1.3}
 .case-context-projects{list-style:none;margin:clamp(26px,4vw,46px) 0 0;padding:0;border-top:1px solid var(--line)}
 .case-context-project{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) minmax(120px,.45fr);align-items:center;gap:clamp(18px,3vw,42px);padding:23px 0;border-bottom:1px solid var(--line)}
 .case-context-identity,.case-context-details{display:grid;gap:9px;min-width:0}
-.case-context-kind{color:var(--muted);font-size:13px;font-weight:600}
-.case-context-project h3{font-size:clamp(20px,2vw,28px);line-height:1.14;letter-spacing:-.025em;margin:0;text-wrap:balance}
-.case-context-details p{color:var(--muted);font-size:15px;line-height:1.55;max-width:62ch}
-.case-context-flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:650}
+.case-context-kind{color:var(--dim);font-size:19px;font-style:italic;margin:0}
+.case-context-project h3{font-size:clamp(26px,2.4vw,34px);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.case-context-details p{color:var(--dim);font-size:20px;line-height:1.3;max-width:56ch;margin:0}
+.case-context-flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:19px}
 .case-context-flow-node{display:inline-flex;align-items:center;gap:7px;min-width:0}
-.case-context-flow-node:not(:last-child)::after{content:'';display:block;width:clamp(9px,1.3vw,18px);height:1px;background:var(--line);flex:none}
-.case-context-link{font-weight:650;font-size:14px;text-underline-offset:4px;overflow-wrap:anywhere;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
-.case-context-link:hover{color:var(--accent)}
+.case-context-flow-node:not(:last-child)::after{content:'';display:block;width:clamp(9px,1.3vw,18px);height:1px;background:var(--faint);flex:none}
+.case-context-link{font-size:21px;text-underline-offset:4px;overflow-wrap:anywhere;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
+.case-context-link:hover{color:var(--amber)}
 .case-context-ending{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:10px clamp(28px,6vw,90px);align-items:start}
-.case-context-conclusion{font-size:clamp(17px,1.8vw,23px);font-weight:600;line-height:1.5;max-width:50ch}
-.case-context-note{font-size:13px;line-height:1.65;color:var(--muted);max-width:58ch}
+.case-context-conclusion{font-size:clamp(24px,2.2vw,32px);line-height:1.2;max-width:34em;margin:0}
+.case-context-note{font-size:19px;line-height:1.3;color:var(--dim);max-width:46ch;font-style:italic;margin:0}
 .case-context-ending .case-context-link{grid-column:1}
-@media(max-width:760px){.case-context-heading,.case-context-project,.case-context-ending{grid-template-columns:minmax(0,1fr)}.case-context-project{gap:10px;padding:20px 0}.case-context-lead{max-width:22ch}.case-context{padding:32px 0}.case-context-ending{gap:12px}.case-context-heading{gap:12px}.case-context-link{min-height:44px}.case-context-project .case-context-link{margin-block:-4px}}
+@media(max-width:760px){.case-context-heading,.case-context-project,.case-context-ending{grid-template-columns:minmax(0,1fr)}.case-context-project{gap:10px;padding:20px 0}.case-context-lead{max-width:none}}
